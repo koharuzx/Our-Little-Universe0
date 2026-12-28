@@ -2131,7 +2131,6 @@ body {
 </div>
 
 
-
 <div class="zw-time-dome" id="zwTimeDome"></div>
 <div class="zw-time-flash" id="zwTimeFlash"></div>
 
@@ -5277,7 +5276,6 @@ function closeTbcOverlay() {
 }
 
 
-
 // =========================================================================
 // 10. 6 HIDDEN JOJO INTERACTIVE LAYERS (ZERO CHANGE TO EXISTING UI)
 // =========================================================================
@@ -5831,6 +5829,42 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <!-- JOJO'S BIZARRE TIMELINE · REQUIEM STUDIO & MULTIVERSE EXPANSION (ADDITIVE) -->
 <!-- ========================================================================= -->
 <style>
+/* BEYOND REQUIEM · Stand System */
+.br-stand-card{--stand-primary:#b99aff;--stand-secondary:#7c9dff;position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--stand-primary) 34%,transparent);border-radius:15px;padding:15px;background:radial-gradient(circle at 90% 0%,color-mix(in srgb,var(--stand-secondary) 28%,transparent),transparent 48%),radial-gradient(circle at 5% 100%,color-mix(in srgb,var(--stand-primary) 18%,transparent),transparent 52%),linear-gradient(145deg,#171024,#0d0a16);margin-bottom:12px;color:#f5efff}
+.br-stand-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.br-stand-kicker{font:800 10px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#c9a9ff}
+.br-stand-name{font:800 25px Georgia,serif;color:var(--stand-primary);text-shadow:0 0 18px color-mix(in srgb,var(--stand-primary) 32%,transparent);margin:5px 0 3px}
+.br-stand-stage{display:inline-flex;padding:5px 9px;border:1px solid #d6b5ff66;border-radius:99px;background:#9b6bd322;color:#ead8ff;font:800 9px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.br-stand-level{font:800 11px 'JetBrains Mono',monospace;color:#d8c5f2}
+.br-stand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.br-stand-stat{padding:9px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff16}
+.br-stand-stat-head{display:flex;justify-content:space-between;gap:6px;font:700 9px 'JetBrains Mono',monospace;color:#d9cbea}
+.br-stand-track{height:6px;background:#ffffff17;border-radius:99px;overflow:hidden;margin-top:7px}
+.br-stand-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--stand-secondary),var(--stand-primary))}
+.br-stand-skills{display:grid;gap:8px;margin-top:13px}
+.br-stand-skill{display:flex;align-items:flex-start;gap:9px;padding:9px;border-radius:10px;background:#ffffff07;border:1px solid #ffffff14}
+.br-stand-skill b{display:block;color:var(--stand-primary);font:800 10px 'JetBrains Mono',monospace;margin-bottom:3px}
+.br-stand-skill span{display:block;color:#cbbde0;font-size:11px;line-height:1.4}
+.br-stand-skill.locked{opacity:.48;filter:saturate(.4)}
+.br-stand-foot{margin-top:12px;color:#bba9d4;font-size:10px;line-height:1.5}
+.br-stand-empty{padding:13px;border:1px dashed #b99aff66;border-radius:12px;color:#cbbde0;font-size:12px;line-height:1.55;background:#ffffff05}
+.ep-ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}.ep-ability{min-width:0;text-align:left;border:1px solid #8f78bd66;border-radius:10px;padding:9px;background:#171126;color:#eee5ff;cursor:pointer;font:700 10px 'JetBrains Mono',monospace}.ep-ability small{display:block;margin-top:4px;color:#c7b8df;font:10px/1.35 Arial,sans-serif}.ep-ability.selected{border-color:#f0d58a;background:linear-gradient(135deg,#46365e,#20172e);box-shadow:0 0 0 1px #f0d58a33}.ep-ability:disabled{opacity:.4;cursor:not-allowed}
+/* BEYOND REQUIEM · original Stand portraits */
+.br-stand-visual{position:relative;display:grid;place-items:center;min-height:190px;margin:13px 0 4px;overflow:hidden;border:1px solid color-mix(in srgb,var(--stand-primary) 35%,transparent);border-radius:13px;background:radial-gradient(ellipse at 50% 58%,color-mix(in srgb,var(--stand-secondary) 24%,transparent),transparent 58%),linear-gradient(180deg,#090813aa,#100b1ddd)}
+.br-stand-visual:before,.br-stand-visual:after{content:"";position:absolute;width:190px;height:190px;border:1px solid color-mix(in srgb,var(--stand-primary) 30%,transparent);border-radius:50%;animation:brOrbit 16s linear infinite}
+.br-stand-visual:after{width:235px;height:115px;transform:rotate(-24deg);animation-duration:22s;border-color:color-mix(in srgb,var(--stand-secondary) 32%,transparent)}
+.br-stand-visual svg{position:relative;z-index:1;width:min(100%,330px);height:auto;max-height:218px;filter:drop-shadow(0 0 13px color-mix(in srgb,var(--stand-primary) 32%,transparent));animation:brStandFloat 4.8s ease-in-out infinite}
+.br-stand-visual[data-stage="3"] svg,.br-stand-visual[data-stage="4"] svg{filter:drop-shadow(0 0 19px color-mix(in srgb,var(--stand-primary) 58%,transparent))}
+.br-stand-visual[data-stage="4"]{box-shadow:inset 0 0 34px color-mix(in srgb,var(--stand-primary) 18%,transparent)}
+.br-stand-visual-label{position:absolute;z-index:2;left:10px;bottom:8px;color:color-mix(in srgb,var(--stand-primary) 78%,white);font:800 8px 'JetBrains Mono',monospace;letter-spacing:.16em;text-shadow:0 1px 5px #000}
+@keyframes brOrbit{to{transform:rotate(360deg)}}
+@keyframes brStandFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+.br-stand-identity{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.br-stand-epithet{color:var(--stand-primary);font:800 10px 'JetBrains Mono',monospace;letter-spacing:.1em}
+.br-stand-lore{padding:10px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff15;color:#d7c9e8;font-size:11px;line-height:1.5}
+.br-stand-lore b{display:block;color:#c9a9ff;font:800 9px 'JetBrains Mono',monospace;letter-spacing:.08em;margin-bottom:3px}
+@media(max-width:420px){.br-stand-name{font-size:21px}.br-stand-grid{gap:7px}.br-stand-stat{padding:8px}}
+
 /* Floating Non-Invasive Requiem Studio Launcher */
 .jsa-dock {
   position: fixed;
@@ -6201,6 +6235,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       <button class="jsa-tab active" data-tab="cosmos">🌌 Cosmos 3D</button>
       <button class="jsa-tab" data-tab="heavens">📖 Heaven's Door</button>
       <button class="jsa-tab" data-tab="epitaph">🔮 Epitaph & Efeitos</button>
+      <button class="jsa-tab" data-tab="universe">⚔️ Perfis & Jogos</button>
+      <button class="jsa-tab" data-tab="extras">✦ Extras & Coleções</button>
     </div>
 
     <div class="jsa-body">
@@ -6257,9 +6293,136 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           </div>
         </div>
       </div>
+
+      <!-- TAB 4: SHARED UNIVERSE / PROFILES / GAMES -->
+      <div class="jsa-pane" id="jsa-pane-universe">
+        <div class="jsa-card">
+          <div class="jsa-section-kicker">✦ IDENTIDADE · PERFIS INDIVIDUAIS</div>
+          <p class="jsa-lead">Dois usuários de Stand. Um único universo.</p>
+          <p style="font-size:.78rem;color:#cbbbe6;line-height:1.55;margin:0 0 12px;">Cada celular tem seu próprio perfil. Nível, XP, vitórias, derrotas e marcos ficam associados a cada jogador.</p>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+            <strong style="color:#ffe885;font:800 .75rem 'JetBrains Mono',monospace;">PERFIL DESTE APARELHO: <span id="studio-active-profile">NÃO SELECIONADO</span></strong>
+            <button class="jsa-btn-primary" id="studio-profile-open" type="button">✦ Abrir perfis</button>
+          </div>
+        </div>
+        <div class="br-stand-card" id="br-stand-system">
+          <div class="br-stand-top">
+            <div>
+              <div class="br-stand-kicker">「BEYOND REQUIEM」 · STAND SYSTEM</div>
+              <div class="br-stand-name" id="br-stand-name">Stand adormecido</div>
+              <div class="br-stand-stage" id="br-stand-stage">DESPERTAR PENDENTE</div>
+            </div>
+            <div class="br-stand-level" id="br-stand-level">NÍVEL —</div>
+          </div>
+          <p id="br-stand-description" style="font-size:12px;color:#cbbde0;line-height:1.55;margin:12px 0 0;">Escolha seu perfil para revelar o potencial do seu Stand. Seu progresso acompanha sua jornada.</p>
+          <div class="br-stand-visual" id="br-stand-visual" data-stage="1" aria-label="Retrato ilustrado do Stand"><div class="br-stand-visual-label">STAND VISUAL · AGUARDANDO DESPERTAR</div></div>
+          <div class="br-stand-identity" id="br-stand-identity"><div class="br-stand-lore">A identidade do Stand será revelada quando seu usuário for selecionado.</div></div>
+          <div class="br-stand-grid" id="br-stand-stats">
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>PODER</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>VELOCIDADE</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>ALCANCE</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>RESISTÊNCIA</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>PRECISÃO</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+            <div class="br-stand-stat"><div class="br-stand-stat-head"><span>POTENCIAL</span><span>—</span></div><div class="br-stand-track"><i style="width:0%"></i></div></div>
+          </div>
+          <div class="br-stand-kicker" style="margin-top:15px;">HABILIDADES</div>
+          <div class="br-stand-skills" id="br-stand-skills">
+            <div class="br-stand-empty">As habilidades serão reveladas conforme seu Stand evoluir.</div>
+          </div>
+          <div class="br-stand-foot" id="br-stand-foot">Selecione um perfil para começar seu despertar.</div>
+        </div>
+        <div class="jsa-card">
+          <div class="jsa-section-kicker">⚔️ ARENA ONLINE</div>
+          <p class="jsa-lead">King Crimson · Epitaph</p>
+          <p style="font-size:.78rem;color:#cbbbe6;line-height:1.55;margin:0 0 12px;">Crie uma sala, compartilhe o código e desafie quem está do outro lado. As jogadas e o resultado aparecem em tempo real nos dois celulares.</p>
+          <button class="jsa-btn-primary" id="studio-ep-open" type="button">👁 Abrir duelo online</button>
+        </div>
+        <div class="jsa-card">
+          <div class="jsa-section-kicker">📖 MEMÓRIAS DO CASAL</div>
+          <p class="jsa-lead">Heaven's Door</p>
+          <p style="font-size:.78rem;color:#cbbbe6;line-height:1.55;margin:0 0 12px;">As páginas são montadas a partir das memórias do calendário compartilhado.</p>
+          <button class="jsa-btn-secondary" id="studio-hd-open" type="button">📖 Abrir manuscrito</button>
+        </div>
+        <div class="jsa-card" style="margin-bottom:0;">
+          <div class="jsa-section-kicker">☁️ NOSSO UNIVERSO COMPARTILHADO</div>
+          <div style="font-size:.76rem;color:#cbbbe6;line-height:1.65;">
+            <b style="color:#ffe885;">Fazem parte da nossa história:</b> memórias e calendário, recordes do ZA WARUDO!, salas e rodadas do Epitaph, além do progresso e das estatísticas de cada perfil.<br>
+            <b style="color:#ffe885;">Preferências individuais:</b> o perfil escolhido e algumas opções visuais de cada aparelho.
+          </div>
+        </div>
+      </div>
+
+      <!-- EXTRAS -->
+      <div class="jsa-pane" id="jsa-pane-extras">
+        <div class="jsa-card bt-extra-intro">
+          <div class="jsa-section-kicker">✦ EXTRAS</div>
+          <p class="jsa-lead">Umas coisinhas a mais pra gente.</p>
+          
+          <div class="bt-extra-sync" id="bt-extra-sync">Carregando...</div>
+        </div>
+
+        <section class="jsa-card bt-extra-section" id="bt-arcade">
+          <div class="jsa-section-kicker">🎮 REQUIEM ARCADE</div>
+          <p class="jsa-lead">Teste seus reflexos.</p>
+          
+          <div class="bt-arcade-box" id="bt-arcade-box">
+            <div class="bt-arcade-status" id="bt-arcade-status">Bora testar?</div>
+            <div class="bt-arcade-result" id="bt-arcade-result">—</div>
+            <button class="jsa-btn-primary" id="bt-arcade-start" type="button">⏱ Iniciar desafio</button>
+          </div>
+          <div class="bt-extra-stats"><span>Seu recorde: <b id="bt-arcade-personal">—</b></span><span>Recorde geral: <b id="bt-arcade-best">—</b></span></div>
+        </section>
+
+        <section class="jsa-card bt-extra-section" id="bt-capsules">
+          <div class="jsa-section-kicker">⏳ CÁPSULA DO TEMPO</div>
+          <p class="jsa-lead">Deixa uma mensagem pra abrir depois.</p>
+          
+          <div class="bt-extra-form">
+            <input id="bt-cap-title" maxlength="55" placeholder="Título" aria-label="Título da cápsula">
+            <textarea id="bt-cap-message" maxlength="1200" rows="3" placeholder="Escreve aqui..."></textarea>
+            <label class="bt-extra-label" for="bt-cap-date">Abrir em</label>
+            <input id="bt-cap-date" type="date">
+            <button class="jsa-btn-primary" id="bt-cap-save" type="button">🔒 Guardar</button>
+          </div>
+          <div class="bt-extra-list" id="bt-cap-list"></div>
+        </section>
+
+        <section class="jsa-card bt-extra-section" id="bt-relics">
+          <div class="jsa-section-kicker">💎 COLEÇÃO DE RELÍQUIAS</div>
+          <p class="jsa-lead">Coisas que têm significado pra gente.</p>
+          
+          <div class="bt-extra-form bt-extra-inline">
+            <input id="bt-relic-icon" maxlength="4" value="✦" aria-label="Símbolo da relíquia">
+            <input id="bt-relic-name" maxlength="45" placeholder="Nome da relíquia">
+            <input id="bt-relic-desc" maxlength="150" placeholder="Por que é especial?">
+            <button class="jsa-btn-primary" id="bt-relic-add" type="button">＋ Guardar</button>
+          </div>
+          <div class="bt-relic-grid" id="bt-relic-grid"></div>
+        </section>
+
+        <section class="jsa-card bt-extra-section" id="bt-map">
+          <div class="jsa-section-kicker">🗺️ MAPA DE MOMENTOS</div>
+          <p class="jsa-lead">Lugares que a gente não quer esquecer.</p>
+          
+          <div class="bt-extra-form">
+            <input id="bt-place-name" maxlength="55" placeholder="Nome do lugar">
+            <input id="bt-place-date" type="date" aria-label="Data do momento">
+            <textarea id="bt-place-note" maxlength="220" rows="2" placeholder="Alguma lembrança desse lugar..."></textarea>
+            <label class="bt-photo-label" for="bt-place-photo">📷 Adicionar foto (opcional)</label>
+            <input id="bt-place-photo" type="file" accept="image/*">
+            <div id="bt-place-photo-preview" class="bt-photo-preview" hidden></div>
+            <button class="jsa-btn-primary" id="bt-place-add" type="button">＋ Marcar lugar</button>
+          </div>
+          <div class="bt-map-list" id="bt-map-list"></div>
+        </section>
+
+
+      </div>
+
     </div>
   </div>
 </div>
+
 
 <script>
 (() => {
@@ -6836,5 +6999,399 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   };
 })();
 </script>
+<style id="heavens-door-manga-style">
+.hd-launcher{display:none!important}
+.hd-launcher{position:fixed;right:14px;bottom:82px;z-index:105;border:1px solid rgba(222,190,112,.65);background:linear-gradient(145deg,rgba(31,22,46,.96),rgba(9,8,17,.96));color:#f8e9bd;border-radius:999px;padding:12px 16px;font:700 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.07em;box-shadow:0 8px 28px #0009;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,border-color .2s}
+.hd-launcher:hover{border-color:#75e7f4;transform:translateY(-2px)}
+.hd-overlay{position:fixed;inset:0;z-index:220;display:none;place-items:center;padding:14px;background:rgba(2,1,8,.84);backdrop-filter:blur(12px)}
+.hd-overlay.open{display:grid;animation:hdFade .22s ease-out}
+.hd-window{width:min(760px,100%);max-height:90dvh;overflow:auto;position:relative;padding:clamp(14px,3vw,26px);border:1px solid #d6b75d80;border-radius:18px;background:linear-gradient(145deg,#21172e,#090711);color:#f7efdc;box-shadow:0 24px 90px #000c;animation:hdSpring .42s cubic-bezier(.18,.9,.24,1.15)}
+.hd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #d6b75d40;padding-bottom:12px;margin-bottom:16px}
+.hd-kicker{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#70e9f7}.hd-head h2{margin:5px 0 0;color:#f6d989;font:700 clamp(19px,4vw,27px) Georgia,serif}
+.hd-close{width:36px;height:36px;flex:none;border:1px solid #ffffff35;border-radius:50%;background:#ffffff0b;color:white;font-size:20px;cursor:pointer}
+.hd-page{position:relative;min-height:340px;padding:clamp(14px,3vw,24px);background:#f1ead9;color:#17131c;border:8px solid #fff;border-radius:4px;box-shadow:0 12px 36px #0009;display:flex;flex-direction:column;gap:12px;transform-origin:left center}
+.hd-page.turn{animation:hdTurn .34s ease both}.hd-page-title{font:900 clamp(20px,4vw,27px) Georgia,serif;text-transform:uppercase;border-bottom:3px solid #19151b;padding-bottom:9px}.hd-page-meta{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5c5260}
+.hd-panel{border:2px solid #19151b;padding:14px;background:repeating-linear-gradient(135deg,#fff,#fff 5px,#eee9df 6px,#eee9df 7px);font:14px/1.6 Georgia,serif;min-height:105px;overflow-wrap:anywhere}.hd-panel strong{font-size:1.08rem}.hd-memory-image{display:block;max-width:100%;max-height:280px;object-fit:contain;align-self:center;border:3px solid #17131c;background:#fff}
+.hd-bubble{align-self:flex-end;max-width:82%;border:2px solid #19151b;border-radius:48%;padding:12px 18px;background:white;font:italic 13px/1.5 Georgia,serif;text-align:center}
+.hd-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.hd-controls button{border:1px solid #d7b85b80;background:linear-gradient(120deg,#8d6927,#3c2c18);color:#fff6d9;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.hd-controls button:disabled{opacity:.35;cursor:not-allowed}.hd-count{font:10px 'JetBrains Mono',monospace;color:#bcb3c9;text-align:center}
+@keyframes hdFade{from{opacity:0}to{opacity:1}}@keyframes hdSpring{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}@keyframes hdTurn{0%{opacity:.45;transform:perspective(900px) rotateY(-7deg)}100%{opacity:1;transform:perspective(900px) rotateY(0)}}
+@media(max-width:600px){.hd-launcher{right:9px;bottom:74px;padding:10px 12px;font-size:10px}.hd-page{min-height:300px;padding:13px}.hd-controls button{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.hd-overlay.open,.hd-window,.hd-page.turn{animation:none!important}.hd-launcher{transition:none}}
+</style>
+<button class="hd-launcher" id="hd-open" type="button">📖 HEAVEN'S DOOR</button>
+<section class="hd-overlay" id="hd-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="hd-title">
+ <div class="hd-window">
+  <header class="hd-head"><div><div class="hd-kicker">「HEAVEN'S DOOR」 · MANUSCRITO VIVO</div><h2 id="hd-title">Memórias em páginas</h2></div><button class="hd-close" id="hd-close" type="button" aria-label="Fechar">×</button></header>
+  <article class="hd-page" id="hd-page" aria-live="polite"></article>
+  <div class="hd-controls"><button id="hd-prev" type="button">← Anterior</button><div class="hd-count" id="hd-count">PÁGINA 0 / 0</div><button id="hd-next" type="button">Próxima →</button></div>
+ </div>
+</section>
+<script id="heavens-door-manga-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const overlay=$('hd-overlay'),page=$('hd-page'),prev=$('hd-prev'),next=$('hd-next'),count=$('hd-count');
+ let index=0,records=[];
+ const safe=value=>String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ function readVault(){
+  try{
+   if(typeof customVault!=='undefined'&&customVault&&typeof customVault==='object')return customVault;
+   const raw=localStorage.getItem('isabelle_jojo_vault');
+   return raw?JSON.parse(raw):{};
+  }catch(error){return {}}
+ }
+ function collect(){
+  const data=readVault();
+  return Object.entries(data).filter(([key,item])=>item&&typeof item==='object'&&!item.sealed&&/^\d{4}-\d{2}-\d{2}$/.test(key)).sort((a,b)=>a[0].localeCompare(b[0]));
+ }
+ function refresh(){records=collect();index=Math.max(0,Math.min(index,records.length-1));render()}
+ function render(){
+  if(!records.length){
+   page.innerHTML='<div class="hd-page-title">Capítulo 0 · O começo</div><div class="hd-page-meta">12/08/2026 · PÁGINA 0/0</div><div class="hd-panel"><strong>A primeira página ainda está em branco.</strong><p>Quando vocês registrarem uma memória no calendário, ela aparecerá aqui como uma página desta história.</p></div><div class="hd-bubble">To be continued</div>';
+   count.textContent='PÁGINA 0 / 0';prev.disabled=true;next.disabled=true;return;
+  }
+  const [key,item]=records[index],parts=key.split('-'),date=parts[2]+'/'+parts[1]+'/'+parts[0];
+  const title=safe(item.title||'Um momento nosso'),description=safe(item.desc||'Guardado na nossa linha do tempo.'),category=safe(item.pill||item.type||'Memória');
+  const image=item.src?'<img class="hd-memory-image" src="'+safe(item.src)+'" alt="Imagem da memória">':'';
+  page.innerHTML='<div class="hd-page-title">Capítulo '+(index+1)+' · '+category+'</div><div class="hd-page-meta">'+date+' · PÁGINA '+(index+1)+'/'+records.length+'</div><div class="hd-panel"><strong>'+title+'</strong><p>'+description+'</p></div>'+image+'<div class="hd-bubble">'+'To be continued'+'</div>';
+  count.textContent='PÁGINA '+(index+1)+' / '+records.length;prev.disabled=index===0;next.disabled=index===records.length-1;
+  page.classList.remove('turn');void page.offsetWidth;page.classList.add('turn');
+ }
+ function open(){refresh();overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+ function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ $('hd-open').addEventListener('click',open);$('hd-close').addEventListener('click',close);
+ overlay.addEventListener('click',event=>{if(event.target===overlay)close()});
+ prev.addEventListener('click',()=>{if(index>0){index--;render()}});next.addEventListener('click',()=>{if(index<records.length-1){index++;render()}});
+ document.addEventListener('keydown',event=>{if(!overlay.classList.contains('open'))return;if(event.key==='Escape')close();if(event.key==='ArrowLeft'&&index>0){index--;render()}if(event.key==='ArrowRight'&&index<records.length-1){index++;render()}});
+ window.addEventListener('storage',event=>{if(event.key==='isabelle_jojo_vault'&&overlay.classList.contains('open'))refresh()});
+})();
+</script>
+
+
+<style id="epitaph-game-style">
+.ep-launch{display:none!important}
+.ep-launch{position:fixed;right:14px;bottom:140px;z-index:105;border:1px solid rgba(130,105,220,.72);background:linear-gradient(145deg,rgba(30,22,55,.97),rgba(8,7,18,.97));color:#eee5ff;border-radius:999px;padding:11px 15px;font:800 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.07em;box-shadow:0 8px 28px #0009;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,border-color .2s}
+.ep-launch:hover{border-color:#bca4ff;transform:translateY(-2px)}
+.ep-overlay{position:fixed;inset:0;z-index:230;display:none;place-items:center;padding:12px;background:rgba(2,1,8,.88);backdrop-filter:blur(12px)}.ep-overlay.open{display:grid;animation:epFade .2s ease-out}
+.ep-window{width:min(680px,100%);max-height:92dvh;overflow:auto;position:relative;padding:clamp(15px,3vw,25px);border:1px solid #9d80e77a;border-radius:18px;background:radial-gradient(circle at 50% 0%,#30234e,#100d1e 58%,#090711);color:#f5efff;box-shadow:0 24px 90px #000d}
+.ep-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #a88be344;padding-bottom:13px;margin-bottom:15px}.ep-kicker{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#c3a9ff}.ep-top h2{margin:5px 0 0;color:#e4d6ff;font:800 clamp(20px,4vw,27px) Georgia,serif}.ep-close{width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff0b;color:white;font-size:20px;cursor:pointer;flex:none}
+.ep-intro,.ep-stage{border:1px solid #a88be344;border-radius:14px;background:#ffffff08;padding:15px}.ep-intro p,.ep-help{color:#c9c0d9;font-size:13px;line-height:1.55}.ep-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}.ep-player{padding:11px;border:1px solid #ffffff22;border-radius:12px;text-align:center;background:#ffffff08}.ep-player strong{display:block;font:800 12px 'JetBrains Mono',monospace}.ep-player span{display:block;margin-top:5px;font-size:24px;font-weight:900;color:#d8c4ff}.ep-vs{font:800 11px 'JetBrains Mono',monospace;color:#a99abf}.ep-stage h3{margin:0 0 7px;color:#e7d9ff;font:700 19px Georgia,serif}.ep-stage p{margin:0 0 12px;color:#c9c0d9;font-size:13px;line-height:1.5}.ep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ep-choice{min-height:82px;border:1px solid #8f78c866;border-radius:12px;background:linear-gradient(145deg,#302448,#171126);color:#f3eaff;padding:10px 7px;cursor:pointer;font-weight:800;transition:transform .15s,border-color .15s}.ep-choice:hover{transform:translateY(-2px);border-color:#d0baff}.ep-choice:disabled{opacity:.45;cursor:not-allowed}.ep-choice b{display:block;font-size:23px;margin-bottom:5px}.ep-choice small{font-size:10px;color:#c9bddf}.ep-choice.selected{border-color:#e4d1ff;background:linear-gradient(145deg,#58417d,#241a38);box-shadow:0 0 0 2px #b99aff33}.ep-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}.ep-btn{border:1px solid #ad91eb88;border-radius:10px;background:linear-gradient(120deg,#7052a7,#382751);color:#fff;padding:10px 15px;font-weight:800;cursor:pointer}.ep-btn.secondary{background:#ffffff0b;border-color:#ffffff30}.ep-btn:disabled{opacity:.4;cursor:not-allowed}.ep-note{min-height:18px;margin-top:10px;text-align:center;color:#c7b7e7;font-size:12px}.ep-result{margin-top:13px;padding:13px;border:1px solid #b99aff55;border-radius:12px;background:#130f20;text-align:center}.ep-result strong{display:block;color:#e7d8ff;font:800 16px Georgia,serif;margin-bottom:6px}.ep-result p{margin:4px 0;color:#d0c5e2;font-size:12px;line-height:1.5}.ep-history{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.ep-dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff22;font:700 10px 'JetBrains Mono',monospace}.ep-dot.win{background:#3b795b55;border-color:#70d9a2}.ep-dot.loss{background:#8a3d4c55;border-color:#e58a9a}.ep-dot.draw{background:#78643d55;border-color:#d8bd75}.ep-cloud{font:10px 'JetBrains Mono',monospace;color:#b9a8d8;text-align:center;margin-top:12px}
+.ep-label{display:block;margin:14px 0 6px;color:#c9b8e6;font:10px 'JetBrains Mono',monospace;letter-spacing:.08em}.ep-input{width:100%;min-width:0;border:1px solid #9d80e777;border-radius:10px;background:#100c1c;color:#f4ecff;padding:12px;font:700 13px 'JetBrains Mono',monospace;outline:none}.ep-input:focus{border-color:#d4bdff;box-shadow:0 0 0 2px #b99aff22}.ep-join{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px}.ep-roombar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #a88be344;border-radius:10px;background:#ffffff08;font:10px 'JetBrains Mono',monospace;color:#d8c8f0}.ep-roombar .ep-btn{padding:7px 10px;font-size:10px}.ep-stage .ep-choice.selected{border-color:#e4d1ff;background:linear-gradient(145deg,#58417d,#241a38);box-shadow:0 0 0 2px #b99aff33}@media(max-width:430px){.ep-join{grid-template-columns:1fr}.ep-join .ep-btn{width:100%}}
+@keyframes epFade{from{opacity:0}to{opacity:1}}@media(max-width:600px){.ep-launch{right:9px;bottom:130px;padding:10px 12px;font-size:9px}.ep-grid{gap:6px}.ep-choice{min-height:76px;font-size:12px}.ep-choice small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ep-overlay.open{animation:none}.ep-launch,.ep-choice{transition:none}}
+</style>
+<button class="ep-launch" id="ep-open" type="button">👁 KING CRIMSON · EPITAPH</button>
+<section class="ep-overlay" id="ep-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ep-title">
+ <div class="ep-window">
+  <header class="ep-top"><div><div class="ep-kicker">「KING CRIMSON」 · EPITAPH</div><h2 id="ep-title">O futuro já foi previsto.</h2></div><button class="ep-close" id="ep-close" type="button" aria-label="Fechar">×</button></header>
+  <div class="ep-intro" id="ep-intro">
+   <p>Agora o Epitaph é um duelo online: cada um joga no próprio celular. As escolhas ficam ocultas até os dois confirmarem.</p>
+   <p><b>Regras:</b> Ataque vence Finta; Finta vence Defesa; Defesa vence Ataque. Acertar a previsão vale um ponto extra. Primeiro a vencer 3 rodadas ganha.</p>
+   <label class="ep-label" for="ep-role">Seu personagem ao criar a sala</label>
+   <select id="ep-role" class="ep-input"><option value="Gabriel">Gabriel</option><option value="Isabelle">Isabelle</option></select>
+   <div class="ep-actions"><button class="ep-btn" id="ep-create" type="button">✦ Criar sala online</button></div>
+   <div class="ep-join"><input id="ep-code" class="ep-input" maxlength="6" autocomplete="off" placeholder="CÓDIGO DA SALA" aria-label="Código da sala"><button class="ep-btn secondary" id="ep-join" type="button">Entrar na sala</button></div>
+   <div class="ep-note" id="ep-lobby-note" aria-live="polite">Crie uma sala e envie o código para Isabelle — ou entre com o código dela.</div>
+  </div>
+  <div class="ep-roombar" id="ep-roombar" hidden><span id="ep-room-label">SALA —</span><span id="ep-you-label">Você: —</span><button class="ep-btn secondary" id="ep-leave" type="button">Sair</button></div>
+  <div class="ep-score" id="ep-score" hidden><div class="ep-player"><strong>ISABELLE</strong><span id="ep-isa-score">0</span></div><div class="ep-vs">VS</div><div class="ep-player"><strong>GABRIEL</strong><span id="ep-gab-score">0</span></div></div>
+  <div class="ep-stage" id="ep-stage" hidden><h3 id="ep-turn-title">Preparando o confronto</h3><p id="ep-turn-desc">Escolha sua ação e tente prever a jogada do adversário.</p><div class="ep-help" id="ep-help">1. Escolha sua ação. 2. Preveja a ação do adversário.</div><div class="ep-grid" id="ep-moves"></div><div class="ep-note" id="ep-note" aria-live="polite">Aguardando…</div><div class="ep-actions"><button class="ep-btn" id="ep-confirm" type="button" disabled>Confirmar jogada</button><button class="ep-btn secondary" id="ep-reset" type="button">Voltar ao início</button></div></div>
+  <div class="ep-result" id="ep-result" hidden aria-live="polite"></div>
+  <div class="ep-cloud" id="ep-cloud">Conectando ao Firebase…</div>
+ </div>
+</section>
+<script id="epitaph-game-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const overlay=$('ep-overlay'),intro=$('ep-intro'),stage=$('ep-stage'),scoreBox=$('ep-score'),result=$('ep-result');
+ const names=['Isabelle','Gabriel'],labels={attack:'Ataque',feint:'Finta',guard:'Defesa'},icons={attack:'⚔️',feint:'🌀',guard:'🛡️'},beats={attack:'feint',feint:'guard',guard:'attack'};
+ const ROOM_ROOT='couples/isabelle_e_gabriel_2026/epitaph/rooms';
+ let db=null,roomRef=null,roomCode='',role='',clientId='',roomData=null,selectedMove=null,selectedPrediction=null,selectedAbility='none',unsubscribe=null,submitting=false,combatLevel=1;
+ const idKey='isabelle_jojo_epitaph_client_v2';
+ try{clientId=localStorage.getItem(idKey)||'';if(!clientId){clientId='p_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(idKey,clientId)}}catch(e){clientId='p_'+Math.random().toString(36).slice(2)}
+ function setNote(t){$('ep-lobby-note').textContent=t}
+ function setGameNote(t){$('ep-note').textContent=t}
+ function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';connectDb()}
+ function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ function connectDb(){if(db)return true;try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}$('ep-cloud').textContent='Firebase indisponível. Verifique a conexão e tente novamente.';return false}
+ function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let out='';for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
+ function showLobby(message){if(unsubscribe){unsubscribe();unsubscribe=null}roomRef=null;roomCode='';role='';roomData=null;intro.hidden=false;stage.hidden=true;scoreBox.hidden=true;$('ep-roombar').hidden=true;result.hidden=true;$('ep-create').disabled=false;$('ep-join').disabled=false;if(message)setNote(message)}
+ async function createRoom(){if(!connectDb()){setNote('Não foi possível conectar ao Firebase.');return}const chosenRole=(window.BizarreProfiles&&window.BizarreProfiles.getActive())||$('ep-role').value;const code=randomCode();const ref=db.ref(ROOM_ROOT+'/'+code);$('ep-create').disabled=true;setNote('Criando sua sala…');const payload={code,createdAt:firebase.database.ServerValue.TIMESTAMP,status:'waiting',currentRound:1,players:{[chosenRole]:{id:clientId,joinedAt:firebase.database.ServerValue.TIMESTAMP}},rounds:{}};try{const tx=await ref.transaction(current=>current===null?payload:undefined);if(!tx.committed){$('ep-create').disabled=false;setNote('Código ocupado. Tente criar outra sala.');return}attachRoom(ref,code,chosenRole)}catch(e){$('ep-create').disabled=false;setNote('Falha ao criar sala: '+(e.message||'verifique as regras do Firebase.'))}}
+ async function joinRoom(){if(!connectDb()){setNote('Não foi possível conectar ao Firebase.');return}const code=$('ep-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){setNote('Digite o código de 6 caracteres.');return}const ref=db.ref(ROOM_ROOT+'/'+code);$('ep-join').disabled=true;setNote('Procurando sala…');try{let assigned='';const tx=await ref.transaction(current=>{if(!current)return;const players=current.players||{};const existing=names.find(n=>players[n]&&players[n].id===clientId);if(existing){assigned=existing;return current}if(current.status!=='waiting')return;const preferred=(window.BizarreProfiles&&window.BizarreProfiles.getActive())||$('ep-role').value;if(players[preferred])return;assigned=preferred;current.players=current.players||{};current.players[preferred]={id:clientId,joinedAt:firebase.database.ServerValue.TIMESTAMP};current.status='playing';return current});if(!tx.committed||!assigned){$('ep-join').disabled=false;setNote('Sala não encontrada, cheia ou partida já iniciada. Confira o código.');return}attachRoom(ref,code,assigned)}catch(e){$('ep-join').disabled=false;setNote('Falha ao entrar: '+(e.message||'verifique as regras do Firebase.'))}}
+ function attachRoom(ref,code,player){if(unsubscribe)unsubscribe();roomRef=ref;roomCode=code;role=player;try{localStorage.setItem('isabelle_jojo_epitaph_last_room',code);$('ep-code').value=code}catch(e){}intro.hidden=true;$('ep-roombar').hidden=false;$('ep-room-label').textContent='SALA '+code;$('ep-you-label').textContent='VOCÊ: '+role;scoreBox.hidden=false;stage.hidden=false;result.hidden=true;$('ep-reset').textContent='Sair da sala';setNote('');$('ep-cloud').textContent='Sala online · sincronizando…';const handler=ref.on('value',snap=>{if(!snap.exists()){showLobby('Esta sala não existe mais.');return}roomData=snap.val();renderRoom()},err=>{$('ep-cloud').textContent='Erro de sincronização: '+err.message});unsubscribe=()=>ref.off('value',handler)}
+ function getRound(){return roomData&&roomData.rounds&&roomData.rounds[String(roomData.currentRound)]||{}}
+ function getPlayerStatus(){const players=roomData&&roomData.players||{};return names.every(n=>players[n]&&players[n].id)}
+ function resultsList(){const rounds=roomData&&roomData.rounds||{};return Object.keys(rounds).map(k=>rounds[k]&&rounds[k].result).filter(Boolean)}
+ function scoreFromResults(){const scores={Isabelle:0,Gabriel:0};resultsList().forEach(r=>{if(r.winner&&scores[r.winner]!==undefined)scores[r.winner]++});return scores}
+ function renderRoom(){if(!roomData)return;const ready=getPlayerStatus(),roundNo=Number(roomData.currentRound||1),round=getRound(),subs=round.submissions||{},mySub=subs[role],opponent=names.find(n=>n!==role);const scores=scoreFromResults();$('ep-isa-score').textContent=scores.Isabelle;$('ep-gab-score').textContent=scores.Gabriel;$('ep-room-label').textContent='SALA '+roomCode+' · '+(ready?'ONLINE':'AGUARDANDO JOGADOR');$('ep-you-label').textContent='VOCÊ: '+role;
+  if(!ready){stage.hidden=false;result.hidden=true;$('ep-turn-title').textContent='Aguardando '+opponent;$('ep-turn-desc').textContent='Envie o código '+roomCode+' para '+opponent+' entrar pelo próprio celular.';$('ep-help').textContent='A partida começa assim que o segundo jogador entrar.';$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('Sala criada. Aguardando o outro jogador…');$('ep-cloud').textContent='Conectado ao Firebase · aguardando '+opponent;return}
+  $('ep-cloud').textContent='Duelo online · rodada '+roundNo+' · '+role+' conectado';
+  if(round.result){stage.hidden=true;result.hidden=false;renderResult(round.result,roundNo,scores);return}
+  result.hidden=true;stage.hidden=false;$('ep-turn-title').textContent='Rodada '+roundNo+' · '+role;$('ep-turn-desc').textContent='Escolha sua ação e preveja a jogada de '+opponent+'.';$('ep-help').textContent='Sua escolha fica escondida. O confronto aparece quando os dois confirmarem.';
+  if(subs.Isabelle&&subs.Gabriel&&!round.result){tryResolve(roundNo);$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('As duas jogadas chegaram. Revelando o resultado…');return}
+  if(mySub){$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('Jogada enviada. Aguardando '+opponent+'…');return}
+  if(submitting)return;renderChoices();
+ }
+ const combatAbilities={
+  Gabriel:[
+   {level:1,id:'second-impact',name:'「SECOND IMPACT」',desc:'Se vencer no confronto de ações, recebe +1 ponto.',effect:'second'},
+   {level:3,id:'afterimage',name:'「AFTERIMAGE」',desc:'Se o rival prever sua ação, anula o ponto da previsão dele.',effect:'veil'},
+   {level:5,id:'echo-break',name:'「ECHO BREAK」',desc:'Uma previsão correta vale +1 ponto extra.',effect:'predict'},
+   {level:10,id:'afterglow-requiem',name:'「AFTERGLOW REQUIEM」',desc:'Se vencer a ação e acertar a previsão, recebe +2 pontos extras.',effect:'requiem'}
+  ],
+  Isabelle:[
+   {level:1,id:'orbital-veil',name:'「ORBITAL VEIL」',desc:'Uma previsão correta vale +1 ponto extra.',effect:'predict'},
+   {level:3,id:'gravity-thread',name:'「GRAVITY THREAD」',desc:'Se vencer no confronto de ações, recebe +1 ponto.',effect:'second'},
+   {level:5,id:'celestial-shift',name:'「CELESTIAL SHIFT」',desc:'Se o rival prever sua ação, anula o ponto da previsão dele.',effect:'veil'},
+   {level:10,id:'velvet-requiem',name:'「VELVET REQUIEM」',desc:'Se vencer a ação e acertar a previsão, recebe +2 pontos extras.',effect:'requiem'}
+  ]
+ };
+ async function loadCombatLevel(){combatLevel=1;try{if(connectDb()&&role){const snap=await db.ref('couples/isabelle_e_gabriel_2026/profiles/'+role+'/xp').once('value');combatLevel=Math.floor(Math.max(0,Number(snap.val()||0))/250)+1}}catch(e){combatLevel=1}return combatLevel}
+ async function renderChoices(){const moves=$('ep-moves');await loadCombatLevel();const unlocked=(combatAbilities[role]||[]).filter(a=>combatLevel>=a.level);if(!unlocked.some(a=>a.id===selectedAbility))selectedAbility='none';
+  moves.innerHTML='<div class="ep-choice-group"><div class="ep-help">SUA AÇÃO</div><div class="ep-grid">'+Object.keys(labels).map(m=>'<button class="ep-choice '+(selectedMove===m?'selected':'')+'" data-kind="move" data-value="'+m+'"><b>'+icons[m]+'</b>'+labels[m]+'<small>Escolher ação</small></button>').join('')+'</div></div><div class="ep-choice-group" style="grid-column:1/-1;margin-top:8px"><div class="ep-help">SUA PREVISÃO</div><div class="ep-grid">'+Object.keys(labels).map(m=>'<button class="ep-choice '+(selectedPrediction===m?'selected':'')+'" data-kind="prediction" data-value="'+m+'"><b>'+icons[m]+'</b>'+labels[m]+'<small>O que o rival fará?</small></button>').join('')+'</div></div><div class="ep-choice-group" style="grid-column:1/-1;margin-top:8px"><div class="ep-help">✦ HABILIDADE DO STAND · NÍVEL '+combatLevel+'</div><div class="ep-ability-grid"><button class="ep-ability '+(selectedAbility==='none'?'selected':'')+'" data-kind="ability" data-value="none">Sem habilidade<small>Jogue apenas com ação e previsão.</small></button>'+unlocked.map(a=>'<button class="ep-ability '+(selectedAbility===a.id?'selected':'')+'" data-kind="ability" data-value="'+a.id+'">'+a.name+'<small>'+a.desc+'</small></button>').join('')+'</div>'+(combatLevel<10?'<div class="ep-help" style="margin-top:7px">Próxima habilidade no nível '+([1,3,5,10].find(n=>n>combatLevel)||10)+'.</div>':'')+'</div>';
+  moves.querySelectorAll('[data-kind]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.kind==='move')selectedMove=btn.dataset.value;else if(btn.dataset.kind==='prediction')selectedPrediction=btn.dataset.value;else selectedAbility=btn.dataset.value;renderChoices();$('ep-confirm').disabled=!(selectedMove&&selectedPrediction);setGameNote('Ação: '+(selectedMove?labels[selectedMove]:'—')+' · Previsão: '+(selectedPrediction?labels[selectedPrediction]:'—')+' · Stand: '+(selectedAbility==='none'?'sem habilidade':selectedAbility))}));$('ep-confirm').disabled=!(selectedMove&&selectedPrediction);setGameNote('Escolha ação, previsão e uma habilidade do seu Stand.');
+ }
+ async function submitChoice(){if(!roomRef||!roomData||!selectedMove||!selectedPrediction||submitting)return;const roundNo=Number(roomData.currentRound||1);submitting=true;$('ep-confirm').disabled=true;try{const subRef=roomRef.child('rounds/'+roundNo+'/submissions/'+role);const tx=await subRef.transaction(current=>current===null?{move:selectedMove,predict:selectedPrediction,ability:selectedAbility||'none',submittedAt:firebase.database.ServerValue.TIMESTAMP}:current);if(!tx.committed&&tx.snapshot.val()){setGameNote('Sua jogada já foi enviada.');}selectedMove=null;selectedPrediction=null;selectedAbility='none';await tryResolve(roundNo)}catch(e){setGameNote('Não foi possível enviar. Tente novamente.');$('ep-confirm').disabled=false}finally{submitting=false}}
+ function calcResult(a,b){const aAction=beats[a.move]===b.move?1:beats[b.move]===a.move?-1:0;let ap=a.predict===b.move?1:0,bp=b.predict===a.move?1:0;let aActionPoint=aAction===1?1:0,bActionPoint=aAction===-1?1:0;const chosen={Isabelle:a.ability||'none',Gabriel:b.ability||'none'};const all={Isabelle:combatAbilities.Isabelle,Gabriel:combatAbilities.Gabriel};const active={};names.forEach(n=>active[n]=(all[n]||[]).find(x=>x.id===chosen[n]));const base={Isabelle:{action:aActionPoint,predict:ap},Gabriel:{action:bActionPoint,predict:bp}};names.forEach(n=>{const rival=n==='Isabelle'?'Gabriel':'Isabelle',skill=active[n];if(!skill)return;if(skill.effect==='veil'&&base[rival].predict)base[rival].predict=0;if(skill.effect==='second'&&base[n].action)base[n].action+=1;if(skill.effect==='predict'&&base[n].predict)base[n].predict+=1;if(skill.effect==='requiem'&&base[n].action&&base[n].predict)base[n].action+=2});const aPoints=base.Isabelle.action+base.Isabelle.predict,bPoints=base.Gabriel.action+base.Gabriel.predict,winner=aPoints>bPoints?'Isabelle':bPoints>aPoints?'Gabriel':null;return {winner,aPoints,bPoints,actions:aAction,isa:a,gab:b,abilityNames:{Isabelle:active.Isabelle?active.Isabelle.name:'Nenhuma',Gabriel:active.Gabriel?active.Gabriel.name:'Nenhuma'},createdAt:firebase.database.ServerValue.TIMESTAMP}}
+ async function tryResolve(roundNo){if(!roomRef)return;const snap=await roomRef.child('rounds/'+roundNo+'/submissions').once('value');const subs=snap.val()||{};if(!subs.Isabelle||!subs.Gabriel)return;const resultRef=roomRef.child('rounds/'+roundNo+'/result');await resultRef.transaction(current=>current||calcResult(subs.Isabelle,subs.Gabriel));}
+ function renderResult(r,roundNo,scores){const a=r.isa,b=r.gab;const actionText=r.actions===0?'As ações se anularam.':r.actions===1?'Isabelle venceu o confronto de ações.':'Gabriel venceu o confronto de ações.';result.innerHTML='<strong>Rodada '+roundNo+' · '+(r.winner?r.winner+' venceu':'Empate')+'</strong><p>Isabelle: '+icons[a.move]+' '+labels[a.move]+' · previu '+labels[a.predict]+' · '+r.aPoints+' ponto(s)</p><p>Gabriel: '+icons[b.move]+' '+labels[b.move]+' · previu '+labels[b.predict]+' · '+r.bPoints+' ponto(s)</p><p>✦ Stand de Isabelle: '+((r.abilityNames&&r.abilityNames.Isabelle)||'Nenhuma')+'<br>✦ Stand de Gabriel: '+((r.abilityNames&&r.abilityNames.Gabriel)||'Nenhuma')+'</p><p>'+actionText+' Previsões: Isabelle '+(a.predict===b.move?'acertou':'errou')+'; Gabriel '+(b.predict===a.move?'acertou':'errou')+'.</p><p>Placar do duelo: Isabelle '+scores.Isabelle+' × '+scores.Gabriel+' Gabriel.</p>';
+  const champ=scores.Isabelle>=3?'Isabelle':scores.Gabriel>=3?'Gabriel':null;
+  if(champ){result.innerHTML+='<p><b>「'+champ.toUpperCase()+'」 venceu o duelo!</b></p><div class="ep-actions"><button class="ep-btn" id="ep-newmatch" type="button">Nova sala</button></div>';awardWinOnce(champ);names.forEach(player=>document.dispatchEvent(new CustomEvent('bt-profile-award',{detail:{roomCode,winner:champ,player}})));$('ep-newmatch').addEventListener('click',()=>showLobby('Duelo encerrado. Crie uma nova sala para jogar novamente.'));}
+  else{const roundRef=roomRef.child('rounds/'+roundNo+'/readyNext/'+role);const opponent=names.find(n=>n!==role);const ready=roomData.rounds&&roomData.rounds[String(roundNo)]&&roomData.rounds[String(roundNo)].readyNext||{};if(ready[role]){result.innerHTML+='<p>Você confirmou. Aguardando '+opponent+'…</p>'}else{result.innerHTML+='<div class="ep-actions"><button class="ep-btn" id="ep-next" type="button">Próxima rodada</button></div>';setTimeout(()=>{const btn=$('ep-next');if(btn)btn.addEventListener('click',async()=>{btn.disabled=true;await roundRef.set(true);await advanceIfReady(roundNo)})},0)} }
+ }
+ async function advanceIfReady(roundNo){const snap=await roomRef.child('rounds/'+roundNo+'/readyNext').once('value');const v=snap.val()||{};if(v.Isabelle&&v.Gabriel){await roomRef.child('currentRound').transaction(n=>Number(n||1)===roundNo?roundNo+1:Number(n||1));}}
+ async function awardWinOnce(winner){try{const token=clientId+'_'+Date.now().toString(36);const award=await roomRef.child('awarded').transaction(v=>v? v : {winner,token,at:firebase.database.ServerValue.TIMESTAMP});if(award.committed&&award.snapshot.val()&&award.snapshot.val().token===token&&typeof cloudDb!=='undefined'&&cloudDb){await cloudDb.ref('couples/isabelle_e_gabriel_2026/epitaph/scores/'+winner).transaction(n=>Number(n||0)+1)}}catch(e){}}
+ $('ep-create').addEventListener('click',createRoom);$('ep-join').addEventListener('click',joinRoom);$('ep-code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});$('ep-confirm').addEventListener('click',submitChoice);$('ep-reset').addEventListener('click',()=>showLobby('Você saiu da sala. O outro jogador poderá ver que a conexão foi encerrada.'));$('ep-leave').addEventListener('click',()=>showLobby('Você saiu da sala.'));
+ $('ep-open').addEventListener('click',open);$('ep-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close()});
+ try{$('ep-code').value=localStorage.getItem('isabelle_jojo_epitaph_last_room')||''}catch(e){}connectDb();if(!db)$('ep-cloud').textContent='Aguardando conexão com o Firebase…';
+})();
+</script>
+
+
+<style id="bt-profiles-style">
+.bt-profile-launch{display:none!important}
+.bt-profile-launch{position:fixed;left:12px;bottom:132px;z-index:104;border:1px solid #c5a4ff88;border-radius:999px;padding:10px 14px;background:linear-gradient(140deg,#211735f5,#0c0a16f5);color:#f2eaff;font:800 10px 'JetBrains Mono',monospace;box-shadow:0 8px 24px #0009;cursor:pointer;backdrop-filter:blur(10px)}
+.bt-profile-overlay{position:fixed;inset:0;z-index:240;display:none;place-items:center;padding:14px;background:#03020bdc;backdrop-filter:blur(12px)}.bt-profile-overlay.open{display:grid}
+.bt-profile-card{width:min(520px,100%);max-height:90dvh;overflow:auto;border:1px solid #b99aff77;border-radius:18px;padding:20px;background:radial-gradient(circle at 50% 0%,#34234e,#100d1d 65%,#080710);color:#f5efff;box-shadow:0 24px 90px #000d}
+.bt-profile-card h2{margin:0 0 6px;font:800 24px Georgia,serif;color:#e9dcff}.bt-profile-sub{margin:0 0 16px;color:#c9bddf;font-size:12px;line-height:1.5}
+.bt-profile-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bt-profile-choice{border:1px solid #a88be366;border-radius:13px;padding:14px 10px;background:#ffffff09;color:#f5efff;text-align:left;cursor:pointer}.bt-profile-choice.active{border-color:#d6c0ff;background:#57407866;box-shadow:0 0 0 2px #b99aff22}.bt-profile-choice strong{display:block;font:800 14px 'JetBrains Mono',monospace}.bt-profile-choice small{display:block;margin-top:5px;color:#cbbde0;font-size:10px}
+.bt-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.bt-profile-stat{padding:10px 6px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff08;text-align:center}.bt-profile-stat b{display:block;font:800 21px Georgia,serif;color:#e5d5ff}.bt-profile-stat span{display:block;margin-top:3px;color:#bfb1d6;font:9px 'JetBrains Mono',monospace;text-transform:uppercase}
+.bt-profile-progress{height:9px;border-radius:99px;background:#ffffff17;overflow:hidden;margin:8px 0}.bt-profile-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9470d4,#e4c7ff);border-radius:99px;transition:width .25s}.bt-profile-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#cbbde0;font:10px 'JetBrains Mono',monospace}.bt-profile-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}.bt-profile-btn{border:1px solid #ad91eb88;border-radius:10px;background:linear-gradient(120deg,#7052a7,#382751);color:#fff;padding:10px 14px;font-weight:800;cursor:pointer}.bt-profile-btn.secondary{background:#ffffff0b;border-color:#ffffff30}.bt-profile-sync{margin-top:12px;text-align:center;color:#bca9dc;font:10px 'JetBrains Mono',monospace;min-height:14px}
+@media(max-width:600px){.bt-profile-launch{left:8px;bottom:126px;padding:9px 11px;font-size:9px}.bt-profile-stats{gap:5px}.bt-profile-stat{padding:9px 3px}}
+</style>
+<button class="bt-profile-launch" id="bt-profile-open" type="button">✦ PERFIL · <span id="bt-profile-name">ESCOLHER</span></button>
+<section class="bt-profile-overlay" id="bt-profile-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bt-profile-title">
+ <div class="bt-profile-card">
+  <div style="font:10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#c4a9ff;margin-bottom:7px">「BIZARRE TIMELINE」 · IDENTIDADE</div>
+  <h2 id="bt-profile-title">Seu perfil de Stand</h2>
+  <p class="bt-profile-sub">Cada um tem seu próprio nível, experiência, conquistas e histórico. O progresso acompanha cada perfil.</p>
+  <div class="bt-profile-choices">
+   <button class="bt-profile-choice" type="button" data-profile="Gabriel"><strong>★ GABRIEL</strong><small>Perfil individual</small></button>
+   <button class="bt-profile-choice" type="button" data-profile="Isabelle"><strong>🤍 ISABELLE</strong><small>Perfil individual</small></button>
+  </div>
+  <div id="bt-profile-dashboard" hidden>
+   <div class="bt-profile-stats">
+    <div class="bt-profile-stat"><b id="bt-p-level">1</b><span>Nível</span></div>
+    <div class="bt-profile-stat"><b id="bt-p-xp">0</b><span>XP</span></div>
+    <div class="bt-profile-stat"><b id="bt-p-wins">0</b><span>Vitórias</span></div>
+    <div class="bt-profile-stat"><b id="bt-p-losses">0</b><span>Derrotas</span></div>
+    <div class="bt-profile-stat"><b id="bt-p-battles">0</b><span>Batalhas</span></div>
+    <div class="bt-profile-stat"><b id="bt-p-achievements">0</b><span>Marcos</span></div>
+   </div>
+   <div class="bt-profile-progress"><i id="bt-p-progress"></i></div>
+   <div class="bt-profile-foot"><span id="bt-p-title">Novato</span><span id="bt-p-next">250 XP para o próximo nível</span></div>
+  </div>
+  <div class="bt-profile-sync" id="bt-profile-sync">Escolha qual perfil pertence a este celular.</div>
+  <div class="bt-profile-actions"><button class="bt-profile-btn secondary" id="bt-profile-close" type="button">Fechar</button></div>
+ </div>
+</section>
+<script id="bt-profiles-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id), names=['Gabriel','Isabelle'];
+ const root='couples/isabelle_e_gabriel_2026/profiles', key='bizarre_timeline_active_profile_v1';
+ let db=null,active='',profileRef=null,profileHandler=null,profileData=null;
+ try{active=localStorage.getItem(key)||''}catch(e){}
+ const overlay=$('bt-profile-overlay');
+ function connect(){if(db)return true;try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}return false}
+ function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();}
+ function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+ function levelInfo(xp){const level=Math.floor(Math.max(0,xp)/250)+1,into=Math.max(0,xp)%250;return {level,into,remaining:250-into}}
+ function render(){ $('bt-profile-name').textContent=active?active.toUpperCase():'ESCOLHER';document.querySelectorAll('.bt-profile-choice').forEach(b=>b.classList.toggle('active',b.dataset.profile===active));$('bt-profile-dashboard').hidden=!active;if(!active){$('bt-profile-sync').textContent='Escolha qual perfil pertence a este celular.';return}if(!connect()){ $('bt-profile-sync').textContent='Não foi possível carregar seu progresso agora. Tente novamente quando estiver conectado.';return}watchProfile();draw(profileData||{}); }
+ function draw(data){const xp=Number(data.xp||0),info=levelInfo(xp),wins=Number(data.wins||0),losses=Number(data.losses||0),battles=Number(data.battles||0),ach=(wins>=1?1:0)+(wins>=5?1:0)+(battles>=10?1:0)+(info.level>=5?1:0);$('bt-p-level').textContent=info.level;$('bt-p-xp').textContent=xp;$('bt-p-wins').textContent=wins;$('bt-p-losses').textContent=losses;$('bt-p-battles').textContent=battles;$('bt-p-achievements').textContent=ach;$('bt-p-progress').style.width=(info.into/250*100)+'%';$('bt-p-title').textContent=info.level>=10?'Stand Requiem':info.level>=5?'Usuário experiente':info.level>=3?'Usuário desperto':'Novato';$('bt-p-next').textContent=info.remaining+' XP para o próximo nível';}
+ function watchProfile(){if(!db||!active)return;const ref=db.ref(root+'/'+active);if(profileRef&&profileHandler)profileRef.off('value',profileHandler);profileRef=ref;profileHandler=ref.on('value',snap=>{profileData=snap.val()||{};draw(profileData);$('bt-profile-sync').textContent='Progresso atualizado · '+active;},err=>{$('bt-profile-sync').textContent='Não foi possível atualizar o perfil agora.'});ref.transaction(v=>v||{xp:0,wins:0,losses:0,battles:0,processedRooms:{},createdAt:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{});}
+ function select(name){if(!names.includes(name))return;active=name;try{localStorage.setItem(key,name)}catch(e){}const role=$('ep-role');if(role)role.value=name;profileData=null;render();}
+ document.querySelectorAll('.bt-profile-choice').forEach(b=>b.addEventListener('click',()=>select(b.dataset.profile)));
+ $('bt-profile-open').addEventListener('click',open);$('bt-profile-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('bt-profile-award',async ev=>{if(!db||!ev.detail)return;const {roomCode,winner,player}=ev.detail;if(!roomCode||!names.includes(player)||!names.includes(winner))return;const ref=db.ref(root+'/'+player);try{await ref.transaction(current=>{const p=current||{xp:0,wins:0,losses:0,battles:0,processedRooms:{}};p.processedRooms=p.processedRooms||{};if(p.processedRooms[roomCode])return p;p.battles=Number(p.battles||0)+1;p.xp=Number(p.xp||0)+(winner===player?100:40);if(winner===player)p.wins=Number(p.wins||0)+1;else p.losses=Number(p.losses||0)+1;p.processedRooms[roomCode]=true;p.updatedAt=firebase.database.ServerValue.TIMESTAMP;return p;});}catch(e){$('bt-profile-sync').textContent='Não foi possível atualizar a experiência agora.'}});
+ window.BizarreProfiles={getActive:()=>active,setActive:select};
+ if(active&&names.includes(active)){const role=$('ep-role');if(role)role.value=active;}
+ if(active&&names.includes(active)){connect();if(db)watchProfile();}
+})();
+</script>
+
+<script id="beyond-requiem-stand-system">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const ROOT='couples/isabelle_e_gabriel_2026/profiles';
+ const stages=[
+  {min:1,name:'Stand adormecido',tag:'DESPERTAR PENDENTE',desc:'O potencial existe, mas ainda está começando a se manifestar.'},
+  {min:3,name:'Stand desperto',tag:'PRIMEIRO DESPERTAR',desc:'A presença do Stand começa a ganhar forma. Novas habilidades foram reveladas.'},
+  {min:5,name:'Stand evoluído',tag:'EVOLUÇÃO',desc:'O vínculo entre usuário e Stand se fortaleceu. Seu poder alcançou um novo estágio.'},
+  {min:10,name:'Forma Requiem',tag:'「REQUIEM」',desc:'Uma evolução extraordinária. O potencial do Stand alcançou um patamar raro.'}
+ ];
+ const identities={
+  Gabriel:{name:'AFTERGLOW',epithet:'「O ECO DO INSTANTE」',type:'Curta distância · Precisão e aceleração',look:'Uma figura humanoide de placas escuras e reflexos dourados, com linhas luminosas que parecem rastros deixados por movimentos rápidos. O brilho aumenta conforme acumula experiência.',temper:'Observador, determinado e estratégico. Age no momento exato, transformando pequenas oportunidades em grandes viradas.',power:'「SECOND IMPACT」 — concentra o impulso de uma ação e libera sua força em um segundo movimento preciso. Quanto maior o domínio, mais controle o usuário ganha sobre o ritmo da própria sequência.',color:'#f3c96b'},
+  Isabelle:{name:'VELVET HALO',epithet:'「A ÓRBITA SERENA」',type:'Média distância · Controle e percepção',look:'Uma figura humanoide elegante, revestida por placas azul-profundo e detalhes violeta luminosos. Fitas de energia azul e roxa orbitam seus braços e ombros como anéis de uma constelação; pequenos pontos de luz parecem estrelas suspensas ao redor de sua silhueta. Sua aura mistura azul-celeste e roxo, ficando mais intensa conforme evolui.',temper:'Intuitivo, resiliente e atento aos detalhes. Prefere compreender o cenário antes de agir e encontra possibilidades onde tudo parece definido.',power:'「ORBITAL VEIL」 — cria um campo de percepção em tons azuis e violetas que destaca conexões e mudanças ao redor. Com maior domínio, o campo se expande em órbitas luminosas e permite respostas cada vez mais refinadas.',color:'#a78bfa',secondaryColor:'#60a5fa'}
+ };
+ const portraits={
+  Gabriel:`<svg viewBox="0 0 320 240" role="img" aria-label="Afterglow, Stand dourado e grafite"><defs><linearGradient id="agGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".48" stop-color="#d69b35"/><stop offset="1" stop-color="#75451b"/></linearGradient><linearGradient id="agDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55515f"/><stop offset="1" stop-color="#11101b"/></linearGradient><radialGradient id="agAura"><stop stop-color="#f6c85f" stop-opacity=".55"/><stop offset="1" stop-color="#f6c85f" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="126" rx="100" ry="105" fill="url(#agAura)"/><g fill="none" stroke="#f3c96b" stroke-width="2" opacity=".8"><path d="M35 165Q70 35 155 24Q250 15 286 135"/><path d="M50 195Q115 225 185 200T278 180"/></g><g stroke="#f7d77e" stroke-width="2" stroke-linejoin="round"><path fill="url(#agDark)" d="M132 69L121 48 145 24 174 27 194 51 183 76 174 89 143 87Z"/><path fill="url(#agGold)" d="M139 48L158 34 178 49 172 67 145 68Z"/><path fill="#171520" d="M147 55L158 49 169 55 166 62 150 62Z"/><path fill="url(#agDark)" d="M126 91L98 104 83 145 102 155 124 125 135 120 140 165 181 165 187 119 200 128 216 155 236 143 215 102 185 90Z"/><path fill="url(#agGold)" d="M140 92L158 83 179 93 173 137 158 149 143 137Z"/><path fill="#201a24" d="M151 101L165 101 168 126 158 135 148 125Z"/><path fill="url(#agDark)" d="M139 164L124 199 133 222 151 222 160 185 169 222 190 222 197 199 179 164Z"/><path fill="url(#agGold)" d="M128 107L105 125 91 151 103 158 130 132M188 108L211 126 226 151 214 159 185 132"/></g><g fill="#fff0ad"><circle cx="151" cy="56" r="2.4"/><circle cx="166" cy="56" r="2.4"/><path d="M158 94l5 9-5 9-5-9z"/></g><path d="M75 83l18-15m137 15l18-15M64 178l-18 12m210-12l18 12" stroke="#f3c96b" stroke-width="3" stroke-linecap="round"/></svg>`,
+  Isabelle:`<svg viewBox="0 0 320 240" role="img" aria-label="Velvet Halo, Stand azul e violeta"><defs><linearGradient id="vhBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8f4ff"/><stop offset=".45" stop-color="#398bdc"/><stop offset="1" stop-color="#18336f"/></linearGradient><linearGradient id="vhViolet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c4ff"/><stop offset=".5" stop-color="#9b63ed"/><stop offset="1" stop-color="#48246f"/></linearGradient><radialGradient id="vhAura"><stop stop-color="#7d67ff" stop-opacity=".55"/><stop offset="1" stop-color="#4caaff" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="125" rx="110" ry="106" fill="url(#vhAura)"/><g fill="none" stroke-width="3" opacity=".9"><ellipse cx="160" cy="119" rx="132" ry="48" stroke="#6acbff" transform="rotate(-23 160 119)"/><ellipse cx="160" cy="119" rx="119" ry="39" stroke="#c58bff" transform="rotate(28 160 119)"/></g><g stroke="#b8a2ff" stroke-width="2" stroke-linejoin="round"><path fill="url(#vhBlue)" d="M136 67L124 43 145 22 174 22 195 45 184 74 173 88 145 87Z"/><path fill="url(#vhViolet)" d="M142 47L158 31 178 48 171 67 146 66Z"/><path fill="#15152b" d="M148 54L158 49 169 54 166 61 151 61Z"/><path fill="url(#vhBlue)" d="M128 91L99 102 82 142 101 154 126 123 137 119 139 164 180 164 184 119 196 125 218 154 238 140 216 102 185 90Z"/><path fill="url(#vhViolet)" d="M140 92L159 83 179 93 174 136 159 149 143 136Z"/><path fill="#1c1740" d="M151 100L165 100 169 125 159 136 148 125Z"/><path fill="url(#vhBlue)" d="M139 163L125 199 134 222 152 222 160 185 169 222 188 222 197 199 180 163Z"/><path fill="url(#vhViolet)" d="M128 106L105 124 91 150 103 158 130 131M189 106L213 124 227 149 215 158 185 131"/></g><g fill="#d9f8ff"><circle cx="151" cy="55" r="2.5"/><circle cx="167" cy="55" r="2.5"/><path d="M159 93l5 10-5 10-5-10z"/></g><g fill="#bda1ff"><circle cx="48" cy="88" r="3"/><circle cx="264" cy="73" r="3"/><circle cx="72" cy="194" r="2.5"/><circle cx="248" cy="187" r="2.5"/></g></svg>`
+ };
+ const skills={
+  Gabriel:[
+   {level:1,name:'「SECOND IMPACT」',desc:'Converte a vantagem de um confronto em um segundo impacto.'},
+   {level:3,name:'「AFTERIMAGE」',desc:'Deixa um rastro que confunde a previsão do adversário.'},
+   {level:5,name:'「ECHO BREAK」',desc:'Amplifica uma leitura correta do movimento rival.'},
+   {level:10,name:'「AFTERGLOW REQUIEM」',desc:'Une precisão e impulso em uma sequência decisiva.'}
+  ],
+  Isabelle:[
+   {level:1,name:'「ORBITAL VEIL」',desc:'Lê os movimentos e fortalece uma previsão certeira.'},
+   {level:3,name:'「GRAVITY THREAD」',desc:'Altera o equilíbrio do confronto quando encontra uma abertura.'},
+   {level:5,name:'「CELESTIAL SHIFT」',desc:'Desvia a leitura rival e protege a própria ação.'},
+   {level:10,name:'「VELVET REQUIEM」',desc:'Alinha percepção e movimento em uma única resposta.'}
+  ]
+ };
+ let db=null,active='',ref=null,handler=null;
+ function getDb(){try{if(typeof cloudDb!=='undefined'&&cloudDb)return cloudDb}catch(e){}return null}
+ function getStage(level){return stages.filter(x=>level>=x.min).slice(-1)[0]||stages[0]}
+ function statValues(level,player){
+  const base=player==='Gabriel'?[68,62,55,64,58,82]:[62,70,63,60,72,86];
+  const growth=Math.min(28,Math.max(0,level-1)*3);
+  return base.map((v,i)=>Math.min(100,v+growth+(level>=5&&i===5?4:0)));
+ }
+ function draw(data){
+  const box=$('br-stand-system');if(!box)return;
+  if(!active){$('br-stand-name').textContent='Stand adormecido';$('br-stand-stage').textContent='DESPERTAR PENDENTE';$('br-stand-level').textContent='NÍVEL —';$('br-stand-description').textContent='Escolha seu perfil para revelar o potencial do seu Stand. Seu progresso acompanha sua jornada.';$('br-stand-visual').innerHTML='<div class="br-stand-visual-label">STAND VISUAL · AGUARDANDO DESPERTAR</div>';$('br-stand-visual').dataset.stage='1';$('br-stand-identity').innerHTML='';$('br-stand-stats').innerHTML='<div class="br-stand-empty" style="grid-column:1/-1">O Stand aguarda seu usuário.</div>';$('br-stand-skills').innerHTML='<div class="br-stand-empty">As habilidades serão reveladas conforme seu Stand evoluir.</div>';$('br-stand-foot').textContent='Selecione um perfil para começar seu despertar.';return}
+  const xp=Math.max(0,Number(data.xp||0)),level=Math.floor(xp/250)+1,stage=getStage(level),vals=statValues(level,active),labels=['PODER','VELOCIDADE','ALCANCE','RESISTÊNCIA','PRECISÃO','POTENCIAL'];
+  const identity=identities[active]||identities.Gabriel;
+  box.style.setProperty('--stand-primary',identity.color||'#b99aff');
+  box.style.setProperty('--stand-secondary',identity.secondaryColor||identity.color||'#7c9dff');
+  $('br-stand-name').textContent=identity.name;
+  const visual=$('br-stand-visual');visual.innerHTML=(portraits[active]||portraits.Gabriel)+'<div class="br-stand-visual-label">'+identity.name+' · '+stage.tag+'</div>';visual.dataset.stage=String(level>=10?4:level>=5?3:level>=3?2:1);
+  $('br-stand-stage').textContent=stage.tag;
+  $('br-stand-level').textContent='NÍVEL '+level;
+  $('br-stand-description').textContent=stage.desc;
+  $('br-stand-identity').innerHTML='<div class="br-stand-epithet">'+identity.epithet+'</div>';
+  $('br-stand-stats').innerHTML=labels.map((label,i)=>'<div class="br-stand-stat"><div class="br-stand-stat-head"><span>'+label+'</span><span>'+vals[i]+'/100</span></div><div class="br-stand-track"><i style="width:'+vals[i]+'%"></i></div></div>').join('');
+  $('br-stand-skills').innerHTML=(skills[active]||skills.Gabriel).map(skill=>{const unlocked=level>=skill.level;return '<div class="br-stand-skill '+(unlocked?'':'locked')+'"><div style="font-size:17px;line-height:1">'+(unlocked?'✦':'🔒')+'</div><div><b>'+skill.name+(unlocked?'':' · NÍVEL '+skill.level)+'</b><span>'+ (unlocked?skill.desc:'Continue acumulando experiência para revelar esta habilidade.')+'</span></div></div>'}).join('');
+  const next=stages.find(x=>x.min>level);$('br-stand-foot').textContent=next?'Próxima evolução: nível '+next.min+' · '+Math.max(0,next.min*250-xp)+' XP restantes.':'Forma máxima alcançada. Seu Stand chegou ao Requiem.';
+ }
+ function stop(){if(ref&&handler)ref.off('value',handler);ref=null;handler=null}
+ function watch(){stop();active=window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():'';if(!active){draw({});return}db=getDb();if(!db){draw({});$('br-stand-foot').textContent='Seu perfil está selecionado. O progresso será carregado quando a conexão estiver disponível.';return}ref=db.ref(ROOT+'/'+active);handler=ref.on('value',snap=>draw(snap.val()||{}),()=>{$('br-stand-foot').textContent='Não foi possível carregar os dados do Stand agora.'});}
+ document.addEventListener('click',e=>{if(e.target.closest('.bt-profile-choice'))setTimeout(watch,80)});
+ document.addEventListener('bt-profile-award',()=>setTimeout(watch,100));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch()});
+ watch();
+})();
+</script>
+
+<script id="requiem-studio-integration">
+(function(){
+ 'use strict';
+ const click=(source)=>{const el=document.getElementById(source);if(el)el.click();};
+ const profileBtn=document.getElementById('studio-profile-open');
+ const epBtn=document.getElementById('studio-ep-open');
+ const hdBtn=document.getElementById('studio-hd-open');
+ const activeLabel=document.getElementById('studio-active-profile');
+ function refreshProfileLabel(){
+   const name=(window.BizarreProfiles&&window.BizarreProfiles.getActive&&window.BizarreProfiles.getActive())||'';
+   if(activeLabel)activeLabel.textContent=name?name.toUpperCase():'NÃO SELECIONADO';
+ }
+ if(profileBtn)profileBtn.addEventListener('click',()=>{click('bt-profile-open');setTimeout(refreshProfileLabel,50);});
+ if(epBtn)epBtn.addEventListener('click',()=>click('ep-open'));
+ if(hdBtn)hdBtn.addEventListener('click',()=>click('hd-open'));
+ document.querySelectorAll('.bt-profile-choice').forEach(btn=>btn.addEventListener('click',()=>setTimeout(refreshProfileLabel,0)));
+ refreshProfileLabel();
+ document.addEventListener('bt-profile-award',()=>setTimeout(refreshProfileLabel,0));
+})();
+</script>
+
+
+
+
+<style id="bt-extra-studio-style">
+#jsa-pane-extras .bt-extra-muted{font-size:.76rem;color:#cbbbe6;line-height:1.55;margin:5px 0 12px}
+#jsa-pane-extras .bt-extra-sync{font:700 .65rem 'JetBrains Mono',monospace;color:#8ee8d0;margin-top:8px}
+#jsa-pane-extras .bt-extra-section{margin-top:12px}
+#jsa-pane-extras .bt-arcade-box{border:1px solid rgba(147,116,255,.3);border-radius:15px;padding:18px 12px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(112,83,205,.2),rgba(12,9,28,.8));}
+#jsa-pane-extras .bt-arcade-box.ready{background:radial-gradient(circle at 50% 0%,rgba(42,205,151,.28),rgba(12,9,28,.9));border-color:#55e7b5}
+#jsa-pane-extras .bt-arcade-status{font-weight:800;color:#eee5ff;font-size:.9rem;min-height:25px}
+#jsa-pane-extras .bt-arcade-result{font:900 2rem 'Cinzel',serif;color:#ffe885;margin:8px 0}
+#jsa-pane-extras .bt-extra-stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.7rem;color:#cbbbe6;margin-top:10px}
+#jsa-pane-extras .bt-extra-form{display:grid;gap:8px;margin:10px 0 14px}
+#jsa-pane-extras .bt-extra-form input,#jsa-pane-extras .bt-extra-form textarea,#jsa-pane-extras .bt-title-row select{width:100%;box-sizing:border-box;border:1px solid rgba(174,145,255,.3);border-radius:10px;background:#100c22;color:#f4edff;padding:11px;font:inherit;font-size:.78rem;outline:none}
+#jsa-pane-extras .bt-extra-form input:focus,#jsa-pane-extras .bt-extra-form textarea:focus,#jsa-pane-extras .bt-title-row select:focus{border-color:#a88cff}
+#jsa-pane-extras .bt-extra-form textarea{resize:vertical}
+#jsa-pane-extras .bt-extra-label{font-size:.68rem;color:#cbbbe6}
+#jsa-pane-extras .bt-extra-inline{grid-template-columns:48px 1fr}
+#jsa-pane-extras .bt-extra-inline input:nth-child(3),#jsa-pane-extras .bt-extra-inline button{grid-column:1/-1}
+#jsa-pane-extras .bt-extra-list,#jsa-pane-extras .bt-map-list{display:grid;gap:8px}
+#jsa-pane-extras .bt-extra-item{border:1px solid rgba(174,145,255,.2);background:rgba(17,12,36,.72);border-radius:12px;padding:11px}
+#jsa-pane-extras .bt-extra-item strong{display:block;color:#ffe7a0;font-size:.8rem;margin-bottom:4px}
+#jsa-pane-extras .bt-extra-item p{margin:0;color:#d0c4e5;font-size:.72rem;line-height:1.5;white-space:pre-wrap}
+#jsa-pane-extras .bt-extra-item small{display:block;color:#9c8db9;font-size:.62rem;margin-top:7px}
+#jsa-pane-extras .bt-extra-item button{margin-top:8px}
+#jsa-pane-extras .bt-photo-label{display:block;font-size:.74rem;color:#d9c9f5;padding:10px 12px;border:1px dashed rgba(174,145,255,.35);border-radius:10px;text-align:center;cursor:pointer}
+#jsa-pane-extras #bt-place-photo{width:100%;font-size:.7rem;color:#cbbbe6}
+#jsa-pane-extras .bt-photo-preview img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:7px}
+#jsa-pane-extras .bt-place-photo{width:100%;max-height:210px;object-fit:cover;border-radius:10px;margin:0 0 9px;display:block}
+#jsa-pane-extras .bt-relic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#jsa-pane-extras .bt-relic{border:1px solid rgba(174,145,255,.25);border-radius:12px;padding:12px;background:linear-gradient(145deg,rgba(67,48,105,.38),rgba(16,12,34,.9));min-width:0}
+#jsa-pane-extras .bt-relic-icon{font-size:1.5rem}
+#jsa-pane-extras .bt-relic strong{display:block;color:#ffe7a0;font-size:.75rem;margin:5px 0}
+#jsa-pane-extras .bt-relic p{font-size:.67rem;color:#cbbbe6;line-height:1.45;margin:0}
+#jsa-pane-extras .bt-title-row{display:grid;grid-template-columns:95px 1fr;gap:8px;align-items:center;margin:9px 0}
+#jsa-pane-extras .bt-title-row label{font-size:.72rem;color:#ffe7a0;font-weight:800}
+#jsa-pane-extras .bt-empty{color:#9889b5;font-size:.72rem;text-align:center;padding:13px;border:1px dashed rgba(174,145,255,.2);border-radius:10px}
+@media(max-width:420px){#jsa-pane-extras .bt-relic-grid{grid-template-columns:1fr}#jsa-pane-extras .bt-title-row{grid-template-columns:1fr}}
+</style>
+<script id="bt-extra-studio-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id), ROOT='couples/isabelle_e_gabriel_2026/extras', STORE='bizarre_timeline_extras_v1';
+ const names=['Gabriel','Isabelle']; let db=null, data={capsules:{},relics:{},places:{},arcade:{}};
+ const sync=$('bt-extra-sync');
+ function connect(){try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}return false}
+ function safeParse(v){try{return JSON.parse(v||'{}')}catch(e){return {}}}
+ function localSave(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){}}
+ function normalize(v){v=v&&typeof v==='object'?v:{};return {capsules:v.capsules||{},relics:v.relics||{},places:v.places||{},arcade:v.arcade||{}}}
+ function id(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function active(){return window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():'Gabriel'}
+ function write(path,value){localSave();if(db&&path){db.ref(ROOT+'/'+path).set(value).then(()=>{sync.textContent='☁️ Salvo e sincronizado'}).catch(()=>{sync.textContent='Salvo neste aparelho.'})}else if(!db)sync.textContent='Salvo neste aparelho.';render()}
+ function render(){renderCapsules();renderRelics();renderPlaces();renderArcade()}
+ function renderCapsules(){const host=$('bt-cap-list'),items=Object.entries(data.capsules).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));if(!items.length){host.innerHTML='<div class="bt-empty">Ainda não tem nenhuma.</div>';return}host.innerHTML=items.map(([key,c])=>{const open=Date.now()>=new Date(c.unlockAt+'T00:00:00').getTime();return '<article class="bt-extra-item"><strong>⏳ '+escapeHtml(c.title||'Mensagem para o futuro')+'</strong><p>'+(open?escapeHtml(c.message):'🔒 Esta cápsula ainda está lacrada. Ela poderá ser aberta em '+escapeHtml(new Date(c.unlockAt+'T00:00:00').toLocaleDateString('pt-BR'))+'.')+'</p><small>Criada por '+escapeHtml(c.by||'Alguém')+' · '+(open?'DESLACRADA':'LACRADA')+'</small></article>'}).join('')}
+ function renderRelics(){const host=$('bt-relic-grid'),items=Object.entries(data.relics).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));if(!items.length){host.innerHTML='<div class="bt-empty" style="grid-column:1/-1">Ainda não tem nada aqui.</div>';return}host.innerHTML=items.map(([key,r])=>'<article class="bt-relic"><div class="bt-relic-icon">'+escapeHtml(r.icon||'✦')+'</div><strong>'+escapeHtml(r.name)+'</strong><p>'+escapeHtml(r.desc)+'</p><button class="jsa-btn-secondary" data-remove-relic="'+escapeHtml(key)+'" type="button">Remover</button></article>').join('')}
+ function renderPlaces(){const host=$('bt-map-list'),items=Object.entries(data.places).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));if(!items.length){host.innerHTML='<div class="bt-empty">Nenhum lugar por enquanto.</div>';return}host.innerHTML=items.map(([key,p])=>'<article class="bt-extra-item">'+(p.photo?'<img class="bt-place-photo" src="'+p.photo+'" alt="Foto de '+escapeHtml(p.name)+'">':'')+'<strong>📍 '+escapeHtml(p.name)+'</strong><p>'+escapeHtml(p.note||'')+'</p><small>'+(p.date?new Date(p.date+'T00:00:00').toLocaleDateString('pt-BR'):'Data não informada')+'</small><button class="jsa-btn-secondary" data-remove-place="'+escapeHtml(key)+'" type="button">Remover</button></article>').join('')}
+ function renderArcade(){const p=active(),scores=data.arcade||{},mine=Number((scores[p]||{}).best||0),all=Math.max(0,...names.map(n=>Number((scores[n]||{}).best||0)));$('bt-arcade-personal').textContent=mine?mine+' ms':'—';$('bt-arcade-best').textContent=all?all+' ms':'—'}
+ function addCapsule(){const title=$('bt-cap-title').value.trim(),message=$('bt-cap-message').value.trim(),date=$('bt-cap-date').value;if(!title||!message||!date){sync.textContent='Falta preencher alguma coisa.';return}if(new Date(date+'T00:00:00').getTime()<=new Date(new Date().toDateString()).getTime()){sync.textContent='Escolhe uma data futura.';return}const key=id();data.capsules[key]={title,message,unlockAt:date,by:active(),createdAt:Date.now()};$('bt-cap-title').value='';$('bt-cap-message').value='';$('bt-cap-date').value='';write('capsules/'+key,data.capsules[key])}
+ function addRelic(){const name=$('bt-relic-name').value.trim(),desc=$('bt-relic-desc').value.trim(),icon=$('bt-relic-icon').value.trim()||'✦';if(!name||!desc){sync.textContent='Coloca um nome e uma descrição.';return}const key=id();data.relics[key]={name,desc,icon,createdAt:Date.now(),by:active()};$('bt-relic-name').value='';$('bt-relic-desc').value='';write('relics/'+key,data.relics[key])}
+ function compressPlacePhoto(file){return new Promise((resolve,reject)=>{if(!file){resolve('');return}if(!file.type||!file.type.startsWith('image/')){reject(new Error('Escolhe uma imagem.'));return}const reader=new FileReader();reader.onerror=()=>reject(new Error('Não consegui abrir essa foto.'));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Essa imagem não abriu.'));img.onload=()=>{const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);const dataUrl=canvas.toDataURL('image/jpeg',.72);if(dataUrl.length>420000){reject(new Error('Essa foto ficou muito grande. Escolhe outra imagem menor.'));return}resolve(dataUrl)};img.src=reader.result};reader.readAsDataURL(file)})}
+ async function addPlace(){const name=$('bt-place-name').value.trim(),note=$('bt-place-note').value.trim(),date=$('bt-place-date').value,file=$('bt-place-photo').files[0];if(!name){sync.textContent='Coloca o nome do lugar.';return}const btn=$('bt-place-add');btn.disabled=true;btn.textContent='Guardando...';try{const photo=await compressPlacePhoto(file),key=id();data.places[key]={name,note,date,photo,createdAt:Date.now(),by:active()};$('bt-place-name').value='';$('bt-place-note').value='';$('bt-place-date').value='';$('bt-place-photo').value='';$('bt-place-photo-preview').hidden=true;$('bt-place-photo-preview').innerHTML='';write('places/'+key,data.places[key])}catch(err){sync.textContent=err.message||'Não consegui guardar a foto.'}finally{btn.disabled=false;btn.textContent='＋ Marcar lugar'}}
+ $('bt-cap-save').addEventListener('click',addCapsule);$('bt-relic-add').addEventListener('click',addRelic);$('bt-place-add').addEventListener('click',addPlace);
+ $('bt-place-photo').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0],box=$('bt-place-photo-preview');if(!file){box.hidden=true;box.innerHTML='';return}const reader=new FileReader();reader.onload=()=>{box.innerHTML='<img src="'+reader.result+'" alt="Prévia da foto">';box.hidden=false};reader.readAsDataURL(file)});
+ document.addEventListener('click',e=>{const r=e.target.closest('[data-remove-relic]'),p=e.target.closest('[data-remove-place]');if(r&&confirm('Remover esta relíquia do inventário compartilhado?')){delete data.relics[r.dataset.removeRelic];localSave();if(db)db.ref(ROOT+'/relics/'+r.dataset.removeRelic).remove().catch(()=>{});render()}if(p&&confirm('Remover este lugar do mapa compartilhado?')){delete data.places[p.dataset.removePlace];localSave();if(db)db.ref(ROOT+'/places/'+p.dataset.removePlace).remove().catch(()=>{});render()}});
+ let arcadeState='idle',startAt=0,timer=null;const arcadeBox=$('bt-arcade-box'),arcadeStatus=$('bt-arcade-status'),arcadeResult=$('bt-arcade-result'),arcadeBtn=$('bt-arcade-start');
+ function resetArcade(){arcadeState='idle';clearTimeout(timer);arcadeBox.classList.remove('ready');arcadeStatus.textContent='Bora testar?';arcadeResult.textContent='—';arcadeBtn.textContent='⏱ Iniciar desafio'}
+ arcadeBtn.addEventListener('click',()=>{if(arcadeState==='waiting'){clearTimeout(timer);arcadeState='idle';arcadeStatus.textContent='Você antecipou! Tente novamente.';arcadeResult.textContent='FALSA PARTIDA';arcadeBtn.textContent='↻ Tentar de novo';return}if(arcadeState==='ready'){const ms=Math.max(1,Date.now()-startAt);arcadeState='done';arcadeBox.classList.remove('ready');arcadeStatus.textContent='Tempo de reação';arcadeResult.textContent=ms+' ms';const p=active();data.arcade=data.arcade||{};data.arcade[p]=data.arcade[p]||{best:0};if(!data.arcade[p].best||ms<data.arcade[p].best)data.arcade[p].best=ms;write('arcade/'+p,data.arcade[p]);arcadeBtn.textContent='↻ Jogar novamente';return}arcadeState='waiting';arcadeStatus.textContent='Aguarde o sinal verde…';arcadeResult.textContent='…';arcadeBtn.textContent='Não toque ainda!';timer=setTimeout(()=>{if(arcadeState!=='waiting')return;arcadeState='ready';startAt=Date.now();arcadeBox.classList.add('ready');arcadeStatus.textContent='AGORA! TOQUE!';arcadeResult.textContent='GO!';arcadeBtn.textContent='⚡ TOCAR!'},1200+Math.random()*2600)});
+ // A reaction result is captured from the same button; a fresh run is always available.
+ function init(){data=normalize(safeParse(localStorage.getItem(STORE)));localSave();if(connect()){sync.textContent='Conectando ao universo compartilhado…';const ref=db.ref(ROOT);ref.on('value',snap=>{const remote=snap.val();if(remote){data=normalize(remote);localSave();render();sync.textContent='☁️ Sincronizado'}else{ref.set(data).catch(()=>{});sync.textContent='Preparando...'}},()=>{sync.textContent='Sem conexão. Salvo neste aparelho.'})}else sync.textContent='Salvo neste aparelho.';render();$('bt-cap-date').min=new Date(Date.now()+86400000).toISOString().slice(0,10);$('bt-place-date').max=new Date().toISOString().slice(0,10)}
+ init();document.addEventListener('bt-profile-award',renderArcade);
+})();
+</script>
+
 </body>
 </html>
