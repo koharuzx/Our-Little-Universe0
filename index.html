@@ -2325,6 +2325,15 @@ body[data-season="halloween"] #bt-season-banner{background:rgba(12,5,12,.88);bor
   </div>
 </header>
 
+<!-- PRESENÇA DO CASAL · STATUS COMPARTILHADO -->
+<div class="bt-presence-bar" id="bt-presence-bar" aria-live="polite">
+  <div class="bt-presence-inner">
+    <span class="bt-presence-person" id="bt-presence-gabriel"><i></i><b>Gabriel</b><small>offline</small></span>
+    <span class="bt-presence-separator">·</span>
+    <span class="bt-presence-person" id="bt-presence-isabelle"><i></i><b>Isabelle</b><small>offline</small></span>
+  </div>
+</div>
+
 <!-- Main Workspace -->
 <main class="stage">
 
@@ -6542,22 +6551,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <div class="bt-map-list" id="bt-map-list"></div>
         </section>
 
-        <!-- EXPANSÃO: STAND LINK -->
-        <section class="jsa-card bt-extra-section" id="bt-expansion-core">
-          <div class="bt-expansion-kicker">✦ CONEXÃO ENTRE OS DOIS APARELHOS</div>
-          <h2 class="bt-expansion-title">STAND<br><em>LINK</em></h2>
-          <p class="bt-extra-muted">Uma ligação em tempo real entre os dois aparelhos. Quando os dois estiverem online e ativarem seus núcleos, uma ressonância será registrada.</p>
-          <div class="bt-expansion-status" id="bt-expansion-status">Inicializando rede...</div>
 
-          <div class="bt-expansion-module" id="bt-stand-link">
-            <div class="bt-expansion-head"><span>01 / CONEXÃO EM TEMPO REAL</span><b>「STAND LINK」</b></div>
-            <div class="bt-link-orbit" id="bt-link-orbit"><i></i><i></i><i></i><strong>LINK</strong></div>
-            <div class="bt-link-players"><div><b>GABRIEL</b><span id="bt-link-gabriel">Aguardando...</span></div><div><b>ISABELLE</b><span id="bt-link-isabelle">Aguardando...</span></div></div>
-            <div class="bt-link-meta" id="bt-link-meta">A conexão aparece quando os dois aparelhos abrem o Requiem Studio.</div>
-            <button class="jsa-btn-primary" id="bt-link-activate" type="button">✦ Ativar meu núcleo</button>
-            <div class="bt-link-history" id="bt-link-history">Ressonâncias registradas: 0</div>
-          </div>
-        </section>
 
 
       </div>
@@ -7733,98 +7727,46 @@ body[data-season="anniversary"] #bt-season-banner{background:linear-gradient(110
 })();
 </script>
 
-<script id="bt-expansion-systems">
+
+
+<style id="bt-presence-style">
+.bt-presence-bar{position:relative;z-index:40;width:100%;background:linear-gradient(90deg,rgba(15,9,29,.97),rgba(24,15,43,.97),rgba(15,9,29,.97));border-bottom:1px solid rgba(190,160,255,.22);box-shadow:0 5px 16px #0005;color:#eee7ff}
+.bt-presence-inner{max-width:1180px;margin:auto;min-height:39px;padding:7px 14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace}
+.bt-presence-person{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#dcd0f2;white-space:nowrap}
+.bt-presence-person i{width:7px;height:7px;border-radius:50%;background:#777;box-shadow:0 0 0 3px #7772;display:inline-block}
+.bt-presence-person small{font-size:9px;color:#9588aa}
+.bt-presence-person.is-online i{background:#48e39a;box-shadow:0 0 8px #48e39a,0 0 0 3px #48e39a22}
+.bt-presence-person.is-online small{color:#72e8b0}
+.bt-presence-person.is-offline i{background:#777;box-shadow:0 0 0 3px #7772}
+.bt-presence-person.is-me b{color:#fff}
+.bt-presence-separator{color:#75658f}
+@media(max-width:560px){.bt-presence-inner{gap:10px;padding:7px 8px}.bt-presence-person{font-size:9px;gap:5px}.bt-presence-person small{font-size:8px}}
+</style>
+<script id="bt-presence-script">
 (()=>{
  'use strict';
- const $=id=>document.getElementById(id),ROOT='couples/isabelle_e_gabriel_2026/expansion';
  const names=['Gabriel','Isabelle'];
- const client='standlink_'+Math.random().toString(36).slice(2)+Date.now().toString(36);
- let db=null,role='',presenceRef=null,heartbeat=null,linkData={},presenceListener=null,linkListener=null;
- const localRole=()=>{try{return window.BizarreProfiles&&window.BizarreProfiles.getActive&&window.BizarreProfiles.getActive()}catch(e){return ''}};
+ const key='bizarre_timeline_active_profile_v1';
+ const root='couples/isabelle_e_gabriel_2026/presence';
+ const client='presence_'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+ let db=null,role='',ref=null,heartbeat=null,listener=null,connected=false,lastData={};
+ const el=id=>document.getElementById(id);
+ function activeProfile(){try{return localStorage.getItem(key)||''}catch(e){return ''}}
  function connect(){try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}return false}
- function status(t){$('bt-expansion-status').textContent=t}
- function drawPresence(v){
-  names.forEach(n=>{const entries=Object.values(v[n]||{});const live=entries.some(x=>x&&x.online&&Date.now()-Number(x.lastSeen||0)<65000);$('bt-link-'+n.toLowerCase()).textContent=live?'● ONLINE':'○ OFFLINE'});
-  const both=names.every(n=>Object.values(v[n]||{}).some(x=>x&&x.online&&Date.now()-Number(x.lastSeen||0)<65000));
-  $('bt-link-orbit').classList.toggle('connected',both);
-  $('bt-link-meta').textContent=both?'Os dois Stands estão presentes. A ressonância pode ser ativada.':'Quando os dois aparelhos estiverem com o Studio aberto, a ligação ficará pronta.';
- }
- function drawLink(){
-  const count=Number(linkData.resonances||0);$('bt-link-history').textContent='Ressonâncias registradas: '+count;
-  const active=linkData.activations||{},mine=active[role]&&Date.now()-Number(active[role].at||0)<300000;
-  $('bt-link-activate').textContent=mine?'✓ Núcleo ativado · aguardando o outro':'✦ Ativar meu núcleo';
-  $('bt-link-activate').disabled=!db||!role||!!mine;
- }
- function stopPresence(){
-  if(heartbeat){clearInterval(heartbeat);heartbeat=null;}
-  if(presenceRef){presenceRef.onDisconnect().cancel().catch(()=>{});presenceRef.remove().catch(()=>{});presenceRef=null;}
- }
- function startPresence(){
-  if(!db||!role)return;
-  if(presenceRef)stopPresence();
-  const ref=db.ref(ROOT+'/presence/'+role+'/'+client);presenceRef=ref;
-  const beat=()=>{if(!document.hidden)ref.set({id:client,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP,profile:role}).catch(()=>{});};
-  ref.onDisconnect().remove().catch(()=>{});beat();heartbeat=setInterval(beat,25000);
- }
- const RESET_VERSION='standlink_clean_start_20261228';
- async function resetLinkOnce(){
-  // Zera somente o histórico/ativações do Stand Link uma única vez nesta publicação.
-  // A transação impede que dois celulares façam o reset duas vezes.
-  const ref=db.ref(ROOT+'/link');
-  const tx=await ref.transaction(current=>{
-   current=current&&typeof current==='object'?current:{};
-   if(current.resetVersion===RESET_VERSION)return;
-   return {resetVersion:RESET_VERSION,resonances:0,activations:{}};
-  });
-  return tx.committed || (tx.snapshot.val()||{}).resetVersion===RESET_VERSION;
- }
- async function bind(){
-  if(!db){status('Firebase indisponível · conecte à internet para usar o Stand Link.');return;}
-  status('☁ Preparando o Stand Link...');
-  try{
-   await resetLinkOnce();
-   status('☁ Conectado ao Firebase · histórico reiniciado. Aguardando os dois usuários.');
-  }catch(e){
-   status('Firebase conectado, mas não foi possível reiniciar o histórico. Verifique as permissões do banco.');
-  }
-  if(presenceListener)db.ref(ROOT+'/presence').off('value',presenceListener);
-  if(linkListener)db.ref(ROOT+'/link').off('value',linkListener);
-  presenceListener=s=>drawPresence(s.val()||{});linkListener=s=>{linkData=s.val()||{};drawLink();};
-  db.ref(ROOT+'/presence').on('value',presenceListener);
-  db.ref(ROOT+'/link').on('value',linkListener);
-  startPresence();drawLink();
- }
- async function activateLink(){
-  if(!db||!role)return;
-  const button=$('bt-link-activate');button.disabled=true;
-  try{
-   await db.ref(ROOT+'/link/activations/'+role).set({at:firebase.database.ServerValue.TIMESTAMP,client});
-   const other=role==='Gabriel'?'Isabelle':'Gabriel';
-   const snap=await db.ref(ROOT+'/link/activations').once('value'),a=snap.val()||{};
-   const mine=a[role],theirs=a[other];
-   if(mine&&theirs&&Date.now()-Number(mine.at||0)<300000&&Date.now()-Number(theirs.at||0)<300000){
-    const token=[a.Gabriel&&a.Gabriel.at,a.Isabelle&&a.Isabelle.at].join('_');
-    const tx=await db.ref(ROOT+'/link/lastResonance').transaction(current=>current&&current.token===token?undefined:{token,at:firebase.database.ServerValue.TIMESTAMP,by:'both'});
-    if(tx.committed){await db.ref(ROOT+'/link/resonances').transaction(v=>Number(v||0)+1);$('bt-link-meta').textContent='RESSONÂNCIA COMPLETA · os dois núcleos responderam.';}
-    else $('bt-link-meta').textContent='Esta ressonância já foi registrada. A próxima ligação poderá começar depois de uma nova ativação.';
-   }else $('bt-link-meta').textContent='Seu núcleo foi ativado. Aguardando a outra metade da conexão.';
-  }catch(e){$('bt-link-meta').textContent='Não foi possível sincronizar. Verifique a conexão.';}
-  drawLink();
- }
- function adoptSelectedProfile(){
-  const next=localRole();if(!names.includes(next)||next===role)return;
-  stopPresence();role=next;startPresence();drawLink();
- }
- $('bt-link-activate').addEventListener('click',activateLink);
- document.addEventListener('click',e=>{if(e.target.closest('.bt-profile-choice'))setTimeout(adoptSelectedProfile,100)});
- document.addEventListener('bt-profile-award',adoptSelectedProfile);
- document.addEventListener('visibilitychange',()=>{if(!db||!role)return;if(document.hidden){if(presenceRef)presenceRef.remove().catch(()=>{});}else startPresence();});
- window.addEventListener('online',()=>{if(!db&&connect()&&names.includes(role))bind();});
- window.addEventListener('beforeunload',stopPresence);
- role=localRole();
- if(!names.includes(role)){role='';$('bt-link-activate').disabled=true;status('Selecione Gabriel ou Isabelle no painel de perfis para ativar o Stand Link.');}
- else if(connect())bind();else status('Firebase indisponível · o Stand Link aguarda conexão.');
- drawLink();
+ function isLive(entry){return !!(entry&&entry.online&&Date.now()-Number(entry.lastSeen||0)<65000)}
+ function paint(data){lastData=data||{};names.forEach(name=>{const node=el('bt-presence-'+name.toLowerCase());if(!node)return;const entries=Object.values(lastData[name]||{});const live=entries.some(isLive);node.classList.toggle('is-online',live);node.classList.toggle('is-offline',!live);node.classList.toggle('is-me',role===name);const small=node.querySelector('small');if(small)small.textContent=live?'online':'offline';});}
+ function stop(){if(heartbeat){clearInterval(heartbeat);heartbeat=null}if(ref){ref.onDisconnect().cancel().catch(()=>{});ref.remove().catch(()=>{});ref=null}}
+ function beat(){if(!ref||document.hidden)return;ref.set({client,online:true,lastSeen:firebase.database.ServerValue.TIMESTAMP,profile:role}).catch(()=>{});}
+ function start(){if(!db||!names.includes(role)||document.hidden)return;if(ref)stop();ref=db.ref(root+'/'+role+'/'+client);ref.onDisconnect().remove().catch(()=>{});beat();heartbeat=setInterval(beat,20000)}
+ function setRole(){const next=activeProfile();if(!names.includes(next)){role='';stop();paint(lastData);return}if(next===role)return;stop();role=next;start();paint(lastData)}
+ function init(){if(!connect())return;db.ref('.info/connected').on('value',snap=>{connected=snap.val()===true;if(connected){if(!listener){listener=s=>paint(s.val()||{});db.ref(root).on('value',listener)}setRole();}else{stop();paint(lastData)}});setRole();}
+ document.addEventListener('click',e=>{if(e.target.closest('.bt-profile-choice'))setTimeout(setRole,120)});
+ window.addEventListener('storage',e=>{if(e.key===key)setRole()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else setRole()});
+ window.addEventListener('online',()=>{if(!db)init()});
+ window.addEventListener('beforeunload',stop);
+ setInterval(()=>paint(lastData),15000);
+ init();
 })();
 </script>
 
