@@ -2371,6 +2371,7 @@ body {
         <div class="dos-actions">
           <button class="btn-jojo" onclick="toggleDrawer()">+ Registrar neste dia</button>
           <button class="btn-ghost" onclick="goToday()">Ir para Hoje</button>
+          <button class="btn-ghost" id="deleteMemoryBtn" onclick="deleteMemory()" style="display:none;border-color:#ff5b83;color:#ff9ab3;">🗑️ Excluir momento</button>
         </div>
 
         <div class="drawer" id="editorDrawer">
@@ -3400,6 +3401,10 @@ function selectDay(key, closeEditor = true) {
   }
 
   const rec = lookupRecord(key);
+  const deleteBtn = document.getElementById('deleteMemoryBtn');
+  if (deleteBtn) {
+    deleteBtn.style.display = Object.prototype.hasOwnProperty.call(customVault, key) ? 'inline-flex' : 'none';
+  }
   const box = document.getElementById('dossierBox');
   const mediaBox = document.getElementById('dosMediaBox');
   const mediaInner = document.getElementById('dosMediaInner');
@@ -3565,6 +3570,42 @@ function saveMemory() {
   if (document.getElementById('fSealBtd')) document.getElementById('fSealBtd').checked = false;
   stagedPhoto = '';
   selectDay(selKey);
+}
+
+// Exclui somente o registro personalizado do dia selecionado.
+// A remoção é aplicada no aparelho atual e no Firebase, para refletir nos dois celulares.
+async function deleteMemory() {
+  const key = selKey;
+  if (!Object.prototype.hasOwnProperty.call(customVault, key)) {
+    alert('Não existe um momento personalizado para excluir nesta data.');
+    return;
+  }
+
+  const record = customVault[key];
+  const label = (record && record.title) ? `“${record.title}”` : 'este momento';
+  const confirmed = confirm(`Tem certeza de que deseja excluir ${label} de ${key}?\n\nA exclusão também será sincronizada com o outro celular quando a nuvem estiver conectada.`);
+  if (!confirmed) return;
+
+  // Atualiza primeiro o estado local para que o listener remoto não restaure o item.
+  delete customVault[key];
+  try {
+    localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault));
+  } catch (e) {}
+
+  // remove() apaga a chave no Realtime Database; não sobrescreve os demais momentos.
+  if (cloudDb) {
+    try {
+      await cloudDb.ref('couples/' + COUPLE_ROOM_ID + '/vault/' + key).remove();
+      updateSyncBadge(true, '☁️ Exclusão sincronizada');
+    } catch (e) {
+      updateSyncBadge(false, '⚠️ Exclusão só no aparelho');
+      alert('O momento foi removido deste aparelho, mas não foi possível confirmar a exclusão na nuvem. Conecte-se à internet e tente novamente.');
+    }
+  } else {
+    updateSyncBadge(false, '📱 Exclusão só no aparelho');
+  }
+
+  selectDay(key);
 }
 
 // 6. Export & Import Backup
