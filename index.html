@@ -2305,6 +2305,118 @@ main.stage{
 @media(prefers-reduced-motion:reduce){.bt-theme-mode-btn{transition:none}}
 </style>
 
+
+<style id="br-stand-evolution-cinematic">
+/* Evolução visual em camadas: desperto, evoluído e Requiem */
+.br-stand-visual,.br-stand-preview-art{isolation:isolate}
+.br-stand-visual:before,.br-stand-preview-art:before{z-index:0;pointer-events:none}
+.br-stand-visual:after,.br-stand-preview-art:after{z-index:0;pointer-events:none}
+.br-stand-visual svg,.br-stand-preview-art svg{z-index:2}
+.br-stand-visual-label{z-index:5}
+.br-stand-visual[data-stage="2"],.br-stand-preview-modal[data-stage="2"] .br-stand-preview-art{
+ background-image:radial-gradient(ellipse at 50% 55%,#f4d27b22,transparent 58%),linear-gradient(180deg,#090813aa,#100b1ddd)
+}
+.br-stand-visual[data-stage="2"] svg,.br-stand-preview-modal[data-stage="2"] .br-stand-preview-art svg{
+ animation:brAwakenFloat 3.3s ease-in-out infinite;filter:drop-shadow(0 0 17px var(--stand-primary,#f3c96b))
+}
+.br-stand-visual[data-stage="3"],.br-stand-preview-modal[data-stage="3"] .br-stand-preview-art{
+ background-image:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--stand-primary,#f3c96b) 30%,transparent),transparent 66%),linear-gradient(135deg,#100b1d,#17102a 48%,#080711)
+}
+.br-stand-visual[data-stage="3"]:before,.br-stand-preview-modal[data-stage="3"] .br-stand-preview-art:before{
+ width:210px;height:210px;border-width:2px;border-style:dashed;animation:brEvolutionSpin 7s linear infinite;box-shadow:0 0 22px var(--stand-primary,#f3c96b),inset 0 0 22px var(--stand-secondary,#f3c96b)
+}
+.br-stand-visual[data-stage="3"]:after,.br-stand-preview-modal[data-stage="3"] .br-stand-preview-art:after{
+ width:260px;height:130px;border-width:2px;animation:brEvolutionSpin 5s linear infinite reverse;box-shadow:0 0 20px var(--stand-secondary,#f3c96b)
+}
+.br-stand-visual[data-stage="3"] svg,.br-stand-preview-modal[data-stage="3"] .br-stand-preview-art svg{
+ animation:brEvolvedFloat 2.7s ease-in-out infinite;filter:drop-shadow(0 0 12px var(--stand-primary,#f3c96b)) drop-shadow(0 0 25px var(--stand-secondary,#f3c96b))
+}
+.br-stand-visual[data-stage="4"],.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art{
+ background-image:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--stand-primary,#f3c96b) 35%,transparent),transparent 68%),linear-gradient(135deg,#080711,#21152e 50%,#080711);
+ animation:brRequiemBackdrop 5s ease-in-out infinite
+}
+.br-stand-visual[data-stage="4"]:before,.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art:before{
+ width:230px;height:230px;border:3px double var(--stand-primary,#f3c96b);box-shadow:0 0 16px var(--stand-primary,#f3c96b),0 0 48px var(--stand-secondary,#f3c96b),inset 0 0 26px var(--stand-primary,#f3c96b);animation:brRequiemCrown 8s linear infinite
+}
+.br-stand-visual[data-stage="4"]:after,.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art:after{
+ width:280px;height:140px;border:2px solid var(--stand-secondary,#f3c96b);box-shadow:0 0 25px var(--stand-secondary,#f3c96b),inset 0 0 18px var(--stand-primary,#f3c96b);animation:brRequiemCrown 4s linear infinite reverse
+}
+.br-stand-visual[data-stage="4"] svg,.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art svg{
+ animation:brRequiemAscend 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px var(--stand-primary,#f3c96b)) drop-shadow(0 0 28px var(--stand-secondary,#f3c96b)) drop-shadow(0 0 42px var(--stand-primary,#f3c96b))
+}
+.br-stand-visual[data-stage="4"] .br-stand-visual-label{letter-spacing:.22em;text-shadow:0 0 8px var(--stand-primary),0 0 18px var(--stand-secondary)}
+/* A identidade de cada Stand colore toda a cena */
+.br-stand-visual[data-player="Gabriel"],.br-stand-preview-modal[data-player="Gabriel"] .br-stand-preview-art{--stand-primary:#f3c96b;--stand-secondary:#fff0a6}
+.br-stand-visual[data-player="Isabelle"],.br-stand-preview-modal[data-player="Isabelle"] .br-stand-preview-art{--stand-primary:#70caff;--stand-secondary:#bd8cff}
+.br-stand-visual[data-effect="g-requiem"]{background-image:radial-gradient(ellipse at 50% 50%,#f5c95a66,transparent 70%),linear-gradient(135deg,#100b12,#33200b,#090711)}
+.br-stand-visual[data-effect="i-requiem"]{background-image:radial-gradient(ellipse at 50% 50%,#70caff55,#bd8cff22 48%,transparent 72%),linear-gradient(135deg,#080b19,#211638,#080711)}
+@keyframes brAwakenFloat{0%,100%{transform:translateY(3px) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+@keyframes brEvolvedFloat{0%,100%{transform:translateY(2px) scale(1) rotate(-.5deg)}50%{transform:translateY(-9px) scale(1.055) rotate(.5deg)}}
+@keyframes brEvolutionSpin{to{transform:rotate(360deg)}}
+@keyframes brRequiemCrown{to{transform:rotate(360deg)}}
+@keyframes brRequiemAscend{0%,100%{transform:translateY(2px) scale(1);filter:drop-shadow(0 0 13px var(--stand-primary)) drop-shadow(0 0 25px var(--stand-secondary))}50%{transform:translateY(-11px) scale(1.07);filter:drop-shadow(0 0 24px var(--stand-primary)) drop-shadow(0 0 42px var(--stand-secondary))}}
+@keyframes brRequiemBackdrop{0%,100%{filter:brightness(.95)}50%{filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){.br-stand-visual,.br-stand-visual:before,.br-stand-visual:after,.br-stand-visual svg,.br-stand-preview-art,.br-stand-preview-art:before,.br-stand-preview-art:after,.br-stand-preview-art svg{animation:none!important}}
+</style>
+
+<style id="br-stand-requiem-transformation">
+.br-stand-visual[data-stage="4"] .br-requiem-armor,.br-stand-preview-modal[data-stage="4"] .br-requiem-armor{transform-origin:160px 120px;animation:brArmorAwaken 3.2s ease-in-out infinite}
+.br-stand-visual[data-stage="4"] .br-requiem-wings,.br-stand-preview-modal[data-stage="4"] .br-requiem-wings{transform-origin:160px 120px;animation:brWingsPulse 2.8s ease-in-out infinite}
+.br-stand-visual[data-stage="4"] .br-requiem-sigil,.br-stand-preview-modal[data-stage="4"] .br-requiem-sigil{transform-origin:160px 113px;animation:brSigilSpin 12s linear infinite}
+.br-stand-visual[data-stage="4"] svg,.br-stand-preview-modal[data-stage="4"] svg{overflow:visible}
+@keyframes brArmorAwaken{0%,100%{filter:brightness(1);transform:translateY(0)}50%{filter:brightness(1.5);transform:translateY(-2px)}}
+@keyframes brWingsPulse{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes brSigilSpin{to{transform:rotate(360deg)}}
+</style>
+
+<style id="br-stand-preview-target-form">
+.br-stand-preview-modal[data-player="Gabriel"] .br-stand-preview-art{--stand-primary:#f3c96b;--stand-secondary:#fff0a6}
+.br-stand-preview-modal[data-player="Isabelle"] .br-stand-preview-art{--stand-primary:#70caff;--stand-secondary:#bd8cff}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art{min-height:260px;overflow:visible}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art svg{width:min(100%,370px);max-height:280px}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art:before{width:230px;height:230px}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art:after{width:280px;height:140px}
+</style>
+
+<style id="br-requiem-aura-overdrive">
+.br-stand-visual[data-stage="4"],.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 48%,#fff9 0%,transparent 13%),
+ radial-gradient(ellipse at 50% 52%,var(--stand-primary) 0%,transparent 35%),
+ radial-gradient(ellipse at 50% 50%,var(--stand-secondary) 0%,transparent 64%),
+ conic-gradient(from 0deg at 50% 50%,#100b1d,#33204b,#090711,#243a5b,#100b1d)!important;
+ box-shadow:inset 0 0 45px var(--stand-primary),inset 0 0 95px var(--stand-secondary),0 0 28px var(--stand-primary),0 0 65px var(--stand-secondary)!important;
+}
+.br-stand-visual[data-stage="4"] svg,.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art svg{
+ position:relative;z-index:4;transform-origin:50% 55%;
+ animation:brOverdriveStand 2.2s ease-in-out infinite!important;
+ filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 17px var(--stand-primary)) drop-shadow(0 0 34px var(--stand-secondary)) drop-shadow(0 0 58px var(--stand-primary))!important;
+}
+.br-requiem-energy{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.br-requiem-energy:before,.br-requiem-energy:after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--stand-primary);box-shadow:0 0 16px var(--stand-primary),inset 0 0 16px var(--stand-secondary)}
+.br-requiem-energy:before{width:68%;aspect-ratio:1;animation:brEnergyRing 4s linear infinite}
+.br-requiem-energy:after{width:92%;height:42%;border-color:var(--stand-secondary);animation:brEnergyRing 6s linear infinite reverse}
+.br-requiem-energy i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 7px 3px var(--stand-primary),0 0 18px 5px var(--stand-secondary);transform:rotate(calc(var(--n)*22.5deg)) translateY(-110px);animation:brEnergyOrbit calc(1.3s + (var(--n)*.09s)) linear infinite;opacity:.9}
+.br-requiem-energy i:nth-child(3n){width:3px;height:3px;animation-direction:reverse}
+.br-requiem-energy i:nth-child(4n){transform:rotate(calc(var(--n)*22.5deg)) translateY(-75px);animation-duration:2.1s}
+.br-requiem-energy b{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px var(--stand-primary),0 0 35px 14px var(--stand-secondary);animation:brEnergySpark 1.2s ease-in-out infinite}
+.br-requiem-energy b:nth-of-type(1){margin:-80px 0 0 -105px;animation-delay:-.3s}
+.br-requiem-energy b:nth-of-type(2){margin:55px 0 0 95px;animation-delay:-.8s}
+.br-requiem-energy b:nth-of-type(3){margin:72px 0 0 -90px;animation-delay:-.5s}
+.br-requiem-energy.gold{--stand-primary:#ffd45e;--stand-secondary:#fff4b0}
+.br-requiem-energy.violet{--stand-primary:#71dcff;--stand-secondary:#c49aff}
+.br-stand-visual[data-stage="4"] .br-stand-visual-label{z-index:7;padding:5px 9px;border-radius:5px;background:#080711bb;box-shadow:0 0 20px var(--stand-primary);text-shadow:0 0 8px var(--stand-primary),0 0 18px var(--stand-secondary)}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art{min-height:300px;overflow:hidden}
+.br-stand-preview-modal[data-stage="4"] .br-stand-preview-art svg{max-height:275px;width:min(100%,390px)}
+.br-stand-preview-panel h3{text-shadow:0 0 12px var(--preview-color),0 0 24px var(--preview-color)}
+.br-stand-preview-panel p{display:none!important}
+@keyframes brOverdriveStand{0%,100%{transform:translateY(2px) scale(1);filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 17px var(--stand-primary)) drop-shadow(0 0 34px var(--stand-secondary))}50%{transform:translateY(-9px) scale(1.075);filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 28px var(--stand-primary)) drop-shadow(0 0 58px var(--stand-secondary))}}
+@keyframes brEnergyRing{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.8);opacity:.25}50%{opacity:1}100%{transform:translate(-50%,-50%) rotate(360deg) scale(1.15);opacity:.25}}
+@keyframes brEnergyOrbit{0%{margin-left:0;opacity:.2}50%{opacity:1}100%{margin-left:8px;opacity:.2}}
+@keyframes brEnergySpark{0%,100%{transform:scale(.35);opacity:.3}50%{transform:scale(1.5);opacity:1}}
+@media(prefers-reduced-motion:reduce){.br-requiem-energy,.br-stand-visual[data-stage="4"] svg{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="bt-season-fx" aria-hidden="true"></div>
@@ -7568,6 +7680,55 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 })();
 </script>
 
+
+<style id="br-stand-preview-style">
+.br-stand-skill{position:relative;align-items:center;gap:10px}.br-stand-skill-copy{min-width:0;flex:1}
+.br-stand-preview{flex:0 0 auto;border:1px solid var(--stand-primary,#b99aff);background:transparent;color:var(--stand-primary,#b99aff);border-radius:999px;padding:7px 10px;font:800 9px inherit;letter-spacing:.08em;cursor:pointer}
+.br-stand-preview-modal{position:fixed;inset:0;z-index:99999;background:rgba(5,3,15,.84);display:grid;place-items:center;padding:18px;backdrop-filter:blur(8px)}
+.br-stand-preview-panel{width:min(420px,100%);border:1px solid var(--preview-color,#b99aff);border-radius:20px;background:linear-gradient(145deg,#171327,#090812);color:#f7f2ff;padding:20px;text-align:center;box-shadow:0 0 35px rgba(150,120,255,.2)}
+.br-stand-preview-panel h3{margin:4px 0 8px;font-size:18px;letter-spacing:.06em}.br-stand-preview-panel p{margin:8px 0;color:#c9c1d8;font-size:12px;line-height:1.5}
+.br-stand-preview-art{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}.br-stand-preview-art svg{height:155px;width:100%;max-width:220px;filter:drop-shadow(0 0 12px var(--preview-color,#b99aff));animation:brStandPreviewFloat 2.4s ease-in-out infinite}
+.br-stand-preview-art:before,.br-stand-preview-art:after{content:"";position:absolute;width:150px;height:150px;border:1px solid var(--preview-color,#b99aff);border-radius:50%;opacity:.5;animation:brStandPreviewOrbit 4s linear infinite}.br-stand-preview-art:after{width:112px;height:112px;animation-direction:reverse;opacity:.3}
+.br-stand-preview-modal[data-player="Gabriel"] .br-stand-preview-art:before{border-style:dashed}.br-stand-preview-modal[data-player="Isabelle"] .br-stand-preview-art:before{border-width:3px;border-color:#70caff}
+.br-stand-preview-close{margin-top:12px;border:0;border-radius:999px;padding:11px 20px;background:var(--preview-color,#b99aff);color:#100d18;font-weight:900;cursor:pointer}
+@keyframes brStandPreviewFloat{0%,100%{transform:translateY(3px) scale(.98)}50%{transform:translateY(-5px) scale(1.03)}}@keyframes brStandPreviewOrbit{to{transform:rotate(360deg)}}
+@media(max-width:420px){.br-stand-preview{padding:6px 8px;font-size:8px}.br-stand-skill{gap:7px}}
+</style>
+
+<style id="br-stand-ability-effects">
+/* AFTERGLOW — efeitos dourados */
+.br-stand-visual[data-effect="g-second"]:after,
+.br-stand-preview-modal[data-effect="g-second"] .br-stand-preview-art:after{border:3px solid #f3c96b;box-shadow:0 0 18px #f3c96b88;animation:brSecondPulse 2s ease-out infinite}
+.br-stand-visual[data-effect="g-afterimage"] svg,
+.br-stand-preview-modal[data-effect="g-afterimage"] svg{filter:drop-shadow(9px 0 0 #f3c96b66) drop-shadow(-7px 0 0 #f3c96b33) drop-shadow(0 0 15px #f3c96b99)}
+.br-stand-visual[data-effect="g-echo"]:before,
+.br-stand-preview-modal[data-effect="g-echo"] .br-stand-preview-art:before{border-width:3px;box-shadow:0 0 18px #f3c96b99;animation:brEchoWave 1.8s ease-in-out infinite}
+.br-stand-visual[data-effect="g-requiem"],
+.br-stand-preview-modal[data-effect="g-requiem"] .br-stand-preview-art{box-shadow:inset 0 0 45px #f3c96b55,0 0 22px #f3c96b33}
+.br-stand-visual[data-effect="g-requiem"]:before,
+.br-stand-preview-modal[data-effect="g-requiem"] .br-stand-preview-art:before{border-width:3px;box-shadow:0 0 25px #f3c96b;animation-duration:3s}
+.br-stand-visual[data-effect="g-requiem"] svg,
+.br-stand-preview-modal[data-effect="g-requiem"] svg{filter:drop-shadow(0 0 22px #f3c96b);animation-duration:2.2s}
+/* VELVET HALO — efeitos azul/violeta */
+.br-stand-visual[data-effect="i-orbital"]:before,
+.br-stand-preview-modal[data-effect="i-orbital"] .br-stand-preview-art:before{border:2px solid #65caff;box-shadow:0 0 16px #65caff99;animation-duration:5s}
+.br-stand-visual[data-effect="i-gravity"]:after,
+.br-stand-preview-modal[data-effect="i-gravity"] .br-stand-preview-art:after{border:2px dashed #bd8cff;box-shadow:0 0 18px #bd8cff88;animation-duration:7s}
+.br-stand-visual[data-effect="i-celestial"],
+.br-stand-preview-modal[data-effect="i-celestial"] .br-stand-preview-art{background:radial-gradient(ellipse at 50% 50%,#70caff55,transparent 65%),linear-gradient(180deg,#090813aa,#100b1ddd)}
+.br-stand-visual[data-effect="i-celestial"] svg,
+.br-stand-preview-modal[data-effect="i-celestial"] svg{filter:drop-shadow(0 0 18px #70caff) drop-shadow(0 0 9px #bd8cff);animation-duration:3s}
+.br-stand-visual[data-effect="i-requiem"],
+.br-stand-preview-modal[data-effect="i-requiem"] .br-stand-preview-art{box-shadow:inset 0 0 45px #a78bfa66,0 0 24px #70caff44}
+.br-stand-visual[data-effect="i-requiem"]:before,
+.br-stand-preview-modal[data-effect="i-requiem"] .br-stand-preview-art:before{width:205px;height:205px;border:3px double #70caff;box-shadow:0 0 24px #a78bfa;animation-duration:2.8s}
+.br-stand-visual[data-effect="i-requiem"]:after,
+.br-stand-preview-modal[data-effect="i-requiem"] .br-stand-preview-art:after{border:2px solid #bd8cff;animation-duration:3.5s}
+.br-stand-visual[data-effect="i-requiem"] svg,
+.br-stand-preview-modal[data-effect="i-requiem"] svg{filter:drop-shadow(0 0 22px #a78bfa) drop-shadow(0 0 12px #70caff);animation-duration:2.1s}
+@keyframes brSecondPulse{0%{transform:scale(.65);opacity:.9}100%{transform:scale(1.45);opacity:.08}}
+@keyframes brEchoWave{0%,100%{transform:scale(.85);opacity:.25}50%{transform:scale(1.18);opacity:.85}}
+</style>
 <script id="beyond-requiem-stand-system">
 (function(){
  'use strict';
@@ -7587,18 +7748,50 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   Gabriel:`<svg viewBox="0 0 320 240" role="img" aria-label="Afterglow, Stand dourado e grafite"><defs><linearGradient id="agGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".48" stop-color="#d69b35"/><stop offset="1" stop-color="#75451b"/></linearGradient><linearGradient id="agDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55515f"/><stop offset="1" stop-color="#11101b"/></linearGradient><radialGradient id="agAura"><stop stop-color="#f6c85f" stop-opacity=".55"/><stop offset="1" stop-color="#f6c85f" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="126" rx="100" ry="105" fill="url(#agAura)"/><g fill="none" stroke="#f3c96b" stroke-width="2" opacity=".8"><path d="M35 165Q70 35 155 24Q250 15 286 135"/><path d="M50 195Q115 225 185 200T278 180"/></g><g stroke="#f7d77e" stroke-width="2" stroke-linejoin="round"><path fill="url(#agDark)" d="M132 69L121 48 145 24 174 27 194 51 183 76 174 89 143 87Z"/><path fill="url(#agGold)" d="M139 48L158 34 178 49 172 67 145 68Z"/><path fill="#171520" d="M147 55L158 49 169 55 166 62 150 62Z"/><path fill="url(#agDark)" d="M126 91L98 104 83 145 102 155 124 125 135 120 140 165 181 165 187 119 200 128 216 155 236 143 215 102 185 90Z"/><path fill="url(#agGold)" d="M140 92L158 83 179 93 173 137 158 149 143 137Z"/><path fill="#201a24" d="M151 101L165 101 168 126 158 135 148 125Z"/><path fill="url(#agDark)" d="M139 164L124 199 133 222 151 222 160 185 169 222 190 222 197 199 179 164Z"/><path fill="url(#agGold)" d="M128 107L105 125 91 151 103 158 130 132M188 108L211 126 226 151 214 159 185 132"/></g><g fill="#fff0ad"><circle cx="151" cy="56" r="2.4"/><circle cx="166" cy="56" r="2.4"/><path d="M158 94l5 9-5 9-5-9z"/></g><path d="M75 83l18-15m137 15l18-15M64 178l-18 12m210-12l18 12" stroke="#f3c96b" stroke-width="3" stroke-linecap="round"/></svg>`,
   Isabelle:`<svg viewBox="0 0 320 240" role="img" aria-label="Velvet Halo, Stand azul e violeta"><defs><linearGradient id="vhBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8f4ff"/><stop offset=".45" stop-color="#398bdc"/><stop offset="1" stop-color="#18336f"/></linearGradient><linearGradient id="vhViolet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c4ff"/><stop offset=".5" stop-color="#9b63ed"/><stop offset="1" stop-color="#48246f"/></linearGradient><radialGradient id="vhAura"><stop stop-color="#7d67ff" stop-opacity=".55"/><stop offset="1" stop-color="#4caaff" stop-opacity="0"/></radialGradient></defs><ellipse cx="160" cy="125" rx="110" ry="106" fill="url(#vhAura)"/><g fill="none" stroke-width="3" opacity=".9"><ellipse cx="160" cy="119" rx="132" ry="48" stroke="#6acbff" transform="rotate(-23 160 119)"/><ellipse cx="160" cy="119" rx="119" ry="39" stroke="#c58bff" transform="rotate(28 160 119)"/></g><g stroke="#b8a2ff" stroke-width="2" stroke-linejoin="round"><path fill="url(#vhBlue)" d="M136 67L124 43 145 22 174 22 195 45 184 74 173 88 145 87Z"/><path fill="url(#vhViolet)" d="M142 47L158 31 178 48 171 67 146 66Z"/><path fill="#15152b" d="M148 54L158 49 169 54 166 61 151 61Z"/><path fill="url(#vhBlue)" d="M128 91L99 102 82 142 101 154 126 123 137 119 139 164 180 164 184 119 196 125 218 154 238 140 216 102 185 90Z"/><path fill="url(#vhViolet)" d="M140 92L159 83 179 93 174 136 159 149 143 136Z"/><path fill="#1c1740" d="M151 100L165 100 169 125 159 136 148 125Z"/><path fill="url(#vhBlue)" d="M139 163L125 199 134 222 152 222 160 185 169 222 188 222 197 199 180 163Z"/><path fill="url(#vhViolet)" d="M128 106L105 124 91 150 103 158 130 131M189 106L213 124 227 149 215 158 185 131"/></g><g fill="#d9f8ff"><circle cx="151" cy="55" r="2.5"/><circle cx="167" cy="55" r="2.5"/><path d="M159 93l5 10-5 10-5-10z"/></g><g fill="#bda1ff"><circle cx="48" cy="88" r="3"/><circle cx="264" cy="73" r="3"/><circle cx="72" cy="194" r="2.5"/><circle cx="248" cy="187" r="2.5"/></g></svg>`
  };
+
+ function requiemPortrait(player, svg){
+  if(!svg || !svg.includes('</svg>')) return svg;
+  const gold = player==='Gabriel';
+  const armor = gold ? `
+   <g class="br-requiem-armor" stroke="#fff0ad" stroke-width="2" stroke-linejoin="round">
+    <path fill="#f4c85d" d="M126 91L103 83 88 95 105 119 131 111 142 126 137 91Z M194 91L217 83 232 95 215 119 189 111 178 126 183 91Z"/>
+    <path fill="#fff0a8" d="M145 91L160 78 175 91 171 135 160 148 149 135Z"/>
+    <path fill="#9c641e" d="M151 101L160 91 169 101 166 119 160 128 154 119Z"/>
+    <path fill="#f9d878" d="M144 26L160 5 176 26 169 43 151 43Z"/>
+    <path fill="#fff4bd" d="M155 17L160 9 165 17 160 31Z"/>
+    <path fill="none" stroke="#fff0a8" stroke-width="4" d="M108 91L82 61 98 57 125 80M212 91L238 61 222 57 195 80"/>
+    <path fill="#d69b35" d="M133 165L120 201 131 231 151 231 160 193 169 231 190 231 200 201 187 165Z"/>
+   </g>
+   <g fill="none" stroke="#fff0a8" stroke-width="2"><path d="M160 44V72M148 151L160 162 172 151M118 116L96 139M202 116L224 139"/><circle cx="160" cy="113" r="7" fill="#fff0a8"/></g>
+   <g fill="#fff0a8"><path d="M52 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM268 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>` : `
+   <g class="br-requiem-armor" stroke="#d9f8ff" stroke-width="2" stroke-linejoin="round">
+    <path fill="#70caff" d="M126 91L103 82 87 96 105 120 132 111 142 126 137 91Z M194 91L217 82 233 96 215 120 188 111 178 126 183 91Z"/>
+    <path fill="#bd8cff" d="M145 91L160 77 175 91 171 135 160 149 149 135Z"/>
+    <path fill="#25205a" d="M151 101L160 91 169 101 166 120 160 129 154 120Z"/>
+    <path fill="#70caff" d="M144 26L160 4 176 26 169 43 151 43Z"/>
+    <path fill="#e8fbff" d="M155 17L160 8 165 17 160 31Z"/>
+    <path fill="none" stroke="#bd8cff" stroke-width="4" d="M108 91L82 60 98 57 125 80M212 91L238 60 222 57 195 80"/>
+    <path fill="#5e4aab" d="M133 165L120 201 131 231 151 231 160 193 169 231 190 231 200 201 187 165Z"/>
+   </g>
+   <g fill="none" stroke="#d9f8ff" stroke-width="2"><path d="M160 44V72M148 151L160 163 172 151M118 116L96 139M202 116L224 139"/><circle cx="160" cy="113" r="7" fill="#d9f8ff"/></g>
+   <g fill="#bd8cff"><path d="M52 40l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM268 38l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>`;
+  const wings = gold
+   ? `<g fill="none" stroke="#f3c96b" stroke-width="3" opacity=".9"><path d="M125 112Q70 24 30 65Q62 68 83 112Q44 95 20 122Q72 116 103 151"/><path d="M195 112Q250 24 290 65Q258 68 237 112Q276 95 300 122Q248 116 217 151"/></g>`
+   : `<g fill="none" stroke="#70caff" stroke-width="3" opacity=".9"><path d="M125 112Q70 20 26 62Q63 68 84 113Q45 94 17 127Q73 118 104 153"/><path d="M195 112Q250 20 294 62Q257 68 236 113Q275 94 303 127Q247 118 216 153"/></g>`;
+  return svg.replace('</svg>', `<g class="br-requiem-wings">${wings}</g>${armor}<g class="br-requiem-sigil"><circle cx="160" cy="113" r="17" fill="none" stroke="${gold?'#fff0a8':'#d9f8ff'}" stroke-width="2"/><path d="M160 89L166 107 184 113 166 119 160 137 154 119 136 113 154 107Z" fill="none" stroke="${gold?'#fff0a8':'#d9f8ff'}" stroke-width="2"/></g></svg>`);
+ }
  const skills={
   Gabriel:[
-   {level:1,name:'「SECOND IMPACT」',desc:'Converte a vantagem de um confronto em um segundo impacto.'},
-   {level:3,name:'「AFTERIMAGE」',desc:'Deixa um rastro que confunde a previsão do adversário.'},
-   {level:5,name:'「ECHO BREAK」',desc:'Amplifica uma leitura correta do movimento rival.'},
-   {level:10,name:'「AFTERGLOW REQUIEM」',desc:'Une precisão e impulso em uma sequência decisiva.'}
+   {level:1,name:'「SECOND IMPACT」',effect:'g-second',desc:'Desbloqueia um pulso dourado que se expande atrás do AFTERGLOW.'},
+   {level:3,name:'「AFTERIMAGE」',effect:'g-afterimage',desc:'Desbloqueia rastros dourados que acompanham os movimentos do Stand.'},
+   {level:5,name:'「ECHO BREAK」',effect:'g-echo',desc:'Desbloqueia ondas de energia que atravessam a aura do AFTERGLOW.'},
+   {level:10,name:'「AFTERGLOW REQUIEM」',effect:'g-requiem',desc:'Desbloqueia a aura Requiem: brilho intenso e órbitas aceleradas.'}
   ],
   Isabelle:[
-   {level:1,name:'「ORBITAL VEIL」',desc:'Lê os movimentos e fortalece uma previsão certeira.'},
-   {level:3,name:'「GRAVITY THREAD」',desc:'Altera o equilíbrio do confronto quando encontra uma abertura.'},
-   {level:5,name:'「CELESTIAL SHIFT」',desc:'Desvia a leitura rival e protege a própria ação.'},
-   {level:10,name:'「VELVET REQUIEM」',desc:'Alinha percepção e movimento em uma única resposta.'}
+   {level:1,name:'「ORBITAL VEIL」',effect:'i-orbital',desc:'Desbloqueia um véu de anéis azuis que orbitam o VELVET HALO.'},
+   {level:3,name:'「GRAVITY THREAD」',effect:'i-gravity',desc:'Desbloqueia fios violetas de energia que cruzam sua aura.'},
+   {level:5,name:'「CELESTIAL SHIFT」',effect:'i-celestial',desc:'Desbloqueia um brilho celeste que percorre o Stand em ondas.'},
+   {level:10,name:'「VELVET REQUIEM」',effect:'i-requiem',desc:'Desbloqueia a forma Requiem: halo duplo e aura violeta pulsante.'}
   ]
  };
  let db=null,active='',ref=null,handler=null;
@@ -7617,13 +7810,15 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   box.style.setProperty('--stand-primary',identity.color||'#b99aff');
   box.style.setProperty('--stand-secondary',identity.secondaryColor||identity.color||'#7c9dff');
   $('br-stand-name').textContent=identity.name;
-  const visual=$('br-stand-visual');visual.innerHTML=(portraits[active]||portraits.Gabriel)+'<div class="br-stand-visual-label">'+identity.name+' · '+stage.tag+'</div>';visual.dataset.stage=String(level>=10?4:level>=5?3:level>=3?2:1);
+  const visual=$('br-stand-visual');visual.dataset.player=active;
+  const unlockedSkills=(skills[active]||skills.Gabriel).filter(skill=>level>=skill.level);
+  visual.dataset.effect=unlockedSkills.length?unlockedSkills[unlockedSkills.length-1].effect:'none';visual.innerHTML=(level>=10?requiemPortrait(active,portraits[active]||portraits.Gabriel)+requiemEnergy(active):(portraits[active]||portraits.Gabriel))+'<div class="br-stand-visual-label">'+identity.name+' · '+stage.tag+'</div>';visual.dataset.stage=String(level>=10?4:level>=5?3:level>=3?2:1);
   $('br-stand-stage').textContent=stage.tag;
   $('br-stand-level').textContent='NÍVEL '+level;
   $('br-stand-description').textContent=stage.desc;
   $('br-stand-identity').innerHTML='<div class="br-stand-epithet">'+identity.epithet+'</div>';
   $('br-stand-stats').innerHTML=labels.map((label,i)=>'<div class="br-stand-stat"><div class="br-stand-stat-head"><span>'+label+'</span><span>'+vals[i]+'/100</span></div><div class="br-stand-track"><i style="width:'+vals[i]+'%"></i></div></div>').join('');
-  $('br-stand-skills').innerHTML=(skills[active]||skills.Gabriel).map(skill=>{const unlocked=level>=skill.level;return '<div class="br-stand-skill '+(unlocked?'':'locked')+'"><div style="font-size:17px;line-height:1">'+(unlocked?'✦':'🔒')+'</div><div><b>'+skill.name+(unlocked?'':' · NÍVEL '+skill.level)+'</b><span>'+ (unlocked?skill.desc:'Continue acumulando experiência para revelar esta habilidade.')+'</span></div></div>'}).join('');
+  $('br-stand-skills').innerHTML=(skills[active]||skills.Gabriel).map((skill,index)=>{const unlocked=level>=skill.level;return '<div class="br-stand-skill '+(unlocked?'':'locked')+'"><div style="font-size:17px;line-height:1">'+(unlocked?'✦':'🔒')+'</div><div class="br-stand-skill-copy"><b>'+skill.name+(unlocked?'':' · NÍVEL '+skill.level)+'</b><span>'+ (unlocked?skill.desc:'Continue acumulando experiência para revelar esta habilidade.')+'</span></div><button type="button" class="br-stand-preview" data-skill-index="'+index+'">◉ PRÉVIA</button></div>'}).join('');
   const next=stages.find(x=>x.min>level);$('br-stand-foot').textContent=next?'Próxima evolução: nível '+next.min+' · '+Math.max(0,next.min*250-xp)+' XP restantes.':'Forma máxima alcançada. Seu Stand chegou ao Requiem.';
  }
  function stop(){if(ref&&handler)ref.off('value',handler);ref=null;handler=null}
@@ -7654,6 +7849,25 @@ function resetGame(){
  $('bt-stop-start').disabled=false;$('bt-stop-hit').disabled=true;
  ref.set({status:'lobby',resetAt:Date.now()}).then(()=>setStatus('Jogo reiniciado! Aguardando a próxima rodada.')).catch(e=>setStatus('Erro ao reiniciar: '+e.message));
 }
+
+
+ function requiemEnergy(player){
+  const tone=player==='Gabriel'?'gold':'violet';
+  return '<div class="br-requiem-energy '+tone+'" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<i style="--n:'+i+'"></i>').join('')+'<b></b><b></b><b></b></div>';
+ }
+ function closeSkillPreview(){const modal=$('br-stand-preview-modal');if(modal)modal.remove()}
+ function showSkillPreview(index){
+  const list=skills[active]||skills.Gabriel,skill=list[index];if(!skill)return;
+  closeSkillPreview();const identity=identities[active]||identities.Gabriel;
+  const xp=Number(window.BizarreProfiles&&window.BizarreProfiles.getXP?window.BizarreProfiles.getXP(active):0)||0;
+  const level=Math.floor(xp/250)+1,unlocked=level>=skill.level;
+  const modal=document.createElement('div');modal.id='br-stand-preview-modal';modal.className='br-stand-preview-modal';const previewStage=skill.level>=10?4:skill.level>=5?3:skill.level>=3?2:1;
+  modal.dataset.player=active;modal.dataset.stage=String(previewStage);modal.dataset.effect=skill.effect||'none';modal.style.setProperty('--preview-color',identity.color||'#b99aff');
+  modal.innerHTML='<div class="br-stand-preview-panel" role="dialog" aria-modal="true" aria-label="Prévia da habilidade"><div class="br-stand-preview-art">'+(previewStage===4?requiemPortrait(active,portraits[active]||portraits.Gabriel)+requiemEnergy(active):(portraits[active]||portraits.Gabriel))+'</div><h3>'+skill.name+'</h3><button type="button" class="br-stand-preview-close">FECHAR</button></div>';
+  document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.br-stand-preview-close'))closeSkillPreview()});
+ }
+ document.addEventListener('click',e=>{const btn=e.target.closest('.br-stand-preview');if(btn){e.preventDefault();showSkillPreview(Number(btn.dataset.skillIndex))}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSkillPreview()});
 function watch(){stop();active=window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():'';if(!active){draw({});return}db=getDb();if(!db){draw({});$('br-stand-foot').textContent='Seu perfil está selecionado. O progresso será carregado quando a conexão estiver disponível.';return}ref=db.ref(ROOT+'/'+active);handler=ref.on('value',snap=>draw(snap.val()||{}),()=>{$('br-stand-foot').textContent='Não foi possível carregar os dados do Stand agora.'});}
  document.addEventListener('click',e=>{if(e.target.closest('.bt-profile-choice'))setTimeout(watch,80)});
  document.addEventListener('bt-profile-award',()=>setTimeout(watch,100));
