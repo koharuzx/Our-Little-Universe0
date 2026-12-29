@@ -6672,6 +6672,31 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           </div>
           <div class="br-stand-foot" id="br-stand-foot">Selecione um perfil para começar seu despertar.</div>
         </div>
+
+        <section class="jsa-card" id="bt-tictactoe-game">
+  <div class="jsa-section-kicker">✦ REQUIEM STUDIO · JOGO ONLINE</div>
+  <div class="bt-ttt-heading">
+    <div><h3>JOGO DA VELHA <span>× O ×</span></h3><p>Uma partida entre dois Stands. Cada jogada aparece nos dois celulares.</p></div>
+    <div class="bt-ttt-mark">対</div>
+  </div>
+  <div class="bt-ttt-status" id="bt-ttt-status">Conectando à sala compartilhada…</div>
+  <div class="bt-ttt-score">
+    <div id="bt-ttt-player-x"><b id="bt-ttt-x-name">JOGADOR X</b><span id="bt-ttt-x-state">Aguardando</span></div>
+    <div id="bt-ttt-player-o"><b id="bt-ttt-o-name">JOGADOR O</b><span id="bt-ttt-o-state">Aguardando</span></div>
+  </div>
+  <div class="bt-ttt-turn" id="bt-ttt-turn">Aguardando uma nova partida</div>
+  <div class="bt-ttt-board" id="bt-ttt-board" role="group" aria-label="Tabuleiro do jogo da velha">
+    <button type="button" data-cell="0" aria-label="Casa 1"></button><button type="button" data-cell="1" aria-label="Casa 2"></button><button type="button" data-cell="2" aria-label="Casa 3"></button>
+    <button type="button" data-cell="3" aria-label="Casa 4"></button><button type="button" data-cell="4" aria-label="Casa 5"></button><button type="button" data-cell="5" aria-label="Casa 6"></button>
+    <button type="button" data-cell="6" aria-label="Casa 7"></button><button type="button" data-cell="7" aria-label="Casa 8"></button><button type="button" data-cell="8" aria-label="Casa 9"></button>
+  </div>
+  <div class="bt-ttt-actions">
+    <button class="jsa-btn-primary" id="bt-ttt-new" type="button">✦ NOVA PARTIDA</button>
+    <button class="jsa-btn-secondary" id="bt-ttt-reset" type="button">↺ REINICIAR TABULEIRO</button>
+  </div>
+  <div class="bt-ttt-result" id="bt-ttt-result">A cada partida, o X e o O são sorteados entre Gabriel e Isabelle. Escolham seus perfis e iniciem!</div>
+  <div class="bt-ttt-foot">Vitória: +150 XP · Derrota: +20 XP · Empate: +50 XP para cada. O progresso é salvo no perfil compartilhado.</div>
+</section>
         <section class="jsa-card bt-soul-card" id="bt-soul-connection" aria-live="polite">
           <div class="jsa-section-kicker">✧ CONEXÃO ESPIRITUAL · LINK ESTABELECIDO</div>
           <div class="bt-soul-stage" id="bt-soul-stage">
@@ -6684,12 +6709,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
           <div class="bt-soul-duration" id="bt-soul-duration" hidden></div>
         </section>
         <div class="jsa-card">
-          <div class="jsa-section-kicker">⚔️ ARENA ONLINE</div>
-          <p class="jsa-lead">King Crimson · Epitaph</p>
-          <p style="font-size:.78rem;color:#cbbbe6;line-height:1.55;margin:0 0 12px;">Crie uma sala, compartilhe o código e desafie quem está do outro lado. As jogadas e o resultado aparecem em tempo real nos dois celulares.</p>
-          <button class="jsa-btn-primary" id="studio-ep-open" type="button">👁 Abrir duelo online</button>
-        </div>
-        <div class="jsa-card">
           <div class="jsa-section-kicker">📖 MEMÓRIAS DO CASAL</div>
           <p class="jsa-lead">Heaven's Door</p>
           <p style="font-size:.78rem;color:#cbbbe6;line-height:1.55;margin:0 0 12px;">As páginas são montadas a partir das memórias do calendário compartilhado.</p>
@@ -6698,7 +6717,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         <div class="jsa-card" style="margin-bottom:0;">
           <div class="jsa-section-kicker">☁️ NOSSO UNIVERSO COMPARTILHADO</div>
           <div style="font-size:.76rem;color:#cbbbe6;line-height:1.65;">
-            <b style="color:#ffe885;">Fazem parte da nossa história:</b> memórias e calendário, recordes do ZA WARUDO!, salas e rodadas do Epitaph, além do progresso e das estatísticas de cada perfil.<br>
+            <b style="color:#ffe885;">Fazem parte da nossa história:</b> memórias e calendário, recordes do ZA WARUDO!, progresso e estatísticas de cada perfil.<br>
             <b style="color:#ffe885;">Preferências individuais:</b> o perfil escolhido e algumas opções visuais de cada aparelho.
           </div>
         </div>
@@ -7477,105 +7496,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 
 
-<style id="epitaph-game-style">
-.ep-launch{display:none!important}
-.ep-launch{position:fixed;right:14px;bottom:140px;z-index:105;border:1px solid rgba(130,105,220,.72);background:linear-gradient(145deg,rgba(30,22,55,.97),rgba(8,7,18,.97));color:#eee5ff;border-radius:999px;padding:11px 15px;font:800 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.07em;box-shadow:0 8px 28px #0009;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,border-color .2s}
-.ep-launch:hover{border-color:#bca4ff;transform:translateY(-2px)}
-.ep-overlay{position:fixed;inset:0;z-index:230;display:none;place-items:center;padding:12px;background:rgba(2,1,8,.88);backdrop-filter:blur(12px)}.ep-overlay.open{display:grid;animation:epFade .2s ease-out}
-.ep-window{width:min(680px,100%);max-height:92dvh;overflow:auto;position:relative;padding:clamp(15px,3vw,25px);border:1px solid #9d80e77a;border-radius:18px;background:radial-gradient(circle at 50% 0%,#30234e,#100d1e 58%,#090711);color:#f5efff;box-shadow:0 24px 90px #000d}
-.ep-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #a88be344;padding-bottom:13px;margin-bottom:15px}.ep-kicker{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#c3a9ff}.ep-top h2{margin:5px 0 0;color:#e4d6ff;font:800 clamp(20px,4vw,27px) Georgia,serif}.ep-close{width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff0b;color:white;font-size:20px;cursor:pointer;flex:none}
-.ep-intro,.ep-stage{border:1px solid #a88be344;border-radius:14px;background:#ffffff08;padding:15px}.ep-intro p,.ep-help{color:#c9c0d9;font-size:13px;line-height:1.55}.ep-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0}.ep-player{padding:11px;border:1px solid #ffffff22;border-radius:12px;text-align:center;background:#ffffff08}.ep-player strong{display:block;font:800 12px 'JetBrains Mono',monospace}.ep-player span{display:block;margin-top:5px;font-size:24px;font-weight:900;color:#d8c4ff}.ep-vs{font:800 11px 'JetBrains Mono',monospace;color:#a99abf}.ep-stage h3{margin:0 0 7px;color:#e7d9ff;font:700 19px Georgia,serif}.ep-stage p{margin:0 0 12px;color:#c9c0d9;font-size:13px;line-height:1.5}.ep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ep-choice{min-height:82px;border:1px solid #8f78c866;border-radius:12px;background:linear-gradient(145deg,#302448,#171126);color:#f3eaff;padding:10px 7px;cursor:pointer;font-weight:800;transition:transform .15s,border-color .15s}.ep-choice:hover{transform:translateY(-2px);border-color:#d0baff}.ep-choice:disabled{opacity:.45;cursor:not-allowed}.ep-choice b{display:block;font-size:23px;margin-bottom:5px}.ep-choice small{font-size:10px;color:#c9bddf}.ep-choice.selected{border-color:#e4d1ff;background:linear-gradient(145deg,#58417d,#241a38);box-shadow:0 0 0 2px #b99aff33}.ep-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:13px}.ep-btn{border:1px solid #ad91eb88;border-radius:10px;background:linear-gradient(120deg,#7052a7,#382751);color:#fff;padding:10px 15px;font-weight:800;cursor:pointer}.ep-btn.secondary{background:#ffffff0b;border-color:#ffffff30}.ep-btn:disabled{opacity:.4;cursor:not-allowed}.ep-note{min-height:18px;margin-top:10px;text-align:center;color:#c7b7e7;font-size:12px}.ep-result{margin-top:13px;padding:13px;border:1px solid #b99aff55;border-radius:12px;background:#130f20;text-align:center}.ep-result strong{display:block;color:#e7d8ff;font:800 16px Georgia,serif;margin-bottom:6px}.ep-result p{margin:4px 0;color:#d0c5e2;font-size:12px;line-height:1.5}.ep-history{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.ep-dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff22;font:700 10px 'JetBrains Mono',monospace}.ep-dot.win{background:#3b795b55;border-color:#70d9a2}.ep-dot.loss{background:#8a3d4c55;border-color:#e58a9a}.ep-dot.draw{background:#78643d55;border-color:#d8bd75}.ep-cloud{font:10px 'JetBrains Mono',monospace;color:#b9a8d8;text-align:center;margin-top:12px}
-.ep-label{display:block;margin:14px 0 6px;color:#c9b8e6;font:10px 'JetBrains Mono',monospace;letter-spacing:.08em}.ep-input{width:100%;min-width:0;border:1px solid #9d80e777;border-radius:10px;background:#100c1c;color:#f4ecff;padding:12px;font:700 13px 'JetBrains Mono',monospace;outline:none}.ep-input:focus{border-color:#d4bdff;box-shadow:0 0 0 2px #b99aff22}.ep-join{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px}.ep-roombar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #a88be344;border-radius:10px;background:#ffffff08;font:10px 'JetBrains Mono',monospace;color:#d8c8f0}.ep-roombar .ep-btn{padding:7px 10px;font-size:10px}.ep-stage .ep-choice.selected{border-color:#e4d1ff;background:linear-gradient(145deg,#58417d,#241a38);box-shadow:0 0 0 2px #b99aff33}@media(max-width:430px){.ep-join{grid-template-columns:1fr}.ep-join .ep-btn{width:100%}}
-@keyframes epFade{from{opacity:0}to{opacity:1}}@media(max-width:600px){.ep-launch{right:9px;bottom:130px;padding:10px 12px;font-size:9px}.ep-grid{gap:6px}.ep-choice{min-height:76px;font-size:12px}.ep-choice small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.ep-overlay.open{animation:none}.ep-launch,.ep-choice{transition:none}}
-</style>
-<button class="ep-launch" id="ep-open" type="button">👁 KING CRIMSON · EPITAPH</button>
-<section class="ep-overlay" id="ep-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ep-title">
- <div class="ep-window">
-  <header class="ep-top"><div><div class="ep-kicker">「KING CRIMSON」 · EPITAPH</div><h2 id="ep-title">O futuro já foi previsto.</h2></div><button class="ep-close" id="ep-close" type="button" aria-label="Fechar">×</button></header>
-  <div class="ep-intro" id="ep-intro">
-   <p>Agora o Epitaph é um duelo online: cada um joga no próprio celular. As escolhas ficam ocultas até os dois confirmarem.</p>
-   <p><b>Regras:</b> Ataque vence Finta; Finta vence Defesa; Defesa vence Ataque. Acertar a previsão vale um ponto extra. Primeiro a vencer 3 rodadas ganha.</p>
-   <label class="ep-label" for="ep-role">Seu personagem ao criar a sala</label>
-   <select id="ep-role" class="ep-input"><option value="Gabriel">Gabriel</option><option value="Isabelle">Isabelle</option></select>
-   <div class="ep-actions"><button class="ep-btn" id="ep-create" type="button">✦ Criar sala online</button></div>
-   <div class="ep-join"><input id="ep-code" class="ep-input" maxlength="6" autocomplete="off" placeholder="CÓDIGO DA SALA" aria-label="Código da sala"><button class="ep-btn secondary" id="ep-join" type="button">Entrar na sala</button></div>
-   <div class="ep-note" id="ep-lobby-note" aria-live="polite">Crie uma sala e envie o código para Isabelle — ou entre com o código dela.</div>
-  </div>
-  <div class="ep-roombar" id="ep-roombar" hidden><span id="ep-room-label">SALA —</span><span id="ep-you-label">Você: —</span><button class="ep-btn secondary" id="ep-leave" type="button">Sair</button></div>
-  <div class="ep-score" id="ep-score" hidden><div class="ep-player"><strong>ISABELLE</strong><span id="ep-isa-score">0</span></div><div class="ep-vs">VS</div><div class="ep-player"><strong>GABRIEL</strong><span id="ep-gab-score">0</span></div></div>
-  <div class="ep-stage" id="ep-stage" hidden><h3 id="ep-turn-title">Preparando o confronto</h3><p id="ep-turn-desc">Escolha sua ação e tente prever a jogada do adversário.</p><div class="ep-help" id="ep-help">1. Escolha sua ação. 2. Preveja a ação do adversário.</div><div class="ep-grid" id="ep-moves"></div><div class="ep-note" id="ep-note" aria-live="polite">Aguardando…</div><div class="ep-actions"><button class="ep-btn" id="ep-confirm" type="button" disabled>Confirmar jogada</button><button class="ep-btn secondary" id="ep-reset" type="button">Voltar ao início</button></div></div>
-  <div class="ep-result" id="ep-result" hidden aria-live="polite"></div>
-  <div class="ep-cloud" id="ep-cloud">Conectando ao Firebase…</div>
- </div>
-</section>
-<script id="epitaph-game-script">
-(function(){
- 'use strict';
- const $=id=>document.getElementById(id);
- const overlay=$('ep-overlay'),intro=$('ep-intro'),stage=$('ep-stage'),scoreBox=$('ep-score'),result=$('ep-result');
- const names=['Isabelle','Gabriel'],labels={attack:'Ataque',feint:'Finta',guard:'Defesa'},icons={attack:'⚔️',feint:'🌀',guard:'🛡️'},beats={attack:'feint',feint:'guard',guard:'attack'};
- const ROOM_ROOT='couples/isabelle_e_gabriel_2026/epitaph/rooms';
- let db=null,roomRef=null,roomCode='',role='',clientId='',roomData=null,selectedMove=null,selectedPrediction=null,selectedAbility='none',unsubscribe=null,submitting=false,combatLevel=1;
- const idKey='isabelle_jojo_epitaph_client_v2';
- try{clientId=localStorage.getItem(idKey)||'';if(!clientId){clientId='p_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(idKey,clientId)}}catch(e){clientId='p_'+Math.random().toString(36).slice(2)}
- function setNote(t){$('ep-lobby-note').textContent=t}
- function setGameNote(t){$('ep-note').textContent=t}
- function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';connectDb()}
- function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=''}
- function connectDb(){if(db)return true;try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}$('ep-cloud').textContent='Firebase indisponível. Verifique a conexão e tente novamente.';return false}
- function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let out='';for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
- function showLobby(message){if(unsubscribe){unsubscribe();unsubscribe=null}roomRef=null;roomCode='';role='';roomData=null;intro.hidden=false;stage.hidden=true;scoreBox.hidden=true;$('ep-roombar').hidden=true;result.hidden=true;$('ep-create').disabled=false;$('ep-join').disabled=false;if(message)setNote(message)}
- async function createRoom(){if(!connectDb()){setNote('Não foi possível conectar ao Firebase.');return}const chosenRole=(window.BizarreProfiles&&window.BizarreProfiles.getActive())||$('ep-role').value;const code=randomCode();const ref=db.ref(ROOM_ROOT+'/'+code);$('ep-create').disabled=true;setNote('Criando sua sala…');const payload={code,createdAt:firebase.database.ServerValue.TIMESTAMP,status:'waiting',currentRound:1,players:{[chosenRole]:{id:clientId,joinedAt:firebase.database.ServerValue.TIMESTAMP}},rounds:{}};try{const tx=await ref.transaction(current=>current===null?payload:undefined);if(!tx.committed){$('ep-create').disabled=false;setNote('Código ocupado. Tente criar outra sala.');return}attachRoom(ref,code,chosenRole)}catch(e){$('ep-create').disabled=false;setNote('Falha ao criar sala: '+(e.message||'verifique as regras do Firebase.'))}}
- async function joinRoom(){if(!connectDb()){setNote('Não foi possível conectar ao Firebase.');return}const code=$('ep-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){setNote('Digite o código de 6 caracteres.');return}const ref=db.ref(ROOM_ROOT+'/'+code);$('ep-join').disabled=true;setNote('Procurando sala…');try{let assigned='';const tx=await ref.transaction(current=>{if(!current)return;const players=current.players||{};const existing=names.find(n=>players[n]&&players[n].id===clientId);if(existing){assigned=existing;return current}if(current.status!=='waiting')return;const preferred=(window.BizarreProfiles&&window.BizarreProfiles.getActive())||$('ep-role').value;if(players[preferred])return;assigned=preferred;current.players=current.players||{};current.players[preferred]={id:clientId,joinedAt:firebase.database.ServerValue.TIMESTAMP};current.status='playing';return current});if(!tx.committed||!assigned){$('ep-join').disabled=false;setNote('Sala não encontrada, cheia ou partida já iniciada. Confira o código.');return}attachRoom(ref,code,assigned)}catch(e){$('ep-join').disabled=false;setNote('Falha ao entrar: '+(e.message||'verifique as regras do Firebase.'))}}
- function attachRoom(ref,code,player){if(unsubscribe)unsubscribe();roomRef=ref;roomCode=code;role=player;try{localStorage.setItem('isabelle_jojo_epitaph_last_room',code);$('ep-code').value=code}catch(e){}intro.hidden=true;$('ep-roombar').hidden=false;$('ep-room-label').textContent='SALA '+code;$('ep-you-label').textContent='VOCÊ: '+role;scoreBox.hidden=false;stage.hidden=false;result.hidden=true;$('ep-reset').textContent='Sair da sala';setNote('');$('ep-cloud').textContent='Sala online · sincronizando…';const handler=ref.on('value',snap=>{if(!snap.exists()){showLobby('Esta sala não existe mais.');return}roomData=snap.val();renderRoom()},err=>{$('ep-cloud').textContent='Erro de sincronização: '+err.message});unsubscribe=()=>ref.off('value',handler)}
- function getRound(){return roomData&&roomData.rounds&&roomData.rounds[String(roomData.currentRound)]||{}}
- function getPlayerStatus(){const players=roomData&&roomData.players||{};return names.every(n=>players[n]&&players[n].id)}
- function resultsList(){const rounds=roomData&&roomData.rounds||{};return Object.keys(rounds).map(k=>rounds[k]&&rounds[k].result).filter(Boolean)}
- function scoreFromResults(){const scores={Isabelle:0,Gabriel:0};resultsList().forEach(r=>{if(r.winner&&scores[r.winner]!==undefined)scores[r.winner]++});return scores}
- function renderRoom(){if(!roomData)return;const ready=getPlayerStatus(),roundNo=Number(roomData.currentRound||1),round=getRound(),subs=round.submissions||{},mySub=subs[role],opponent=names.find(n=>n!==role);const scores=scoreFromResults();$('ep-isa-score').textContent=scores.Isabelle;$('ep-gab-score').textContent=scores.Gabriel;$('ep-room-label').textContent='SALA '+roomCode+' · '+(ready?'ONLINE':'AGUARDANDO JOGADOR');$('ep-you-label').textContent='VOCÊ: '+role;
-  if(!ready){stage.hidden=false;result.hidden=true;$('ep-turn-title').textContent='Aguardando '+opponent;$('ep-turn-desc').textContent='Envie o código '+roomCode+' para '+opponent+' entrar pelo próprio celular.';$('ep-help').textContent='A partida começa assim que o segundo jogador entrar.';$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('Sala criada. Aguardando o outro jogador…');$('ep-cloud').textContent='Conectado ao Firebase · aguardando '+opponent;return}
-  $('ep-cloud').textContent='Duelo online · rodada '+roundNo+' · '+role+' conectado';
-  if(round.result){stage.hidden=true;result.hidden=false;renderResult(round.result,roundNo,scores);return}
-  result.hidden=true;stage.hidden=false;$('ep-turn-title').textContent='Rodada '+roundNo+' · '+role;$('ep-turn-desc').textContent='Escolha sua ação e preveja a jogada de '+opponent+'.';$('ep-help').textContent='Sua escolha fica escondida. O confronto aparece quando os dois confirmarem.';
-  if(subs.Isabelle&&subs.Gabriel&&!round.result){tryResolve(roundNo);$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('As duas jogadas chegaram. Revelando o resultado…');return}
-  if(mySub){$('ep-moves').innerHTML='';$('ep-confirm').disabled=true;setGameNote('Jogada enviada. Aguardando '+opponent+'…');return}
-  if(submitting)return;renderChoices();
- }
- const combatAbilities={
-  Gabriel:[
-   {level:1,id:'second-impact',name:'「SECOND IMPACT」',desc:'Se vencer no confronto de ações, recebe +1 ponto.',effect:'second'},
-   {level:3,id:'afterimage',name:'「AFTERIMAGE」',desc:'Se o rival prever sua ação, anula o ponto da previsão dele.',effect:'veil'},
-   {level:5,id:'echo-break',name:'「ECHO BREAK」',desc:'Uma previsão correta vale +1 ponto extra.',effect:'predict'},
-   {level:10,id:'afterglow-requiem',name:'「AFTERGLOW REQUIEM」',desc:'Se vencer a ação e acertar a previsão, recebe +2 pontos extras.',effect:'requiem'}
-  ],
-  Isabelle:[
-   {level:1,id:'orbital-veil',name:'「ORBITAL VEIL」',desc:'Uma previsão correta vale +1 ponto extra.',effect:'predict'},
-   {level:3,id:'gravity-thread',name:'「GRAVITY THREAD」',desc:'Se vencer no confronto de ações, recebe +1 ponto.',effect:'second'},
-   {level:5,id:'celestial-shift',name:'「CELESTIAL SHIFT」',desc:'Se o rival prever sua ação, anula o ponto da previsão dele.',effect:'veil'},
-   {level:10,id:'velvet-requiem',name:'「VELVET REQUIEM」',desc:'Se vencer a ação e acertar a previsão, recebe +2 pontos extras.',effect:'requiem'}
-  ]
- };
- async function loadCombatLevel(){combatLevel=1;try{if(connectDb()&&role){const snap=await db.ref('couples/isabelle_e_gabriel_2026/profiles/'+role+'/xp').once('value');combatLevel=Math.floor(Math.max(0,Number(snap.val()||0))/250)+1}}catch(e){combatLevel=1}return combatLevel}
- async function renderChoices(){const moves=$('ep-moves');await loadCombatLevel();const unlocked=(combatAbilities[role]||[]).filter(a=>combatLevel>=a.level);if(!unlocked.some(a=>a.id===selectedAbility))selectedAbility='none';
-  moves.innerHTML='<div class="ep-choice-group"><div class="ep-help">SUA AÇÃO</div><div class="ep-grid">'+Object.keys(labels).map(m=>'<button class="ep-choice '+(selectedMove===m?'selected':'')+'" data-kind="move" data-value="'+m+'"><b>'+icons[m]+'</b>'+labels[m]+'<small>Escolher ação</small></button>').join('')+'</div></div><div class="ep-choice-group" style="grid-column:1/-1;margin-top:8px"><div class="ep-help">SUA PREVISÃO</div><div class="ep-grid">'+Object.keys(labels).map(m=>'<button class="ep-choice '+(selectedPrediction===m?'selected':'')+'" data-kind="prediction" data-value="'+m+'"><b>'+icons[m]+'</b>'+labels[m]+'<small>O que o rival fará?</small></button>').join('')+'</div></div><div class="ep-choice-group" style="grid-column:1/-1;margin-top:8px"><div class="ep-help">✦ HABILIDADE DO STAND · NÍVEL '+combatLevel+'</div><div class="ep-ability-grid"><button class="ep-ability '+(selectedAbility==='none'?'selected':'')+'" data-kind="ability" data-value="none">Sem habilidade<small>Jogue apenas com ação e previsão.</small></button>'+unlocked.map(a=>'<button class="ep-ability '+(selectedAbility===a.id?'selected':'')+'" data-kind="ability" data-value="'+a.id+'">'+a.name+'<small>'+a.desc+'</small></button>').join('')+'</div>'+(combatLevel<10?'<div class="ep-help" style="margin-top:7px">Próxima habilidade no nível '+([1,3,5,10].find(n=>n>combatLevel)||10)+'.</div>':'')+'</div>';
-  moves.querySelectorAll('[data-kind]').forEach(btn=>btn.addEventListener('click',()=>{if(btn.dataset.kind==='move')selectedMove=btn.dataset.value;else if(btn.dataset.kind==='prediction')selectedPrediction=btn.dataset.value;else selectedAbility=btn.dataset.value;renderChoices();$('ep-confirm').disabled=!(selectedMove&&selectedPrediction);setGameNote('Ação: '+(selectedMove?labels[selectedMove]:'—')+' · Previsão: '+(selectedPrediction?labels[selectedPrediction]:'—')+' · Stand: '+(selectedAbility==='none'?'sem habilidade':selectedAbility))}));$('ep-confirm').disabled=!(selectedMove&&selectedPrediction);setGameNote('Escolha ação, previsão e uma habilidade do seu Stand.');
- }
- async function submitChoice(){if(!roomRef||!roomData||!selectedMove||!selectedPrediction||submitting)return;const roundNo=Number(roomData.currentRound||1);submitting=true;$('ep-confirm').disabled=true;try{const subRef=roomRef.child('rounds/'+roundNo+'/submissions/'+role);const tx=await subRef.transaction(current=>current===null?{move:selectedMove,predict:selectedPrediction,ability:selectedAbility||'none',submittedAt:firebase.database.ServerValue.TIMESTAMP}:current);if(!tx.committed&&tx.snapshot.val()){setGameNote('Sua jogada já foi enviada.');}selectedMove=null;selectedPrediction=null;selectedAbility='none';await tryResolve(roundNo)}catch(e){setGameNote('Não foi possível enviar. Tente novamente.');$('ep-confirm').disabled=false}finally{submitting=false}}
- function calcResult(a,b){const aAction=beats[a.move]===b.move?1:beats[b.move]===a.move?-1:0;let ap=a.predict===b.move?1:0,bp=b.predict===a.move?1:0;let aActionPoint=aAction===1?1:0,bActionPoint=aAction===-1?1:0;const chosen={Isabelle:a.ability||'none',Gabriel:b.ability||'none'};const all={Isabelle:combatAbilities.Isabelle,Gabriel:combatAbilities.Gabriel};const active={};names.forEach(n=>active[n]=(all[n]||[]).find(x=>x.id===chosen[n]));const base={Isabelle:{action:aActionPoint,predict:ap},Gabriel:{action:bActionPoint,predict:bp}};names.forEach(n=>{const rival=n==='Isabelle'?'Gabriel':'Isabelle',skill=active[n];if(!skill)return;if(skill.effect==='veil'&&base[rival].predict)base[rival].predict=0;if(skill.effect==='second'&&base[n].action)base[n].action+=1;if(skill.effect==='predict'&&base[n].predict)base[n].predict+=1;if(skill.effect==='requiem'&&base[n].action&&base[n].predict)base[n].action+=2});const aPoints=base.Isabelle.action+base.Isabelle.predict,bPoints=base.Gabriel.action+base.Gabriel.predict,winner=aPoints>bPoints?'Isabelle':bPoints>aPoints?'Gabriel':null;return {winner,aPoints,bPoints,actions:aAction,isa:a,gab:b,abilityNames:{Isabelle:active.Isabelle?active.Isabelle.name:'Nenhuma',Gabriel:active.Gabriel?active.Gabriel.name:'Nenhuma'},createdAt:firebase.database.ServerValue.TIMESTAMP}}
- async function tryResolve(roundNo){if(!roomRef)return;const snap=await roomRef.child('rounds/'+roundNo+'/submissions').once('value');const subs=snap.val()||{};if(!subs.Isabelle||!subs.Gabriel)return;const resultRef=roomRef.child('rounds/'+roundNo+'/result');await resultRef.transaction(current=>current||calcResult(subs.Isabelle,subs.Gabriel));}
- function renderResult(r,roundNo,scores){const a=r.isa,b=r.gab;const actionText=r.actions===0?'As ações se anularam.':r.actions===1?'Isabelle venceu o confronto de ações.':'Gabriel venceu o confronto de ações.';result.innerHTML='<strong>Rodada '+roundNo+' · '+(r.winner?r.winner+' venceu':'Empate')+'</strong><p>Isabelle: '+icons[a.move]+' '+labels[a.move]+' · previu '+labels[a.predict]+' · '+r.aPoints+' ponto(s)</p><p>Gabriel: '+icons[b.move]+' '+labels[b.move]+' · previu '+labels[b.predict]+' · '+r.bPoints+' ponto(s)</p><p>✦ Stand de Isabelle: '+((r.abilityNames&&r.abilityNames.Isabelle)||'Nenhuma')+'<br>✦ Stand de Gabriel: '+((r.abilityNames&&r.abilityNames.Gabriel)||'Nenhuma')+'</p><p>'+actionText+' Previsões: Isabelle '+(a.predict===b.move?'acertou':'errou')+'; Gabriel '+(b.predict===a.move?'acertou':'errou')+'.</p><p>Placar do duelo: Isabelle '+scores.Isabelle+' × '+scores.Gabriel+' Gabriel.</p>';
-  const champ=scores.Isabelle>=3?'Isabelle':scores.Gabriel>=3?'Gabriel':null;
-  if(champ){result.innerHTML+='<p><b>「'+champ.toUpperCase()+'」 venceu o duelo!</b></p><div class="ep-actions"><button class="ep-btn" id="ep-newmatch" type="button">Nova sala</button></div>';awardWinOnce(champ);names.forEach(player=>document.dispatchEvent(new CustomEvent('bt-profile-award',{detail:{roomCode,winner:champ,player}})));$('ep-newmatch').addEventListener('click',()=>showLobby('Duelo encerrado. Crie uma nova sala para jogar novamente.'));}
-  else{const roundRef=roomRef.child('rounds/'+roundNo+'/readyNext/'+role);const opponent=names.find(n=>n!==role);const ready=roomData.rounds&&roomData.rounds[String(roundNo)]&&roomData.rounds[String(roundNo)].readyNext||{};if(ready[role]){result.innerHTML+='<p>Você confirmou. Aguardando '+opponent+'…</p>'}else{result.innerHTML+='<div class="ep-actions"><button class="ep-btn" id="ep-next" type="button">Próxima rodada</button></div>';setTimeout(()=>{const btn=$('ep-next');if(btn)btn.addEventListener('click',async()=>{btn.disabled=true;await roundRef.set(true);await advanceIfReady(roundNo)})},0)} }
- }
- async function advanceIfReady(roundNo){const snap=await roomRef.child('rounds/'+roundNo+'/readyNext').once('value');const v=snap.val()||{};if(v.Isabelle&&v.Gabriel){await roomRef.child('currentRound').transaction(n=>Number(n||1)===roundNo?roundNo+1:Number(n||1));}}
- async function awardWinOnce(winner){try{const token=clientId+'_'+Date.now().toString(36);const award=await roomRef.child('awarded').transaction(v=>v? v : {winner,token,at:firebase.database.ServerValue.TIMESTAMP});if(award.committed&&award.snapshot.val()&&award.snapshot.val().token===token&&typeof cloudDb!=='undefined'&&cloudDb){await cloudDb.ref('couples/isabelle_e_gabriel_2026/epitaph/scores/'+winner).transaction(n=>Number(n||0)+1)}}catch(e){}}
- $('ep-create').addEventListener('click',createRoom);$('ep-join').addEventListener('click',joinRoom);$('ep-code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)});$('ep-confirm').addEventListener('click',submitChoice);$('ep-reset').addEventListener('click',()=>showLobby('Você saiu da sala. O outro jogador poderá ver que a conexão foi encerrada.'));$('ep-leave').addEventListener('click',()=>showLobby('Você saiu da sala.'));
- $('ep-open').addEventListener('click',open);$('ep-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close()});
- try{$('ep-code').value=localStorage.getItem('isabelle_jojo_epitaph_last_room')||''}catch(e){}connectDb();if(!db)$('ep-cloud').textContent='Aguardando conexão com o Firebase…';
-})();
-</script>
+
+
+
 
 
 <style id="bt-profiles-style">
@@ -7588,6 +7511,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 .bt-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.bt-profile-stat{padding:10px 6px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff08;text-align:center}.bt-profile-stat b{display:block;font:800 21px Georgia,serif;color:#e5d5ff}.bt-profile-stat span{display:block;margin-top:3px;color:#bfb1d6;font:9px 'JetBrains Mono',monospace;text-transform:uppercase}
 .bt-profile-progress{height:9px;border-radius:99px;background:#ffffff17;overflow:hidden;margin:8px 0}.bt-profile-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9470d4,#e4c7ff);border-radius:99px;transition:width .25s}.bt-profile-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#cbbde0;font:10px 'JetBrains Mono',monospace}.bt-profile-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}.bt-profile-btn{border:1px solid #ad91eb88;border-radius:10px;background:linear-gradient(120deg,#7052a7,#382751);color:#fff;padding:10px 14px;font-weight:800;cursor:pointer}.bt-profile-btn.secondary{background:#ffffff0b;border-color:#ffffff30}.bt-profile-sync{margin-top:12px;text-align:center;color:#bca9dc;font:10px 'JetBrains Mono',monospace;min-height:14px}
 @media(max-width:600px){.bt-profile-launch{left:8px;bottom:126px;padding:9px 11px;font-size:9px}.bt-profile-stats{gap:5px}.bt-profile-stat{padding:9px 3px}}
+
+.bb-super-flash{animation:bbSuperFlash .36s ease-out}
+@keyframes bbSuperFlash{0%{filter:brightness(2.2) saturate(1.8)}35%{filter:brightness(1.55) saturate(1.6)}100%{filter:none}}
 </style>
 <button class="bt-profile-launch" id="bt-profile-open" type="button">✦ PERFIL · <span id="bt-profile-name">ESCOLHER</span></button>
 <section class="bt-profile-overlay" id="bt-profile-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bt-profile-title">
@@ -7612,7 +7538,9 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
    <div class="bt-profile-foot"><span id="bt-p-title">Novato</span><span id="bt-p-next">250 XP para o próximo nível</span></div>
   </div>
   <div class="bt-profile-sync" id="bt-profile-sync">Escolha qual perfil pertence a este celular.</div>
-  <div class="bt-profile-actions"><button class="bt-profile-btn secondary" id="bt-profile-close" type="button">Fechar</button></div>
+  <div class="bt-profile-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="bt-profile-btn secondary" id="bt-profile-close" type="button">Fechar</button>
+  </div>
  </div>
 </section>
 <script id="bt-profiles-script">
@@ -7699,7 +7627,34 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   const next=stages.find(x=>x.min>level);$('br-stand-foot').textContent=next?'Próxima evolução: nível '+next.min+' · '+Math.max(0,next.min*250-xp)+' XP restantes.':'Forma máxima alcançada. Seu Stand chegou ao Requiem.';
  }
  function stop(){if(ref&&handler)ref.off('value',handler);ref=null;handler=null}
- function watch(){stop();active=window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():'';if(!active){draw({});return}db=getDb();if(!db){draw({});$('br-stand-foot').textContent='Seu perfil está selecionado. O progresso será carregado quando a conexão estiver disponível.';return}ref=db.ref(ROOT+'/'+active);handler=ref.on('value',snap=>draw(snap.val()||{}),()=>{$('br-stand-foot').textContent='Não foi possível carregar os dados do Stand agora.'});}
+ async function awardDraw(){
+ if(!round||round.xpAwarded)return;
+ try{
+  await Promise.all(['Gabriel','Isabelle'].map(async player=>{
+   const profileRef=db.ref('couples/isabelle_e_gabriel_2026/profiles/'+player);
+   await profileRef.transaction(current=>{
+    const data=current||{xp:0,wins:0,losses:0,battles:0,processedRooms:{}};
+    data.processedRooms=data.processedRooms||{};const key='stop_'+String(round.roundId||round.startedAt);
+    if(data.processedRooms[key])return data;
+    data.xp=Number(data.xp||0)+50;data.battles=Number(data.battles||0)+1;data.processedRooms[key]=true;data.updatedAt=Date.now();return data;
+   });
+  }));
+  await ref.update({xpAwarded:true,xpGains:{Gabriel:50,Isabelle:50}});
+  document.dispatchEvent(new CustomEvent('bt-profile-award'));
+  setStatus('Empate! Cada um recebeu 50 XP.');
+ }catch(e){setStatus('Não consegui salvar o XP do empate: '+e.message)}
+}
+function resetGame(){
+ if(!connect()){setStatus('Sem conexão para reiniciar a sala.');return}
+ clearInterval(timer);timer=null;seconds=60;round=null;
+ inputs().forEach(i=>{i.value='';i.disabled=true});
+ $('bt-stop-letter').textContent='?';$('bt-stop-timer').textContent='60s';
+ $('bt-stop-result').textContent='Nova partida pronta. Toquem em NOVA RODADA quando quiserem começar.';
+ $('bt-stop-gabriel-state').textContent='Aguardando';$('bt-stop-isabelle-state').textContent='Aguardando';
+ $('bt-stop-start').disabled=false;$('bt-stop-hit').disabled=true;
+ ref.set({status:'lobby',resetAt:Date.now()}).then(()=>setStatus('Jogo reiniciado! Aguardando a próxima rodada.')).catch(e=>setStatus('Erro ao reiniciar: '+e.message));
+}
+function watch(){stop();active=window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():'';if(!active){draw({});return}db=getDb();if(!db){draw({});$('br-stand-foot').textContent='Seu perfil está selecionado. O progresso será carregado quando a conexão estiver disponível.';return}ref=db.ref(ROOT+'/'+active);handler=ref.on('value',snap=>draw(snap.val()||{}),()=>{$('br-stand-foot').textContent='Não foi possível carregar os dados do Stand agora.'});}
  document.addEventListener('click',e=>{if(e.target.closest('.bt-profile-choice'))setTimeout(watch,80)});
  document.addEventListener('bt-profile-award',()=>setTimeout(watch,100));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)watch()});
@@ -7712,7 +7667,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
  'use strict';
  const click=(source)=>{const el=document.getElementById(source);if(el)el.click();};
  const profileBtn=document.getElementById('studio-profile-open');
- const epBtn=document.getElementById('studio-ep-open');
  const hdBtn=document.getElementById('studio-hd-open');
  const activeLabel=document.getElementById('studio-active-profile');
  function refreshProfileLabel(){
@@ -7720,8 +7674,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
    if(activeLabel)activeLabel.textContent=name?name.toUpperCase():'NÃO SELECIONADO';
  }
  if(profileBtn)profileBtn.addEventListener('click',()=>{click('bt-profile-open');setTimeout(refreshProfileLabel,50);});
- if(epBtn)epBtn.addEventListener('click',()=>click('ep-open'));
- if(hdBtn)hdBtn.addEventListener('click',()=>click('hd-open'));
+if(hdBtn)hdBtn.addEventListener('click',()=>click('hd-open'));
  document.querySelectorAll('.bt-profile-choice').forEach(btn=>btn.addEventListener('click',()=>setTimeout(refreshProfileLabel,0)));
  refreshProfileLabel();
  document.addEventListener('bt-profile-award',()=>setTimeout(refreshProfileLabel,0));
@@ -8346,5 +8299,236 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(76,91,177,.19),transparen
 </script>
 
 
+
+<style id="bt-stop-style">
+#bt-stop-game{border:1px solid #b99aff55;background:linear-gradient(145deg,#130d25,#211137 65%,#10172a);color:#f4eaff}
+#bt-stop-game .bt-stop-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bt-stop-game h3{font:900 1.7rem 'Cinzel',serif;color:#ffe885;margin:0}
+#bt-stop-game h3 span{font:600 .7rem 'JetBrains Mono',monospace;color:#c7aaff}
+#bt-stop-game p{font-size:.75rem;color:#cbbbe6;margin:6px 0 0}
+.bt-stop-letter{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:15px;background:radial-gradient(circle,#5d3b8d,#1b1030);border:2px solid #ffe885;color:#ffe885;font:900 2rem 'Cinzel',serif;box-shadow:0 0 20px #b99aff44}
+.bt-stop-status{margin:14px 0 9px;padding:10px;border-radius:10px;background:#ffffff0b;color:#d8c9f1;font-size:.78rem}
+.bt-stop-players{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bt-stop-players>div{padding:10px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff08;display:flex;flex-direction:column;gap:4px}
+.bt-stop-players b{font:800 .65rem 'JetBrains Mono',monospace;color:#ffe885}
+.bt-stop-players span{font-size:.7rem;color:#cbbbe6}
+.bt-stop-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bt-stop-actions button:disabled{opacity:.4;filter:grayscale(1)}
+.bt-stop-timer{text-align:center;font:900 1.2rem 'JetBrains Mono',monospace;color:#38e8ff;margin:8px}
+.bt-stop-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bt-stop-grid label{font:700 .65rem 'JetBrains Mono',monospace;color:#cdb9ed;display:flex;flex-direction:column;gap:5px}
+.bt-stop-grid input{width:100%;box-sizing:border-box;border:1px solid #ffffff25;border-radius:9px;padding:11px;background:#080511;color:#fff;font:500 .8rem 'Plus Jakarta Sans',sans-serif;outline:none}
+.bt-stop-grid input:focus{border-color:#b99aff;box-shadow:0 0 0 2px #b99aff22}
+.bt-stop-grid input:disabled{opacity:.65}
+.bt-stop-result{margin-top:12px;padding:11px;border:1px solid #ffe88533;border-radius:10px;background:#08051188;color:#d8c9f1;font-size:.74rem;line-height:1.6;white-space:pre-wrap}
+.bt-stop-foot{margin-top:9px;color:#9f8db8;font-size:.63rem;line-height:1.5}
+@media(max-width:480px){.bt-stop-grid{grid-template-columns:1fr 1fr}.bt-stop-letter{width:54px;height:54px}}
+</style>
+
+
+
+<style id="bt-ttt-style">
+#bt-tictactoe-game{border:1px solid #b99aff55;background:radial-gradient(circle at 85% 0%,#382052 0,transparent 40%),linear-gradient(145deg,#100b20,#211137 65%,#10172a);color:#f4eaff}
+.bt-ttt-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bt-ttt-heading h3{font:900 1.45rem 'Cinzel',serif;color:#ffe885;margin:0}
+.bt-ttt-heading h3 span{font:700 .72rem 'JetBrains Mono',monospace;color:#c7aaff}
+.bt-ttt-heading p{font-size:.74rem;color:#cbbbe6;margin:6px 0 0;line-height:1.45}
+.bt-ttt-mark{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:15px;border:1px solid #ffe88588;background:linear-gradient(145deg,#40265f,#171027);color:#ffe885;font:900 1.65rem 'Cinzel',serif;box-shadow:0 0 22px #b99aff33}
+.bt-ttt-status{margin:13px 0 9px;padding:10px;border-radius:10px;background:#ffffff0b;color:#d8c9f1;font-size:.74rem;line-height:1.45}
+.bt-ttt-score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bt-ttt-score>div{padding:10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff08;display:flex;flex-direction:column;gap:4px}
+.bt-ttt-score b{font:800 .65rem 'JetBrains Mono',monospace;color:#ffe885}
+.bt-ttt-score span{font-size:.68rem;color:#cbbbe6}
+.bt-ttt-score .active{border-color:#ffe88599;background:#ffe88512;box-shadow:0 0 14px #ffe88512}
+.bt-ttt-turn{text-align:center;margin:13px 0 9px;font:800 .78rem 'JetBrains Mono',monospace;color:#d9c3ff}
+.bt-ttt-board{width:min(100%,330px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bt-ttt-board button{border:1px solid #b99aff66;border-radius:13px;background:linear-gradient(145deg,#241638,#100b1d);color:#ffe885;font:900 clamp(2.1rem,12vw,4rem) 'Cinzel',serif;box-shadow:inset 0 0 18px #b99aff0b;min-width:0;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.bt-ttt-board button:disabled{cursor:default;opacity:1}
+.bt-ttt-board button[data-mark="X"]{color:#ffe18a;text-shadow:0 0 18px #f6c85f66}
+.bt-ttt-board button[data-mark="O"]{color:#9ddcff;text-shadow:0 0 18px #60a5fa66}
+.bt-ttt-board button.winning{border-color:#ffe885;background:#59431d66;box-shadow:0 0 18px #ffe88533}
+.bt-ttt-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:13px 0 8px}
+.bt-ttt-actions button:disabled{opacity:.45;filter:grayscale(1)}
+.bt-ttt-result{padding:11px;border:1px solid #ffe88533;border-radius:10px;background:#08051188;color:#d8c9f1;font-size:.74rem;line-height:1.55;text-align:center}
+.bt-ttt-foot{margin-top:9px;color:#9f8db8;font-size:.63rem;line-height:1.5;text-align:center}
+@media(max-width:420px){.bt-ttt-board{gap:6px}.bt-ttt-board button{border-radius:10px}}
+</style>
+
+<script id="bt-ttt-script">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const profileKey='bizarre_timeline_active_profile_v1';
+const roomPath='couples/isabelle_e_gabriel_2026/ticTacToe';
+const names=['Gabriel','Isabelle'];
+function xPlayer(){return game&&game.xPlayer==='Isabelle'?'Isabelle':'Gabriel'}
+function markFor(player){return player===xPlayer()?'X':'O'}
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let db=null,roomRef=null,listener=null,game=null,me='',busy=false;
+const cells=()=>Array.from(document.querySelectorAll('#bt-ttt-board button'));
+function profile(){try{return window.BizarreProfiles&&window.BizarreProfiles.getActive?window.BizarreProfiles.getActive():(localStorage.getItem(profileKey)||'')}catch(e){return ''}}
+function setStatus(t){$('bt-ttt-status').textContent=t}
+function connect(){
+ try{if(typeof cloudDb!=='undefined'&&cloudDb){db=cloudDb;return true}}catch(e){}
+ return false;
+}
+function winningLine(board){
+ for(const line of wins){const [a,b,c]=line;if(board[a]&&board[a]===board[b]&&board[a]===board[c])return line}
+ return null;
+}
+function stateText(player){
+ if(!game||game.status==='lobby')return 'Aguardando partida';
+ if(game.status==='playing')return game.turn===markFor(player)?'Sua vez':'Aguardando jogada';
+ if(game.status==='draw')return 'Empate';
+ return game.winner===player?'Venceu!':'Derrota';
+}
+function render(){
+ me=profile();
+ const board=game&&Array.isArray(game.board)?game.board:Array(9).fill('');
+ const xp=xPlayer(),op=xp==='Gabriel'?'Isabelle':'Gabriel';
+ $('bt-ttt-x-name').textContent=xp.toUpperCase()+' · X';
+ $('bt-ttt-o-name').textContent=op.toUpperCase()+' · O';
+ $('bt-ttt-x-state').textContent=stateText(xp);
+ $('bt-ttt-o-state').textContent=stateText(op);
+ $('bt-ttt-player-x').classList.toggle('active',!!game&&game.status==='playing'&&game.turn==='X');
+ $('bt-ttt-player-o').classList.toggle('active',!!game&&game.status==='playing'&&game.turn==='O');
+ const line=game&&game.status==='won'?winningLine(board):null;
+ cells().forEach((b,i)=>{
+  b.textContent=board[i]||'';
+  b.dataset.mark=board[i]||'';
+  b.classList.toggle('winning',!!line&&line.includes(i));
+  b.disabled=!game||game.status!=='playing'||!!board[i]||!me||markFor(me)!==game.turn||busy;
+ });
+ const newBtn=$('bt-ttt-new'),resetBtn=$('bt-ttt-reset');
+ newBtn.disabled=busy||!!(game&&game.status==='playing');
+ resetBtn.disabled=busy||!game||game.status==='lobby';
+ if(!game||game.status==='lobby'){
+  $('bt-ttt-turn').textContent='Prontos para jogar?';
+  $('bt-ttt-result').textContent='A cada partida, o X e o O são sorteados entre Gabriel e Isabelle. Selecione seu perfil e inicie uma nova partida.';
+ }else if(game.status==='playing'){
+  const player=game.turn==='X'?xPlayer():(xPlayer()==='Gabriel'?'Isabelle':'Gabriel');
+  $('bt-ttt-turn').textContent='VEZ DE '+player.toUpperCase()+' · '+game.turn;
+  $('bt-ttt-result').textContent=me?(markFor(me)===game.turn?'É sua vez! Faça uma jogada.':'Aguarde o outro jogador.'):'Escolha seu perfil no Requiem Studio para jogar.';
+ }else if(game.status==='won'){
+  $('bt-ttt-turn').textContent=game.winner.toUpperCase()+' VENCEU!';
+  $('bt-ttt-result').textContent=game.winner+' ganhou a partida e recebeu 150 XP. '+(game.winner==='Gabriel'?'Isabelle':'Gabriel')+' recebeu 20 XP.';
+ }else{
+  $('bt-ttt-turn').textContent='DEU VELHA · EMPATE';
+  $('bt-ttt-result').textContent='Empate! Gabriel e Isabelle receberam 50 XP cada.';
+ }
+}
+function subscribe(){
+ if(!connect()){setStatus('Firebase ainda está carregando. Aguarde alguns segundos…');return false}
+ roomRef=db.ref(roomPath);
+ if(listener)roomRef.off('value',listener);
+ listener=snap=>{
+  game=snap.val();
+  render();
+  if(game&&game.status==='won'&&!game.xpAwarded)awardResult(game);
+  if(game&&game.status==='draw'&&!game.xpAwarded)awardDraw(game);
+ };
+ roomRef.on('value',listener,err=>setStatus('Erro de sincronização: '+(err&&err.message||'verifique a conexão e as regras do Firebase.')));
+ setStatus('Conectado à sala online. Selecione seu perfil e inicie uma partida.');
+ return true;
+}
+function freshGame(){
+ return {status:'playing',board:Array(9).fill(''),turn:'X',xPlayer:Math.random()<0.5?'Gabriel':'Isabelle',winner:'',createdAt:Date.now(),gameId:'ttt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),xpAwarded:false};
+}
+async function newGame(){
+ me=profile();
+ if(!names.includes(me)){setStatus('Abra “Perfis” no Requiem Studio e selecione Gabriel ou Isabelle neste aparelho.');return}
+ if(!connect()){setStatus('Firebase ainda está iniciando. Aguarde alguns segundos e tente novamente.');return}
+ if(!roomRef&&!subscribe()){return}
+ busy=true;render();setStatus('Preparando uma nova partida online…');
+ try{
+  const result=await roomRef.transaction(current=>{
+   if(current&&current.status==='playing')return;
+   return freshGame();
+  });
+  if(!result.committed){setStatus('Já existe uma partida em andamento. Termine ou reinicie essa partida primeiro.');}
+  else {const g=result.snapshot.val();setStatus('Partida iniciada! '+g.xPlayer+' começa com X.');}
+ }catch(e){setStatus('Não consegui iniciar a partida: '+(e&&e.message||'o Firebase recusou a gravação. Confira as permissões da sala.'))}
+ finally{busy=false;render()}
+}
+async function move(index){
+ me=profile();
+ if(!names.includes(me)){setStatus('Selecione seu perfil antes de jogar.');return}
+ if(!roomRef||busy)return;
+ busy=true;render();
+ try{
+  const result=await roomRef.transaction(current=>{
+   if(!current||current.status!=='playing'||current.turn!==markFor(me))return;
+   const board=Array.isArray(current.board)?current.board.slice():Array(9).fill('');
+   if(board[index])return;
+   board[index]=marks[me];
+   const line=winningLine(board);
+   const next={...current,board,updatedAt:Date.now()};
+   if(line){next.status='won';next.winner=me;next.winningLine=line;}
+   else if(board.every(Boolean)){next.status='draw';next.winner='';}
+   else next.turn=current.turn==='X'?'O':'X';
+   return next;
+  });
+  if(!result.committed)setStatus('Essa casa já foi ocupada ou não é sua vez.');
+ }catch(e){setStatus('Jogada não enviada: '+(e&&e.message||'erro de conexão.'))}
+ finally{busy=false;render()}
+}
+async function awardResult(snapshot){
+ const gameId=snapshot.gameId;if(!gameId||!db)return;
+ try{
+  const winner=snapshot.winner,loser=winner==='Gabriel'?'Isabelle':'Gabriel';
+  const awards={Gabriel:winner==='Gabriel'?150:20,Isabelle:winner==='Isabelle'?150:20};
+  await Promise.all(names.map(player=>db.ref('couples/isabelle_e_gabriel_2026/profiles/'+player).transaction(current=>{
+   const p=current||{xp:0,wins:0,losses:0,battles:0,processedRooms:{}};
+   p.processedRooms=p.processedRooms||{};
+   const key='ttt_'+gameId;
+   if(p.processedRooms[key])return p;
+   p.xp=Number(p.xp||0)+awards[player];p.battles=Number(p.battles||0)+1;
+   if(player===winner)p.wins=Number(p.wins||0)+1;else p.losses=Number(p.losses||0)+1;
+   p.processedRooms[key]=true;p.updatedAt=Date.now();return p;
+  })));
+  await roomRef.child('xpAwarded').set(true);
+  document.dispatchEvent(new CustomEvent('bt-profile-award',{detail:{gameId,winner}}));
+ }catch(e){setStatus('Partida concluída, mas não foi possível salvar o XP: '+(e&&e.message||'erro'))}
+}
+async function awardDraw(snapshot){
+ const gameId=snapshot.gameId;if(!gameId||!db)return;
+ try{
+  await Promise.all(names.map(player=>db.ref('couples/isabelle_e_gabriel_2026/profiles/'+player).transaction(current=>{
+   const p=current||{xp:0,wins:0,losses:0,battles:0,processedRooms:{}};
+   p.processedRooms=p.processedRooms||{};const key='ttt_'+gameId;
+   if(p.processedRooms[key])return p;
+   p.xp=Number(p.xp||0)+50;p.battles=Number(p.battles||0)+1;p.processedRooms[key]=true;p.updatedAt=Date.now();return p;
+  })));
+  await roomRef.child('xpAwarded').set(true);
+ }catch(e){setStatus('Empate, mas não foi possível salvar o XP: '+(e&&e.message||'erro'))}
+}
+async function resetBoard(){
+ me=profile();
+ if(!names.includes(me)){setStatus('Selecione seu perfil antes de reiniciar.');return}
+ if(!roomRef){setStatus('A sala ainda está conectando. Aguarde e tente novamente.');return}
+ busy=true;render();
+ try{
+  // Reset is allowed at any time, including during an active match.
+  // Writing an empty lobby state clears all nine cells for both connected devices.
+  await roomRef.set({status:'lobby',board:Array(9).fill(''),turn:'X',winner:'',winningLine:null,resetAt:Date.now(),resetBy:me,xpAwarded:!!(game&&game.xpAwarded)});
+  game={status:'lobby',board:Array(9).fill(''),turn:'X',winner:'',xpAwarded:!!(game&&game.xpAwarded)};
+  render();
+  setStatus('Tabuleiro limpo! A partida foi encerrada e os dois podem iniciar uma nova.');
+ }catch(e){setStatus('Não consegui reiniciar: '+(e&&e.message||'verifique a conexão e as permissões do Firebase.'))}
+ finally{busy=false;render()}
+}
+cells().forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.cell))));
+$('bt-ttt-new').addEventListener('click',newGame);
+$('bt-ttt-reset').addEventListener('click',resetBoard);
+if(subscribe()){
+ // Refresh the room reference if Firebase was not ready when this script loaded.
+}else{
+ setTimeout(()=>{if(!roomRef)subscribe()},1000);
+ setTimeout(()=>{if(!roomRef)subscribe()},3000);
+ setTimeout(()=>{if(!roomRef)subscribe()},6000);
+}
+document.addEventListener('bt-profile-award',()=>{if(window.BizarreProfiles&&window.BizarreProfiles.getActive)render()});
+})();
+</script>
 </body>
 </html>
