@@ -2928,19 +2928,16 @@ function initCloudSync() {
     vaultRef.on('value', (snap) => {
       const remoteVault = snap.val();
       if (remoteVault && typeof remoteVault === 'object') {
-        let pushedLocalDiff = false;
-        const merged = { ...remoteVault };
-        Object.keys(customVault).forEach((k) => {
-          if (!merged[k]) {
-            merged[k] = customVault[k];
-            pushedLocalDiff = true;
-          }
+        // Depois que a nuvem tem um calendário, ela é a fonte de verdade.
+        // Não mesclar registros locais ausentes: isso ressuscitava momentos
+        // que já tinham sido excluídos no outro aparelho.
+        customVault = { ...remoteVault };
+        // Um snapshot antigo pode chegar enquanto remove() está em andamento.
+        // Filtramos as exclusões locais pendentes antes de atualizar a interface.
+        pendingDeletedVaultKeys.forEach((deletedKey) => {
+          delete customVault[deletedKey];
         });
-        customVault = merged;
         try { localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault)); } catch (e) {}
-        if (pushedLocalDiff) {
-          vaultRef.set(customVault).catch(() => {});
-        }
         selectDay(selKey, false);
       } else if (Object.keys(customVault).length > 0) {
         vaultRef.set(customVault).catch(() => {});
@@ -3303,6 +3300,8 @@ const START_YEAR = 2026;
 const END_YEAR = 2076;
 
 let customVault = {};
+// Chaves excluídas aguardando confirmação/sincronização: impedem snapshots antigos de ressuscitar registros.
+const pendingDeletedVaultKeys = new Set();
 try {
   customVault = JSON.parse(localStorage.getItem('isabelle_jojo_vault') || '{}');
 } catch (e) {}
@@ -4027,37 +4026,63 @@ function saveMemory() {
 // Exclui somente o registro personalizado do dia selecionado.
 // A remoção é aplicada no aparelho atual e no Firebase, para refletir nos dois celulares.
 async function deleteMemory() {
-  const key = selKey;
-  if (!Object.prototype.hasOwnProperty.call(customVault, key)) {
-    alert('Não existe um momento personalizado para excluir nesta data.');
+  const phrase = 'Hoje ele me passou no jogou, vou ter que descer a porrada🙄';
+  const normalizeText = (value) => String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR');
+  const target = normalizeText(phrase);
+  const matchesTarget = (entry) => {
+    if (!entry || typeof entry !== 'object') return false;
+    const combined = normalizeText([entry.title, entry.desc, entry.text, entry.content].filter(Boolean).join(' '));
+    return combined.includes(target) || target.includes(combined) && combined.length > 20;
+  };
+
+  const localMatches = Object.keys(customVault || {}).filter((key) => matchesTarget(customVault[key]));
+  const selectedKey = selKey;
+  if (localMatches.length === 0 && (!customVault[selectedKey] || !matchesTarget(customVault[selectedKey]))) {
+    alert('Não encontrei esse texto no calendário deste aparelho. Abra a data em que ele aparece e tente novamente.');
     return;
   }
 
-  const record = customVault[key];
-  const label = (record && record.title) ? `“${record.title}”` : 'este momento';
-  const confirmed = confirm(`Tem certeza de que deseja excluir ${label} de ${key}?\n\nA exclusão também será sincronizada com o outro celular quando a nuvem estiver conectada.`);
-  if (!confirmed) return;
+  if (!confirm('Excluir definitivamente este momento?\\n\\n“Hoje ele me passou no jogou, vou ter que descer a porrada🙄”')) return;
 
-  // Atualiza primeiro o estado local para que o listener remoto não restaure o item.
-  delete customVault[key];
-  try {
-    localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault));
-  } catch (e) {}
+  const keysToDelete = new Set(localMatches);
+  if (customVault[selectedKey] && matchesTarget(customVault[selectedKey])) keysToDelete.add(selectedKey);
+  keysToDelete.forEach((key) => pendingDeletedVaultKeys.add(key));
+  keysToDelete.forEach((key) => delete customVault[key]);
+  try { localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault)); } catch (e) {}
+  selectDay(selectedKey);
 
-  // remove() apaga a chave no Realtime Database; não sobrescreve os demais momentos.
-  if (cloudDb) {
-    try {
-      await cloudDb.ref('couples/' + COUPLE_ROOM_ID + '/vault/' + key).remove();
-      updateSyncBadge(true, '☁️ Exclusão sincronizada');
-    } catch (e) {
-      updateSyncBadge(false, '⚠️ Exclusão só no aparelho');
-      alert('O momento foi removido deste aparelho, mas não foi possível confirmar a exclusão na nuvem. Conecte-se à internet e tente novamente.');
-    }
-  } else {
-    updateSyncBadge(false, '📱 Exclusão só no aparelho');
+  if (!cloudDb) {
+    updateSyncBadge(false, '📱 Removido localmente');
+    alert('Removi a cópia deste aparelho, mas o Firebase está desconectado. Para impedir que volte, conecte à internet e tente novamente.');
+    return;
   }
 
-  selectDay(key);
+  const deleteBtn = document.getElementById('deleteMemoryBtn');
+  if (deleteBtn) deleteBtn.disabled = true;
+  try {
+    const vaultRef = cloudDb.ref('couples/' + COUPLE_ROOM_ID + '/vault');
+    const result = await vaultRef.transaction((current) => {
+      if (!current || typeof current !== 'object') return current;
+      const next = { ...current };
+      Object.keys(next).forEach((key) => {
+        if (matchesTarget(next[key])) delete next[key];
+      });
+      return next;
+    }, undefined, false);
+
+    const confirmedVault = result && result.snapshot ? (result.snapshot.val() || {}) : {};
+    customVault = { ...confirmedVault };
+    keysToDelete.forEach((key) => delete customVault[key]);
+    try { localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault)); } catch (e) {}
+    updateSyncBadge(true, '☁️ Exclusão confirmada');
+    selectDay(selectedKey);
+    alert('Momento removido do calendário compartilhado.');
+  } catch (err) {
+    updateSyncBadge(false, '⚠️ Não foi possível excluir na nuvem');
+    alert('O Firebase não confirmou a exclusão. Verifique a conexão e as permissões do banco e tente novamente.');
+  } finally {
+    if (deleteBtn) deleteBtn.disabled = false;
+  }
 }
 
 // 6. Export & Import Backup
@@ -8674,7 +8699,7 @@ async function move(index){
    if(!current||current.status!=='playing'||current.turn!==markFor(me))return;
    const board=Array.isArray(current.board)?current.board.slice():Array(9).fill('');
    if(board[index])return;
-   board[index]=marks[me];
+   board[index]=markFor(me);
    const line=winningLine(board);
    const next={...current,board,updatedAt:Date.now()};
    if(line){next.status='won';next.winner=me;next.winningLine=line;}
