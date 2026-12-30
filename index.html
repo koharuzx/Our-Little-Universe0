@@ -2939,8 +2939,12 @@ function initCloudSync() {
         });
         try { localStorage.setItem('isabelle_jojo_vault', JSON.stringify(customVault)); } catch (e) {}
         selectDay(selKey, false);
-      } else if (Object.keys(customVault).length > 0) {
-        vaultRef.set(customVault).catch(() => {});
+      } else {
+        // Firebase vazio é um estado válido (inclusive após excluir o último registro).
+        // Nunca repopular a nuvem com cache local antigo ao receber null.
+        customVault = {};
+        try { localStorage.setItem('isabelle_jojo_vault', '{}'); } catch (e) {}
+        selectDay(selKey, false);
       }
     });
 
@@ -4030,9 +4034,14 @@ async function deleteMemory() {
   const normalizeText = (value) => String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR');
   const target = normalizeText(phrase);
   const matchesTarget = (entry) => {
-    if (!entry || typeof entry !== 'object') return false;
-    const combined = normalizeText([entry.title, entry.desc, entry.text, entry.content].filter(Boolean).join(' '));
-    return combined.includes(target) || target.includes(combined) && combined.length > 20;
+    const collect = (value, out = []) => {
+      if (value == null) return out;
+      if (typeof value === 'string' || typeof value === 'number') out.push(String(value));
+      else if (Array.isArray(value)) value.forEach(item => collect(item, out));
+      else if (typeof value === 'object') Object.values(value).forEach(item => collect(item, out));
+      return out;
+    };
+    return normalizeText(collect(entry).join(' ')).includes(target);
   };
 
   const localMatches = Object.keys(customVault || {}).filter((key) => matchesTarget(customVault[key]));
