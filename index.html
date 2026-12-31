@@ -8908,7 +8908,7 @@ html body :is(.bt-profile-card,.bt-theme-shell,.zw-shell,.jsa-hub,.eyecatch-card
 @media(min-width:900px){:root{--cut:4px 28px;--shadow:12px 14px 0 rgba(3,1,7,.72),0 30px 80px -35px #000}}
 @media(prefers-reduced-motion:reduce){html body *{animation-duration:.01ms!important;transition:none!important}}
 </style>
-<!-- ===== CATEDRAL DO TEMPO ===== -->
+<!-- ===== TORRE DO TEMPO ===== -->
 <style id="bt-cat-style">
 #ct-open{display:block;width:min(92%,900px);height:clamp(190px,34vw,300px);margin:16px auto;cursor:pointer;color:#f7edd8;border:1px solid var(--gold);border-radius:180px 180px 6px 6px;font:italic 900 clamp(1.7rem,7vw,3rem) var(--display,Georgia);background:radial-gradient(circle at 50% 38%,#ffe9a8 0 7%,#c2446b 8%,transparent 30%),repeating-radial-gradient(circle at 50% 38%,transparent 0 22px,#c8a25a55 23px 24px),linear-gradient(#24104a,#05020b);padding-top:80px;text-shadow:0 3px 12px #000}
 #ct{position:fixed;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#0a0616;color:#f7edd8;overflow:hidden;font-family:var(--body,system-ui)}
@@ -8918,13 +8918,13 @@ html body :is(.bt-profile-card,.bt-theme-shell,.zw-shell,.jsa-hub,.eyecatch-card
 #ct-card{max-height:24vh;overflow:auto;pointer-events:auto;max-width:520px;margin:0 auto 8px}
 #ct button:not(canvas){pointer-events:auto;min-height:44px;margin:3px;padding:8px 13px;font:inherit;color:inherit;background:#160e28d9;border:1px solid #c8a25a88;border-radius:3px 14px}
 </style>
-<dialog id="ct" aria-label="Catedral do Tempo"><div id="ct-view"></div>
-<div id="ct-top"><b>Catedral do Tempo</b><span id="ct-sub" aria-live="polite"></span></div>
+<dialog id="ct" aria-label="Torre do Tempo"><div id="ct-view"></div>
+<div id="ct-top"><b>Torre do Tempo</b><span id="ct-sub" aria-live="polite"></span></div>
 <div id="ct-bot"><div id="ct-card"></div><button data-a="tour">▶ Nossa história</button><button data-a="lamp">🏮 Lanterna</button><button data-a="base">Fundação</button><button data-a="today">Hoje</button><button data-a="next">Próxima memória</button><button data-a="stop">ザ・ワールド</button><button data-a="out">Sair</button></div></dialog>
 <script id="bt-cat-script">
 (()=>{
 const $=id=>document.getElementById(id),dlg=$('ct');
-const open=document.createElement('button');open.id='ct-open';open.type='button';open.textContent='Entrar na Catedral';
+const open=document.createElement('button');open.id='ct-open';open.type='button';open.textContent='Entrar na Torre';
 (document.querySelector('.bt-presence-bar')||document.querySelector('header')).after(open);
 const H=.3,A=.3,START=Date.UTC(2026,7,12);
 const keyOf=i=>new Date(START+i*864e5).toISOString().slice(0,10);
