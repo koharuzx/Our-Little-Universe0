@@ -9136,7 +9136,7 @@ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const f=v=>Math
 function start(w,invaded){
  if(on)return;on=true;const L=LAW[w],W=innerWidth,H=innerHeight,set=[],bodies=[];
  for(const el of document.querySelectorAll('h1,h2,h3,p,button,img,small,.cal-cells>*,.bt-ch span,.bt-mast b,.dial-box,.live-badge,[class*="pill"]')){
-  if(bodies.length>=70)break;if(el===go||el.closest('dialog')||set.some(s=>s.contains(el)))continue;const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  if(bodies.length>=70)break;if(el===go||el.closest('dialog,#jsaHubModal')||set.some(s=>s.contains(el)))continue;const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
   if(r.width<14||r.height<10||r.bottom<0||r.top>H||r.width*r.height>W*H*.3||cs.display==='inline'||cs.visibility==='hidden')continue;
   set.push(el);const opened=[];for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement)if(!p.classList.contains('law-open')){p.classList.add('law-open');opened.push(p)}
   el.classList.add('law-body');bodies.push({el,r,opened,x:0,y:0,a:0,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,va:(Math.random()-.5)*2,k:bodies.length%4})}
@@ -9181,6 +9181,186 @@ function listen(i=0){
  ref=cloudDb.ref('couples/'+COUPLE_ROOM_ID+'/invasao');ref.on('value',s=>{const v=s.val();if(v&&me()&&v.from!==me()&&Math.abs(Date.now()-v.t)<45000&&!document.hidden&&!document.querySelector('dialog[open]'))start(v.w?1:0,true)},()=>{});
 }
 listen();
+})();
+</script>
+<!-- ===== ESPELHO DO STAND: o Stand aparece atrás de você ===== -->
+<style id="bt-mirror-style">
+#mr-go{position:fixed;z-index:75;right:0;top:21%;writing-mode:vertical-rl;padding:14px 8px;font:700 .8rem var(--body,system-ui);color:#140d06;background:linear-gradient(#ecd69d,#c8a25a);border:0;border-radius:10px 0 0 10px}
+#mr{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#000;overflow:hidden;color:#fff;font-family:var(--body,system-ui)}
+#mr canvas{width:100%;height:100%;object-fit:cover;display:block}
+#mr-top,#mr-bot{position:absolute;left:0;right:0;text-align:center;padding:12px;text-shadow:0 2px 6px #000}#mr-top{top:env(safe-area-inset-top)}#mr-bot{bottom:env(safe-area-inset-bottom)}
+#mr-bar{height:6px;margin:8px auto;width:60%;background:#fff3}#mr-bar i{display:block;height:100%;width:0;background:#ecd69d}
+#mr button{min-height:46px;margin:4px;padding:8px 14px;color:#fff;background:#0d0915dd;border:1px solid #c8a25a;border-radius:3px 14px;font:600 .9rem var(--body,system-ui)}
+</style>
+<dialog id="mr" aria-label="Espelho do Stand"><canvas></canvas><div id="mr-top"><div id="mr-msg" aria-live="polite"></div><div id="mr-bar"><i></i></div></div>
+<div id="mr-bot"><button data-a="who">Trocar Stand</button><button data-a="cam">Virar câmera</button><button data-a="save">Registrar aparição</button><button data-a="out">Sair</button></div></dialog>
+<script id="bt-mirror-script">
+(()=>{
+const $=id=>document.getElementById(id),d=$('mr'),cv=d.querySelector('canvas'),x=cv.getContext('2d'),CDN='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},cut=mk(2,2),cc=cut.getContext('2d'),mini=mk(48,64),mc=mini.getContext('2d',{willReadFrequently:true});
+const NAME=['AFTERGLOW','VELVET HALO'],COL=['255,190,60','160,110,255'],SFX=['ゴゴゴ','ドドド'],art=[new Image(),new Image()];
+const go=document.createElement('button');go.id='mr-go';go.type='button';go.textContent='◉ Espelho do Stand';document.body.append(go);
+let seg,stream,video,raf=0,who=0,face='user',live=false,prev=null,pos=.5,vel=0,charge=0,lunge=0,shake=0,last=0,shot=false,was=false;
+const say=t=>{if($('mr-msg').textContent!==t)$('mr-msg').textContent=t};
+const load=()=>window.SelfieSegmentation?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=CDN+'selfie_segmentation.js';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+function cover(g,img,iw,ih){const k=Math.max(cv.width/iw,cv.height/ih),w=iw*k,h=ih*k;g.save();if(face==='user'){g.translate(cv.width,0);g.scale(-1,1)}g.drawImage(img,(cv.width-w)/2,(cv.height-h)/2,w,h);g.restore()}
+function rays(W,H,cx,cy,a){x.strokeStyle='rgba('+COL[who]+','+a+')';for(let i=0;i<48;i++){const g=i*.1309+Math.random()*.03,r=H*(.28+Math.random()*.14);x.lineWidth=1+Math.random()*2;x.beginPath();x.moveTo(cx+Math.cos(g)*r,cy+Math.sin(g)*r);x.lineTo(cx+Math.cos(g)*H,cy+Math.sin(g)*H);x.stroke()}}
+function stand(cx,h,alpha,t){const im=art[who];if(!im.width)return;const w=h*im.width/im.height;x.save();x.globalAlpha=alpha;x.shadowColor='rgb('+COL[who]+')';x.shadowBlur=24*charge;x.drawImage(im,cx-w/2,cv.height*.5-h*.55+Math.sin(t/600)*8,w,h);x.restore()}
+function frame(res){
+ const W=cv.width,H=cv.height,t=performance.now(),dt=Math.min(.1,(t-last)/1000||.03);last=t;const m=res.segmentationMask,vw=res.image.width||video.videoWidth,vh=res.image.height||video.videoHeight;
+ mc.clearRect(0,0,48,64);mc.save();const k=Math.max(48/W,64/H);mc.scale(k,k);cover(mc,m,m.width,m.height);mc.restore();
+ const p=mc.getImageData(0,0,48,64).data;let n=0,sx=0,diff=0;for(let i=0;i<3072;i++){const on=p[i*4+3]>128?1:0;if(on){n++;sx+=i%48}if(prev&&on!==prev[i])diff++;(prev||(prev=new Uint8Array(3072)))[i]=on}
+ const there=n>120,move=there?diff/n:1;if(there)vel+=((sx/n/48)-pos)*.06;vel*=.8;pos+=vel;
+ /* só a pose parada materializa o Stand */
+ charge=Math.max(0,Math.min(1,charge+(there&&move<.09?dt/2.2:-dt*(move>.2?1.4:.45))));
+ if(charge>.9)was=true;if(was&&move>.28){was=false;lunge=1;shake=1;navigator.vibrate?.([60,40,140])}
+ lunge=Math.max(0,lunge-dt*1.3);shake=Math.max(0,shake-dt*2.5);
+ x.save();x.translate((Math.random()-.5)*shake*24,(Math.random()-.5)*shake*24);cover(x,res.image,vw,vh);
+ x.fillStyle='rgba(9,4,20,'+charge*.88+')';x.fillRect(-20,-20,W+40,H+40);if(charge>.3)rays(W,H,pos*W,H*.4,charge*.5);
+ const sd=pos>.5?-1:1,at=pos*W+sd*W*.2;
+ if(charge>.55){x.font='900 '+W*.11+'px serif';x.fillStyle='rgba('+COL[who]+','+charge+')';[0,1,2].forEach(i=>x.fillText(SFX[who][i],sd>0?W*.05+i*8:W*.84-i*8,H*(.22+i*.1)+Math.sin(t/90+i)*3*charge))}
+ if(there&&!lunge)stand(at,H*(.7+.22*charge),.12+.88*charge,t);
+ if(there){cc.clearRect(0,0,W,H);cc.globalCompositeOperation='source-over';cover(cc,m,m.width,m.height);cc.globalCompositeOperation='source-in';cover(cc,res.image,vw,vh);
+  if(charge>.4){x.shadowColor='rgb('+COL[who]+')';x.shadowBlur=18*charge}x.drawImage(cut,0,0);x.shadowBlur=0}
+ if(lunge){const q=1-lunge;stand(at+(W/2-at)*Math.min(1,q*3),H*(1+q*.9),Math.min(1,lunge*2.2),t);rays(W,H,W/2,H/2,lunge)}
+ x.restore();
+ $('mr-bar').firstChild.style.width=charge*100+'%';
+ say(!there?'Apareça na câmera':lunge?NAME[who]+'!':charge>.9?NAME[who]+' se manifestou. Agora mova-se de repente.':'Faça uma pose e não se mexa');
+ if(shot){shot=false;const o=mk(W,H),g=o.getContext('2d');g.drawImage(cv,0,0);g.strokeStyle='#fff';g.lineWidth=W*.03;g.strokeRect(0,0,W,H);g.font='italic 900 '+W*.09+'px Georgia';g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=8;g.strokeText('「'+NAME[who]+'」',14,H*.86);g.fillText('「'+NAME[who]+'」',14,H*.86);
+  const a=document.createElement('a');a.download='stand-'+Date.now()+'.png';a.href=o.toDataURL();a.click()}
+}
+async function camera(){
+ stream?.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:640},height:{ideal:480}},audio:false});
+ if(!d.open){stream.getTracks().forEach(t=>t.stop());return}video.srcObject=stream;await video.play();prev=null;
+}
+async function loop(){if(!live)return;if(video.readyState>1&&!document.hidden){try{await seg.send({image:video})}catch(e){say('A câmera falhou. Saia e entre de novo.');return}}if(live)raf=requestAnimationFrame(loop)}
+go.onclick=async()=>{
+ who=window.BizarreProfiles?.getActive?.()==='Isabelle'?1:0;art.forEach((im,i)=>im.src=window.btArt?.[i]||'');
+ d.showModal();const h=Math.round(540*innerHeight/innerWidth);cv.width=cut.width=innerWidth<innerHeight?540:960;cv.height=cut.height=innerWidth<innerHeight?Math.min(h,1170):Math.round(960*innerHeight/innerWidth);
+ say('Abrindo o espelho… o vídeo não sai do seu aparelho.');charge=0;was=false;lunge=0;
+ try{video=document.createElement('video');video.muted=true;video.playsInline=true;await camera();if(!d.open)return;await load();
+  if(!seg){seg=new SelfieSegmentation({locateFile:f=>CDN+f});seg.setOptions({modelSelection:1});seg.onResults(r=>{if(live)frame(r)})}
+  say('Acordando o Stand…');live=true;loop()}
+ catch(e){say(e?.name==='NotAllowedError'?'Permita a câmera nas configurações do navegador.':'Não abriu. Confira a internet e use o site pelo endereço https.')}
+};
+d.addEventListener('close',()=>{live=false;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null});
+d.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='out')d.close();if(a==='who'){who^=1;charge=0}if(a==='save')shot=true;if(a==='cam'){face=face==='user'?'environment':'user';camera().catch(()=>say('Não achei essa câmera.'))}});
+})();
+</script>
+<!-- ===== PODERES DO STAND (no Requiem Studio) + CORAÇÃO DO STAND ===== -->
+<style id="bt-heart-style">
+#mr-go,#law-go{display:none!important}
+#pw{display:grid;gap:8px;margin:12px 0}#pw button{min-height:58px;padding:10px 14px;text-align:left;color:#f3ecdc;background:#0d0915;border:1px solid #c8a25a88;border-radius:3px 16px;font:600 .95rem var(--body,system-ui)}#pw small{display:block;font-weight:400;opacity:.7}
+#hb{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:max(14px,env(safe-area-inset-top)) 14px;border:0;color:#fff;text-align:center;background:#08040a;overflow:hidden;font-family:var(--body,system-ui)}
+#hb[open]{display:flex;flex-direction:column;align-items:center}
+#hb-stage{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}#hb-stage img{position:absolute;height:100%;max-width:100%;object-fit:contain}#hb-ring{position:absolute;width:40vw;max-width:220px;aspect-ratio:1;border-radius:50%;border:2px solid #ff4d6d;opacity:0}
+#hb-bpm{font:italic 900 3rem var(--display,Georgia);color:#ff7890}#hb button{min-height:48px;margin:5px;padding:10px 16px;color:#fff;background:#1b0d18;border:1px solid #ff7890;border-radius:3px 14px;font:600 .95rem var(--body,system-ui)}
+</style>
+<dialog id="hb" aria-label="Coração do Stand"><div id="hb-msg" aria-live="polite"></div><div id="hb-stage"><div id="hb-ring"></div><img alt=""></div><div id="hb-bpm"></div><div><button id="hb-act"></button><button id="hb-out">Sair</button></div></dialog>
+<script id="bt-heart-script">
+(()=>{
+const $=id=>document.getElementById(id),d=$('hb'),img=d.querySelector('img'),act=$('hb-act'),me=()=>window.BizarreProfiles?.getActive?.()||'';
+const say=t=>{$('hb-msg').textContent=t};let ref=null,stream,timer=0,ac,iv=[];
+const pw=document.createElement('div');pw.id='pw';
+[['❤ Coração do Stand','Seu Stand bate junto com você. Envie o seu pulso.',()=>measure()],['◉ Espelho do Stand','Ele aparece atrás de você pela câmera.',()=>$('mr-go').click()],['✦ Manifestar a Lei','A página obedece à física do Stand.',()=>{$('jsaCloseHubBtn').click();$('law-go').click()}]].forEach(([t,s,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;const e=document.createElement('small');e.textContent=s;b.append(e);b.onclick=f;pw.append(b)});
+($('br-stand-visual')||$('br-stand-system'))?.after(pw);
+function beat(){
+ img.animate([{scale:1},{scale:1.06,filter:'drop-shadow(0 0 30px #ff4d6d)'},{scale:1}],320);$('hb-ring').animate([{scale:.4,opacity:1},{scale:2.6,opacity:0}],700);navigator.vibrate?.([45,90,25]);
+ if(ac)[0,.15].forEach((at,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.setValueAtTime(i?75:95,t);o.frequency.exponentialRampToValueAtTime(35,t+.12);g.gain.setValueAtTime(i?.5:.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18)});
+}
+const stop=()=>{clearTimeout(timer);cancelAnimationFrame(timer);stream?.getTracks().forEach(t=>t.stop());stream=null};
+function open(who){stop();try{ac=ac||new AudioContext();ac.resume()}catch(e){}img.src=window.btArt?.[who]||'';img.alt=who?'Velvet Halo':'Afterglow';$('hb-bpm').textContent='';if(!d.open)d.showModal()}
+async function measure(){
+ open(me()==='Isabelle'?1:0);iv=[];act.hidden=true;say('Cubra a câmera de trás com a ponta do dedo, sem apertar.');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:320}}})}catch(e){say('Preciso da câmera: toque em Permitir (o site precisa estar em https).');return}
+ if(!d.open)return stop();const v=document.createElement('video');v.muted=v.playsInline=true;v.srcObject=stream;await v.play();stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:true}]}).catch(()=>{});
+ const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d',{willReadFrequently:true});let buf=[],sm=[],prev=0,lb=0,t0=0;
+ const tick=now=>{timer=requestAnimationFrame(tick);if(now-t0<32)return;t0=now;g.drawImage(v,0,0,24,24);const p=g.getImageData(0,0,24,24).data;let r=0,gr=0;for(let i=0;i<p.length;i+=4){r+=p[i];gr+=p[i+1]}r/=576;gr/=576;
+  if(!(r>45&&r>gr*1.5)){buf=[];iv=[];lb=0;act.hidden=true;$('hb-bpm').textContent='';say('Cubra a câmera de trás com o dedo (perto de uma luz ajuda).');return}
+  buf.push(r);if(buf.length>36)buf.shift();if(buf.length<20)return say('Sentindo…');sm.push(r-buf.reduce((a,b)=>a+b)/buf.length);if(sm.length>4)sm.shift();const s=sm.reduce((a,b)=>a+b)/sm.length;
+  if(prev<0&&s>=0&&now-lb>380){const gap=now-lb;lb=now;if(gap<1500)iv.push(Math.round(gap));if(iv.length>12)iv.shift();beat()}prev=s;
+  if(iv.length<6)return say('Não se mexa… ouvindo o seu coração.');
+  const m=iv.reduce((a,b)=>a+b)/iv.length,steady=Math.sqrt(iv.reduce((a,b)=>a+(b-m)**2,0)/iv.length)/m<.25;
+  $('hb-bpm').textContent=Math.round(60000/m)+' bpm';say(steady?'Seu Stand está no seu ritmo. (Não é medida médica.)':'Ritmo instável: apoie o dedo com leveza.');
+  if(steady&&act.hidden){act.hidden=false;act.textContent='Enviar meu coração';act.onclick=()=>{const n=me();if(!n)return say('Escolha seu perfil no Requiem Studio primeiro.');if(!ref)return say('Sem conexão com a nuvem agora.');const data={from:n,t:Date.now(),iv:[...iv]};stop();ref.set(data).then(()=>{act.hidden=true;say('Seu coração está a caminho ❤')}).catch(()=>say('O Firebase recusou. Confira as regras.'))}}};
+ timer=requestAnimationFrame(tick);
+}
+function receive(v){
+ if(d.open||document.querySelector('dialog[open]'))return;const who=v.from==='Isabelle'?1:0;open(who);say(v.from+' te enviou o coração.');act.hidden=false;act.textContent='Sentir ❤';
+ act.onclick=()=>{try{localStorage.setItem('bt_heart_seen',v.t);ac=ac||new AudioContext();ac.resume()}catch(e){}act.hidden=true;say('Este é o ritmo do coração de '+v.from+'.');let i=0;const play=()=>{if(!d.open)return;beat();const gap=v.iv[i%v.iv.length];$('hb-bpm').textContent=Math.round(60000/gap)+' bpm';if(++i<30)timer=setTimeout(play,gap);else{act.hidden=false;act.textContent='Sentir de novo'}};play()};
+}
+d.addEventListener('close',stop);$('hb-out').onclick=()=>d.close();
+function listen(i=0){
+ if(typeof cloudDb==='undefined'||!cloudDb){if(i<20)setTimeout(()=>listen(i+1),1000);return}
+ ref=cloudDb.ref('couples/'+COUPLE_ROOM_ID+'/coracao');ref.on('value',s=>{const v=s.val();let seen=0;try{seen=+localStorage.getItem('bt_heart_seen')}catch(e){}if(v?.iv?.length&&me()&&v.from!==me()&&v.t>seen&&Date.now()-v.t<864e5)receive(v)},()=>{});
+}
+listen();
+})();
+</script>
+<!-- ===== FIO VERMELHO (longe) + SILÊNCIO (juntos) ===== -->
+<style id="bt-fate-style">
+#ft{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:#08030a;color:#f6ecdf;text-align:center;font-family:var(--body,system-ui);overflow:hidden}
+#ft canvas{position:absolute;inset:0;width:100%;height:100%}#ft-top,#ft-bot{position:absolute;left:0;right:0;padding:16px}#ft-top{top:env(safe-area-inset-top)}#ft-bot{bottom:env(safe-area-inset-bottom)}
+#ft b{display:block;font:italic 900 1.8rem var(--display,Georgia)}#ft button{min-height:46px;margin:4px;padding:9px 15px;color:inherit;background:#1a0a12;border:1px solid #d6324a;border-radius:3px 14px;font:600 .92rem var(--body,system-ui)}
+#ft.dark{background:#000}#ft.dark canvas,#ft.dark #ft-bot{opacity:.12}
+</style>
+<dialog id="ft"><canvas></canvas><div id="ft-top"><b></b><div id="ft-msg" aria-live="polite"></div></div><div id="ft-bot"></div></dialog>
+<script id="bt-fate-script">
+(()=>{
+const $=id=>document.getElementById(id),d=$('ft'),cv=d.querySelector('canvas'),x=cv.getContext('2d'),me=()=>window.BizarreProfiles?.getActive?.()||'';
+const say=t=>{if($('ft-msg').textContent!==t)$('ft-msg').textContent=t},btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;$('ft-bot').append(b);return b};
+const art=[new Image(),new Image()];let bye=[],raf=0;
+const room=p=>cloudDb.ref('couples/'+COUPLE_ROOM_ID+'/'+p);
+function open(title){
+ const n=me();const nope=!n?'Escolha seu perfil no Requiem Studio primeiro.':(typeof cloudDb==='undefined'||!cloudDb)?'Sem conexão com a nuvem agora.':'';
+ d.querySelector('b').textContent=title;$('ft-bot').textContent='';d.classList.remove('dark');x.clearRect(0,0,cv.width,cv.height);say(nope);btn('Sair',()=>d.close());if(!d.open)d.showModal();
+ if(nope)return null;art.forEach((a,i)=>a.src=window.btArt?.[i]||'');return{n,o:n==='Gabriel'?'Isabelle':'Gabriel'};
+}
+d.addEventListener('close',()=>{cancelAnimationFrame(raf);bye.forEach(f=>f());bye=[]});
+const on=(t,e,f)=>{t.addEventListener(e,f);bye.push(()=>t.removeEventListener(e,f))},sense=()=>window.DeviceOrientationEvent?.requestPermission?.().catch(()=>{});
+const watch=(ref,f)=>{const h=ref.on('value',s=>f(s.val()),()=>say('O Firebase recusou. Confira as regras.'));bye.push(()=>ref.off('value',h))};
+function picture(i,cx,cy,h,a,flip){const im=art[i];if(!im.width)return;const w=h*im.width/im.height;x.save();x.globalAlpha=a;x.translate(cx,cy);if(flip)x.scale(-1,1);x.drawImage(im,-w/2,-h/2,w,h);x.restore()}
+const km=(a,b)=>{const r=Math.PI/180,p=a.lat*r,q=b.lat*r,l=(b.lon-a.lon)*r;return{dist:6371*Math.acos(Math.min(1,Math.sin(p)*Math.sin(q)+Math.cos(p)*Math.cos(q)*Math.cos(l))),dir:(Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l))/r+360)%360}};
+
+/* FIO VERMELHO: aponte o celular para onde a outra pessoa está, no mundo real */
+function thread(){
+ sense();const u=open('「Fio Vermelho」');if(!u)return;say('Para amarrar o fio, o site precisa da sua localização. Ela fica salva no banco de dados de vocês até ser apagada.');
+ const go=btn('Amarrar o fio',()=>{go.remove();say('Procurando você no mundo…');navigator.geolocation.getCurrentPosition(p=>{if(!d.open)return;
+  const mine={lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),t:Date.now(),look:0},ref=room('fio/'+u.n);let you=null,heading=null,sent=0,both=false;
+  ref.set(mine).catch(()=>say('O Firebase recusou. Confira as regras.'));bye.push(()=>ref.update({look:0}).catch(()=>{}));watch(room('fio/'+u.o),v=>you=v);
+  btn('Apagar minha localização',()=>{ref.remove();d.close()});
+  const turn=e=>{if(e.webkitCompassHeading!=null)heading=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)heading=(360-e.alpha)%360};on(window,'deviceorientationabsolute',turn);on(window,'deviceorientation',turn);
+  const draw=t=>{raf=requestAnimationFrame(draw);const W=cv.width=d.clientWidth,H=cv.height=d.clientHeight,cx=W/2,cy=H*.55;
+   if(!you?.lat)return say('O fio está solto. '+u.o+' ainda não amarrou a ponta dela.');
+   const{dist,dir}=km(mine,you),far=dist<1?Math.round(dist*1000)+' m':dist.toFixed(1)+' km';
+   if(dist<.03)return say('Vocês estão praticamente no mesmo lugar. Experimente o Silêncio.');
+   const err=heading==null?180:((dir-heading+540)%360)-180,ok=Math.abs(err)<12,a=(heading==null?dir:err)*Math.PI/180,R=Math.min(W*.4,H*.27),ex=cx+Math.sin(a)*R,ey=cy-Math.cos(a)*R;
+   const now=Date.now(),mutual=ok&&now-(you.look||0)<9000;
+   if(ok&&now-sent>4000){sent=now;ref.update({look:now}).catch(()=>{});navigator.vibrate?.([60,120,60])}else if(!ok&&sent){sent=0;ref.update({look:0}).catch(()=>{})}
+   if(mutual&&!both)navigator.vibrate?.([200,80,200,80,500]);both=mutual;
+   if(mutual){const g=x.createRadialGradient(cx,cy,0,cx,cy,H*.6);g.addColorStop(0,'rgba(255,190,90,.55)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,W,H);picture(0,W*.27,cy,H*.5,1);picture(1,W*.73,cy,H*.5,1)}
+   else picture(u.o==='Isabelle'?1:0,ex,ey,H*.3,ok?1:Math.max(.08,.6-Math.abs(err)/200));
+   x.strokeStyle='#e0263f';x.lineWidth=ok?5:2.5;x.shadowColor='#ff3355';x.shadowBlur=ok?20:6;x.beginPath();x.moveTo(cx,H*.86);const tx=mutual?cx:ex,ty=mutual?cy:ey,slack=ok?3:Math.min(90,Math.abs(err));
+   for(let i=1;i<=40;i++){const k=i/40,w=Math.sin(k*11+t/300)*slack*Math.sin(k*Math.PI)*.5;x.lineTo(cx+(tx-cx)*k+w,H*.86+(ty-H*.86)*k)}x.stroke();x.shadowBlur=0;
+   say(mutual?'Vocês estão apontando um para o outro. Agora mesmo. '+far+' de distância.':heading==null?u.o+' está a '+far+', direção '+Math.round(dir)+'°. Este aparelho não informou a bússola.':ok?u.o+' está exatamente ali, a '+far+'.':'Gire com o celular deitado até o fio esticar.')};
+  raf=requestAnimationFrame(draw);
+ },()=>say('Não consegui sua localização. Permita o acesso e use o site em https.'),{enableHighAccuracy:true,timeout:15000})});
+}
+/* SILÊNCIO: o site que pede para não ser olhado */
+function silence(){
+ sense();const u=open('「Silêncio」');if(!u)return;say('Ponham os dois celulares com a tela para baixo. Enquanto ninguém olhar, o tempo é só de vocês.');
+ const ref=room('silencio/'+u.n);let mine=0,you=0,start=0,lock=null;
+ ref.onDisconnect?.().set(0);bye.push(()=>{ref.set(0).catch(()=>{});lock?.release();lock=null});
+ navigator.wakeLock?.request('screen').then(l=>{lock=l}).catch(()=>{});
+ const check=()=>{const both=mine&&you&&Date.now()-you<216e5;
+  if(both&&!start){start=Date.now();navigator.vibrate?.(300)}
+  if(!both&&start){const s=Math.round((Date.now()-start)/1000);start=0;navigator.vibrate?.([80,60,80]);say((mine?u.o+' voltou. ':'Você voltou. ')+'Foram '+Math.floor(s/60)+' min e '+s%60+' s sem olhar para uma tela.')}
+  else if(mine&&!both)say('Esperando '+u.o+' virar o celular…');
+  d.classList.toggle('dark',!!mine)};
+ on(window,'deviceorientation',e=>{if(e.beta==null)return;const down=Math.abs(e.beta)>150&&Math.abs(e.gamma)<30;if(down===!!mine)return;mine=down?Date.now():0;ref.set(mine).catch(()=>say('O Firebase recusou. Confira as regras.'));check()});
+ watch(room('silencio/'+u.o),v=>{you=v||0;check()});
+}
+const pw=$('pw');[['𐄂 Fio Vermelho','Longe? Aponte o celular para onde o seu par está.',thread],['◌ Silêncio','Juntos? Virem os celulares. O site guarda o momento.',silence]].forEach(([t,s,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t.replace('𐄂','➶');const e=document.createElement('small');e.textContent=s;b.append(e);b.onclick=f;pw?.prepend(b)});
 })();
 </script>
 </body>
